@@ -4,6 +4,7 @@
 // the build instead of silently publishing an out-of-sync European storefront.
 const fs = require('node:fs');
 const vm = require('node:vm');
+const {EN_HIDDEN} = require('../api/_en_i18n');
 
 function one(text, regex, label) {
   const matches = [...text.matchAll(new RegExp(regex.source, regex.flags.replace('g', '') + 'g'))];
@@ -21,7 +22,15 @@ function fn(text, name) {
 function sync(ua, en) {
   const replace = (old, value) => { if (!en.includes(old)) throw new Error('Missing EN catalog target'); en = en.replace(old, () => value); };
   const dataRE = /<script id="DATA" type="application\/json">[\s\S]*?<\/script>/;
-  replace(one(en, dataRE, 'EN DATA'), one(ua, dataRE, 'UA DATA'));
+  const sourceData = one(ua, dataRE, 'UA DATA');
+  const marketData = sourceData.replace(/>([\s\S]*)<\/script>$/, (_, json) => {
+    const data = JSON.parse(json);
+    for (const key of ['all', 'grid', 'featured']) {
+      data[key] = data[key].filter(item => !EN_HIDDEN[typeof item === 'string' ? item : item.uid]);
+    }
+    return '>' + JSON.stringify(data).replaceAll('<', '\\u003c') + '</script>';
+  });
+  replace(one(en, dataRE, 'EN DATA'), marketData);
 
   // Keep page sections in the same order, including curated bestsellers.
   const sections = between(ua, '<style id="bgBestsellersStyle">', '<!-- ===== BABY GIRL OVERSIZED SUIT');
@@ -75,7 +84,8 @@ function sync(ua, en) {
 
   const configStart = '  // BEGIN SYNCED CATALOG RULES';
   const configEnd = '  // END SYNCED CATALOG RULES';
-  const hidden = between(ua, '  var STOREFRONT_HIDDEN =', '  var $grid =');
+  const hidden = between(ua, '  var STOREFRONT_HIDDEN =', '  var $grid =')
+    .replace('  var STOREFRONT_HIDDEN = {', '  var STOREFRONT_HIDDEN = {' + JSON.stringify(EN_HIDDEN).slice(1, -1) + ',');
   const config = configStart + '\n' + fn(ua,'normalizeStorefrontCategories') + '\n' + fn(ua,'applyHoodieSeasonSale') + '\n' + fn(ua,'applyRegularTeeSale') + '\n' + hidden +
     '\n  var EN_HIDDEN = STOREFRONT_HIDDEN; window.EN_HIDDEN = EN_HIDDEN;\n' +
     '  normalizeStorefrontCategories();\n  applyHoodieSeasonSale(D.all);\n  applyRegularTeeSale(D.all);\n' + configEnd + '\n';

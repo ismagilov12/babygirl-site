@@ -8,7 +8,16 @@ const dataRE = /<script id="DATA" type="application\/json">([\s\S]*?)<\/script>/
 test('catalog generation is repeatable and preserves international checkout',()=>{
   const next = sync(ua,en);
   assert.equal(sync(ua,next),next);
-  assert.deepEqual(JSON.parse(next.match(dataRE)[1]),JSON.parse(ua.match(dataRE)[1]));
+  const market = JSON.parse(next.match(dataRE)[1]);
+  const source = JSON.parse(ua.match(dataRE)[1]);
+  const {EN_HIDDEN} = require('../api/_en_i18n');
+  for (const key of ['all', 'featured', 'grid']) {
+    assert.deepEqual(market[key], source[key].filter(item => !EN_HIDDEN[typeof item === 'string' ? item : item.uid]));
+  }
+  for (const uid of ['eminem', 'pamela-90s', 'hoodie-pillow-talk', 'hoodie-barb-wire']) {
+    assert.ok(EN_HIDDEN[uid]);
+    assert.ok(!market.all.some(product => product.uid === uid));
+  }
   const checkout = s => s.slice(s.indexOf('// ======== EN CHECKOUT'),s.indexOf('  function renderSuits'));
   // Only catalog code follows checkout; compare through the deep-link handler boundary.
   const payment = s => checkout(s).split('  // BEGIN SYNCED DROPS')[0];

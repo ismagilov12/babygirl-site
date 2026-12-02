@@ -19,6 +19,7 @@
 
 const crypto = require('crypto');
 const cfg = require('./_config');
+const {EN_HIDDEN} = require('./_en_i18n');
 const tg = require('./_tg');
 const T = cfg.T;
 const ALLOWED_ORIGINS_EXACT = new Set(cfg.ALLOWED_ORIGINS_EXACT);
@@ -227,6 +228,9 @@ module.exports = async function handler(req, res) {
   if (!body.fio || !body.phone) return res.status(400).json({ ok: false, error: 'Missing fio/phone' });
   if (!body.email) return res.status(400).json({ ok: false, error: 'Email required for international payment' });
   if (!Array.isArray(body.items) || body.items.length === 0) return res.status(400).json({ ok: false, error: 'Missing items' });
+  if (body.items.some(item => EN_HIDDEN[String(item?.uid || '').split('|')[0]])) {
+    return res.status(422).json({ ok: false, error: 'An item in your cart is unavailable for international orders.' });
+  }
   if (!body.country || !body.city || !body.address1) return res.status(400).json({ ok: false, error: 'Missing shipping address (country/city/address)' });
 
   const captcha = await verifyTurnstile(body.captchaToken, ip);

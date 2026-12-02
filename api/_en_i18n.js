@@ -110,6 +110,12 @@ module.exports = {
   "beach-spray": "Salt spray for natural texture, volume and beach waves — no stickiness, no over-drying 🩷 Matte beach finish, flexible hold, effortless undone styling. Works on wet or dry hair, any type. A sea-salt & mineral formula structures the hair and defines the wave ❤️‍🔥"
 },
   EN_HIDDEN: {
+  "hoodie-barb-wire": 1,
+  "mug-pamela-anderson": 1,
+  "mug-eminem-teen-people": 1,
+  "only-fans": 1,
+  "crop-only-fans": 1,
+  "hoodie-baby-doll-betty-black": 1,
   "hoodie-pillow-talk": 1,
   "hoodie-hey-arnold": 1,
   "hoodie-smile-horny": 1,
