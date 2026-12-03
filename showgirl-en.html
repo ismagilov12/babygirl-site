@@ -2000,6 +2000,7 @@ Delivery time depends on the destination.</p>
     <h1 id="pmTitle">Title</h1>
     <div class="pm-price pm-price-pairs" id="pmPrice"></div>
     <p class="pm-descr" id="pmDescr"></p>
+    <p class="pm-descr" id="pmFitNote" hidden>Dear girls, before we start making your set, we’ll get in touch to confirm your measurements and discuss any special requests. We’ll take your preferences into account when making your lingerie.</p>
     <div class="pm-specs" id="pmSpecs">
       <div class="pm-spec"><div class="lbl">size</div><div class="val">one size</div></div>
       <div class="pm-spec"><div class="lbl">fabric</div><div class="val">satin &amp;<br>lace</div></div>
@@ -2762,6 +2763,7 @@ Delivery time depends on the destination.</p>
         : '';
       pmPrice.innerHTML = oldPrice + '<span>' + dualPrice(p.price, euro(p.price)) + '</span>';
     })();
+    document.getElementById("pmFitNote").hidden = !ShowgirlOffer.isSet(p.uid, SHOWGIRL_SET_UIDS);
     var _dEn = (window.EN_DESCR || {})[p.uid];
     pmDescr.innerHTML = _dEn ? escapeHtml(_dEn) : (p.description ? escapeHtml(p.description) : 'Showgirl piece · one size · handmade in Ukraine');
     // ==== Specs (динамічні; фолбек — футболкові) ====
