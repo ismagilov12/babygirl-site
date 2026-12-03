@@ -1490,6 +1490,7 @@ footer{background:#0A0809;border-top:1px solid rgba(201,163,95,.2)}
 </style>
 </head>
 <body>
+<script src="/assets/showgirl-offer.js"></script>
 
 <!-- ===== NAV ===== -->
 <nav class="nav scrolled">
@@ -1541,6 +1542,7 @@ footer{background:#0A0809;border-top:1px solid rgba(201,163,95,.2)}
 <section id="top" class="hero">
   <video class="hero-video" data-bg-media="heroVideo" data-bg-poster="heroPoster" autoplay muted loop playsinline preload="metadata"></video>
   <div class="hero-content">
+    <p id="december-offer" hidden style="background:#171014;color:#fff;padding:.7em 1em;font-weight:700">All December, get 50% off your second lingerie set.</p>
     <div class="hero-eyebrow">SHOWGIRL — DROP N°01</div>
     <div class="hero-sub">intimate looks<br><span class="pink">&amp; micro bikinis</span></div>
   </div>
@@ -1808,7 +1810,7 @@ footer{background:#0A0809;border-top:1px solid rgba(201,163,95,.2)}
 <h3>🚚 Delivery</h3>
 <p>We ship across Ukraine with <b>Nova Poshta</b> and worldwide with <b>Nova Global</b> (Nova Poshta International).</p>
 <p>Delivery within Ukraine usually takes <b>3–5 days</b>. Domestic shipping fees follow Nova Poshta’s current rates.</p>
-<p>— Worldwide shipping: <b>€15</b><br>
+<p>— Worldwide shipping: <b>€19</b><br>
 Delivery time depends on the destination.</p>
 <p>The fixed international shipping cost is shown and charged at checkout. <a href="/international-policies#shipping-policy">Customs duties and taxes</a></p>
 <p class="muted">Choose your country at checkout. The site automatically uses UAH payment for Ukraine or EUR payment for international orders.</p>
@@ -2465,7 +2467,10 @@ Delivery time depends on the destination.</p>
 
   // ===== Cart with bundle discount =====
   var cart = [];
-  var BUNDLE_DISCOUNT_PCT = 10;   // -10% на кожен товар, починаючи з 2-го
+  function bundlePercent(){ return ShowgirlOffer.active() ? 50 : 10; }
+  function eligible(line){ return !ShowgirlOffer.active() || ShowgirlOffer.isSet(line.uid, SHOWGIRL_SET_UIDS); }
+  function discountedUnit(n){ return ShowgirlOffer.active() ? n === 2 : n >= 2; }
+  document.getElementById('december-offer').hidden = !ShowgirlOffer.active();
 
   function getSlotPct(){
     try {
@@ -2506,15 +2511,15 @@ Delivery time depends on the destination.</p>
       var unitPrice = unitPriceWithSlot(line.price);
       for (var i = 0; i < line.qty; i++){
         subtotal += unitPrice;
-        if (unitIdx >= 1){
+        if (eligible(line) && discountedUnit(++unitIdx)){
           // bundle: −10% на каждый юнит начиная со второго
-          var disc = Math.round(unitPrice * BUNDLE_DISCOUNT_PCT / 100);
+          var disc = Math.round(unitPrice * bundlePercent() / 100);
           bundleDiscount += disc;
           total += (unitPrice - disc);
         } else {
           total += unitPrice;
         }
-        unitIdx++;
+
       }
     });
     return { subtotal: subtotal, bundleDiscount: bundleDiscount, total: total, totalUnits: unitIdx, slotPct: slotPct };
@@ -2529,12 +2534,12 @@ Delivery time depends on the destination.</p>
         var promoUnit=baseEur*(100-slotPct)/100;
         subtotal+=promoUnit;
         var finalUnit=promoUnit;
-        if(unitIdx>=1){
-          finalUnit=promoUnit*(100-BUNDLE_DISCOUNT_PCT)/100;
+        if(eligible(line) && discountedUnit(++unitIdx)){
+          finalUnit=promoUnit*(100-bundlePercent())/100;
           bundleDiscount+=promoUnit-finalUnit;
         }
         total+=finalUnit;
-        unitIdx++;
+
       }
     });
     return {
@@ -2548,10 +2553,13 @@ Delivery time depends on the destination.</p>
   function calcTotal(){ return calcBreakdown().total; }
 
   function bundleBanner(totalUnits){
+    if (ShowgirlOffer.active()) {
+      return totalUnits >= 2 ? '<div class="bundle-banner active">50% off your second lingerie set ✓</div>' : '<div class="bundle-banner">Get 50% off when you add a second lingerie set.</div>';
+    }
     if (totalUnits >= 2){
-      return '<div class="bundle-banner active">🎁 <b>−' + BUNDLE_DISCOUNT_PCT + '%</b> off every item from the 2nd one <span class="check">✓</span></div>';
+      return '<div class="bundle-banner active">🎁 <b>−' + bundlePercent() + '%</b> off every item from the 2nd one <span class="check">✓</span></div>';
     } else {
-      return '<div class="bundle-banner">🎁 add 1 more item — get <b>−' + BUNDLE_DISCOUNT_PCT + '%</b> off the 2nd</div>';
+      return '<div class="bundle-banner">🎁 add 1 more item — get <b>−' + bundlePercent() + '%</b> off the 2nd</div>';
     }
   }
 
@@ -2588,7 +2596,7 @@ Delivery time depends on the destination.</p>
         html += '<div class="total-row sub"><span>items</span><span>' + summaryMoney(b.subtotal,eb.subtotal) + '</span></div>';
       }
       if (b.bundleDiscount > 0) {
-        html += '<div class="total-row disc"><span>− 2nd item deal (' + BUNDLE_DISCOUNT_PCT + '%)</span><span>−' + summaryMoney(b.bundleDiscount,eb.bundleDiscount) + '</span></div>';
+        html += '<div class="total-row disc"><span>− ' + (ShowgirlOffer.active() ? 'Second lingerie set' : '2nd item deal') + ' (' + bundlePercent() + '%)</span><span>−' + summaryMoney(b.bundleDiscount,eb.bundleDiscount) + '</span></div>';
       }
       html += '<div class="total-row main"><span>items total</span><span class="num">' + summaryMoney(b.total,eb.total) + '</span></div>';
       $total.innerHTML = html;
@@ -2610,7 +2618,7 @@ Delivery time depends on the destination.</p>
     setTimeout(function(){ t.classList.add('hide'); setTimeout(function(){ if (t.parentNode) t.parentNode.removeChild(t); }, 400); }, 2400);
   }
 
-  function totalUnits(){ return cart.reduce(function(s, l){ return s + l.qty; }, 0); }
+  function totalUnits(){ return cart.reduce(function(s, l){ return s + (eligible(l) ? l.qty : 0); }, 0); }
 
   function addToCart(uid, colorCode){
     var p = D.all.find(function(x){ return x.uid === uid; });
@@ -2630,7 +2638,7 @@ Delivery time depends on the destination.</p>
     try { window.bgTrack && window.bgTrack('add_to_cart', { product_uid: uid, value: p.price }); } catch(e){}
     // Если перешли через границу 1→2, показать toast
     if (was < 2 && now >= 2){
-      showToast('🎁 <b>−' + BUNDLE_DISCOUNT_PCT + '%</b> applied to your 2nd item ♥');
+      showToast('🎁 <b>−' + bundlePercent() + '%</b> applied to your ' + (ShowgirlOffer.active() ? 'second lingerie set' : '2nd item') + ' ♥');
     }
   }
 
@@ -2930,7 +2938,7 @@ Delivery time depends on the destination.</p>
   var EN_Z2=['DE','AT','FR','IT','ES','NL','BE','LU','PT','IE','DK','SE','FI','GR','LT','LV','EE','SI','HR','BG','CH','NO'];
   var EN_Z3=['GB'];
   var EN_Z4=['US','CA'];
-  var EN_ZINFO={z1:{eur:15,days:'3–6'},z2:{eur:15,days:'4–8'},z3:{eur:15,days:'5–9'},z4:{eur:15,days:'7–14'},z5:{eur:15,days:'10–20'}};
+  var EN_ZINFO={z1:{eur:19,days:'3–6'},z2:{eur:19,days:'4–8'},z3:{eur:19,days:'5–9'},z4:{eur:19,days:'7–14'},z5:{eur:19,days:'10–20'}};
   function isUkraineCountry(c){ return String(c||'').toUpperCase()==='UA'; }
   function enZone(c){ c=String(c||'').toUpperCase(); if(isUkraineCountry(c))return 'ua'; if(EN_Z1.indexOf(c)>=0)return 'z1'; if(EN_Z2.indexOf(c)>=0)return 'z2'; if(EN_Z3.indexOf(c)>=0)return 'z3'; if(EN_Z4.indexOf(c)>=0)return 'z4'; return c?'z5':null; }
   function enShipInfo(c){ var z=enZone(c); if(z==='ua')return {eur:0,days:'1–3',domestic:true}; return z?EN_ZINFO[z]:null; }
@@ -3141,7 +3149,7 @@ Delivery time depends on the destination.</p>
       }catch(err){}
       var orderPayload={
         stage:'final',fio:fio,phone:phone,city:city,wh:addr,payment:'card',
-        promo_code:promo,bundle_discount_pct:BUNDLE_DISCOUNT_PCT,items:items,
+        promo_code:promo,bundle_discount_pct:bundlePercent(),items:items,
         session_id:window.SESSION_ID||null,referrer:document.referrer||null,landing_url:window.LANDING_URL||location.href
       };
       fetch('/api/order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(orderPayload)})
@@ -3150,7 +3158,7 @@ Delivery time depends on the destination.</p>
         if(!x.httpOk||!x.d.ok)throw new Error((x.d&&x.d.error)||'order error');
         return fetch('/api/wayforpay',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
           orderReference:x.d.order_num,items:cart.map(function(c){return {uid:c.uid,qty:c.qty};}),
-          payment_method:'card',promo_code:promo,bundle_discount_pct:BUNDLE_DISCOUNT_PCT,
+          payment_method:'card',promo_code:promo,bundle_discount_pct:bundlePercent(),
           clientFirstName:fio.split(' ')[0]||'',clientLastName:fio.split(' ').slice(1).join(' ')||'',
           clientEmail:email,clientPhone:phone
         })});
@@ -3175,7 +3183,7 @@ Delivery time depends on the destination.</p>
 
     var payload={
       fio:fio,phone:phone,email:email,country:country,city:city,zip:zip,address1:addr,
-      promo_code:promo,bundle_discount_pct:BUNDLE_DISCOUNT_PCT,return_path:'/',items:items,
+      promo_code:promo,bundle_discount_pct:bundlePercent(),return_path:'/',items:items,
       session_id:window.SESSION_ID||null,referrer:document.referrer||null,landing_url:window.LANDING_URL||location.href
     };
     fetch('/api/westernbid',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})

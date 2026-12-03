@@ -1,3 +1,4 @@
+const showgirlOffer = require('../assets/showgirl-offer');
 // api/wayforpay.js — створює payment intent у WayForPay.
 
 const crypto = require('crypto');
@@ -197,7 +198,6 @@ module.exports = async function handler(req, res) {
   // береться з фронту як параметр UX, але обмежується розумним діапазоном.
   const isBlackFriday = blackFriday.requested(body);
   const promoCodeIn  = (!isBlackFriday && typeof body.promo_code === 'string' ? body.promo_code : '').trim();
-  const bundlePctIn  = isBlackFriday ? 0 : Math.max(0, Math.min(50, parseInt(body.bundle_discount_pct || 0, 10) || 0));
 
   if (!orderReference || typeof orderReference !== 'string') {
     return res.status(400).json({ error: 'orderReference is required' });
@@ -207,6 +207,8 @@ module.exports = async function handler(req, res) {
   }
 
   const isShowgirl = items.some(item => String(item.uid || '').startsWith('sg-'));
+  const decemberOffer = isShowgirl && showgirlOffer.active();
+  const bundlePctIn  = isShowgirl ? (decemberOffer ? 50 : 10) : isBlackFriday ? 0 : Math.max(0, Math.min(50, parseInt(body.bundle_discount_pct || 0, 10) || 0));
   if (isShowgirl && payment_method !== 'card') {
     return res.status(400).json({ ok: false, error: 'Showgirl: доступна лише повна оплата карткою.' });
   }
@@ -243,7 +245,7 @@ module.exports = async function handler(req, res) {
   const promo = wheelPromoPct !== null
     ? { valid: wheelPromoPct > 0, percent: wheelPromoPct }
     : await validatePromoServer(promoCodeIn, subtotal);
-  const discounted = applyDiscounts(priceResult.breakdown, bundlePctIn, promo.percent);
+  const discounted = applyDiscounts(decemberOffer ? showgirlOffer.priceLines(priceResult.breakdown, SHOWGIRL_SET_UIDS) : priceResult.breakdown, decemberOffer ? 0 : bundlePctIn, promo.percent);
   const fullOrderAmount = discounted.total;
   if (!(fullOrderAmount > 0)) {
     return res.status(400).json({ error: 'Discounted amount is not positive' });

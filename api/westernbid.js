@@ -1,3 +1,4 @@
+const showgirlOffer = require('../assets/showgirl-offer');
 // api/westernbid.js — BabyGirl international checkout (EN version, /en) via Western Bid.
 // Скелет із ULTERA api/westernbid.js, адаптовано під BabyGirl (_config, bg_* таблиці,
 // промо/бандл-знижки як в api/wayforpay.js). Створює замовлення в bg_orders
@@ -114,7 +115,7 @@ function applyShowgirlSetPrices(result) {
 
 async function computeTotal(items) {
   const payload = (items || []).map(it => ({
-    uid: String(it.uid || ''),
+    uid: String(it.uid || '').split('|')[0],
     qty: parseInt(it.qty || 1, 10)
   }));
   const result = await sb('rpc/compute_order_total', {
@@ -243,7 +244,8 @@ module.exports = async function handler(req, res) {
   let appliedPromoCode = null;
   let appliedPromoPct = 0;
   const isShowgirl = body.items.some(item => String(item.uid || '').startsWith('sg-'));
-  const bundlePctIn = Math.max(0, Math.min(50, parseInt(body.bundle_discount_pct || 0, 10) || 0));
+  const decemberOffer = isShowgirl && showgirlOffer.active();
+  const bundlePctIn = isShowgirl ? (decemberOffer ? 50 : 10) : Math.max(0, Math.min(50, parseInt(body.bundle_discount_pct || 0, 10) || 0));
   if (priced && priced.ok && Number(priced.total) > 0) {
     const subtotal = Number(priced.total);
     const promoCode = String(body.promo_code || '').toUpperCase().trim();
@@ -258,9 +260,10 @@ module.exports = async function handler(req, res) {
       appliedPromoCode = String(body.promo_code || '').toUpperCase().trim();
       appliedPromoPct = promo.percent;
     }
-    discounted = applyDiscounts(priced.breakdown, bundlePctIn, appliedPromoPct);
+    discounted = applyDiscounts(decemberOffer ? showgirlOffer.priceLines(priced.breakdown, SHOWGIRL_SET_UIDS) : priced.breakdown, decemberOffer ? 0 : bundlePctIn, appliedPromoPct);
     uahTotal = discounted.total;
   } else {
+    if (isShowgirl) return res.status(503).json({ ok: false, error: 'Unable to verify item prices. Please try again.' });
     // Фолбек на клієнтські ціни (без знижок), щоб не блокувати продаж.
     uahTotal = (body.items || []).reduce(function (s, it) {
       return s + (parseFloat(it.price) || 0) * (parseInt(it.qty || 1, 10));
@@ -290,7 +293,7 @@ module.exports = async function handler(req, res) {
     amountNum = Math.round((uahTotal / fx) * 100) / 100;
   }
   const amount = amountNum.toFixed(2);
-  const shipEur = isShowgirl ? 15 : shippingEur(body.country);
+  const shipEur = isShowgirl ? 19 : shippingEur(body.country);
   const totalEur = Math.round((amountNum + shipEur) * 100) / 100;
 
   const wbLogin = process.env.WB_LOGIN;
@@ -387,11 +390,17 @@ module.exports = async function handler(req, res) {
 
   // Построчні позиції — по докам WB всі шість полів обовʼязкові.
   const lineByUid = discounted ? discounted.lines : null;
-  (body.items || []).forEach(function (it, i) {
+  const invoiceItems = isShowgirl ? discounted.lines.map(line => {
+    const item = body.items.find(it => String(it.uid).split('|')[0] === String(line.uid).split('|')[0]);
+    return { ...item, qty: line.qty, unitPriceAfter: line.unitPriceAfter };
+  }) : body.items;
+  invoiceItems.forEach(function (it, i) {
     const n = i + 1;
     const line = lineByUid ? lineByUid.find(function (b) { return b.uid === String(it.uid || ''); }) : null;
     const unitUah = (line ? Number(line.unitPriceAfter) : (parseFloat(it.price) || 0)) * markup;
-    const unitCur = Math.round((unitUah / fx) * 100) / 100;
+    const unitCur = isShowgirl
+      ? showgirlGoodsEur([{ uid: it.uid, qty: 1, unitPriceAfter: it.unitPriceAfter }], markup, fx)
+      : Math.round((unitUah / fx) * 100) / 100;
     const baseUid = String(it.uid || '').split('|')[0];
     const label = (it.title || 'BabyGirl item') + (it.color_name ? ' / ' + it.color_name : '') + (it.size ? ' / ' + it.size : '');
     fields['item_name_' + n] = label;

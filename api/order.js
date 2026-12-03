@@ -1,3 +1,4 @@
+const showgirlOffer = require('../assets/showgirl-offer');
 // api/order.js — frontend → Supabase (+ optional KeyCRM proxy)
 // Скелет із досвіду ULTERA · v3 hardened
 
@@ -220,6 +221,8 @@ module.exports = async function handler(req, res) {
 
   const isShowgirl = body.items.some(item => String(item.uid || '').startsWith('sg-'));
   const isBlackFriday = blackFriday.requested(body);
+  const decemberOffer = isShowgirl && showgirlOffer.active();
+  const bundlePctIn = isShowgirl ? (decemberOffer ? 50 : 10) : isBlackFriday ? 0 : Math.max(0, Math.min(50, parseInt(body.bundle_discount_pct || 0, 10) || 0));
   if (isBlackFriday && isShowgirl) {
     return res.status(400).json({ ok: false, error: 'Акція Black Friday діє тільки для BabyGirl.' });
   }
@@ -249,7 +252,6 @@ module.exports = async function handler(req, res) {
   let subtotal = null;
   let appliedPromoCode = null;
   let appliedPromoPct  = 0;
-  const bundlePctIn = isBlackFriday ? 0 : Math.max(0, Math.min(50, parseInt(body.bundle_discount_pct || 0, 10) || 0));
   if (priced && priced.ok) {
     subtotal = Number(priced.total);
     // Серверно валідуємо промо (не довіряємо percent з фронту).
@@ -265,7 +267,7 @@ module.exports = async function handler(req, res) {
       appliedPromoCode = String(body.promo_code || '').toUpperCase().trim();
       appliedPromoPct  = promo.percent;
     }
-    total = applyDiscounts(priced.breakdown, bundlePctIn, appliedPromoPct);
+    total = applyDiscounts(decemberOffer ? showgirlOffer.priceLines(priced.breakdown, SHOWGIRL_SET_UIDS) : priced.breakdown, decemberOffer ? 0 : bundlePctIn, appliedPromoPct);
     if (!(total > 0)) total = subtotal;
   } else {
     if (!isLead && body.payment === 'card') {
