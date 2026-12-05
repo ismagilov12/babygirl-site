@@ -92,7 +92,7 @@ replace('\n  applyRegularTeeSale(D.all);', `
 replace('if (row.active === false) inactiveUids[row.uid] = true;', 'if (!campaignIncludes(row)) inactiveUids[row.uid] = true;');
 replace('} else { Object.assign(byUid[row.uid], row); }', '} else { delete byUid[row.uid]._bfApplied; Object.assign(byUid[row.uid], row); }');
 replace("    try { pct = parseInt(sessionStorage.getItem('bg_promo_pct') || '0', 10) || 0; } catch(e){}", '');
-replace('var BUNDLE_DISCOUNT_PCT = 10;', 'var BUNDLE_DISCOUNT_PCT = 0;');
+replace('var BUNDLE_DISCOUNT_PCT = 40;', 'var BUNDLE_DISCOUNT_PCT = 0;');
 replace(/  function getSlotPct\(\)\{[\s\S]*?\n  \}/, '  function getSlotPct(){ return 0; }');
 replace(/  function bundleBanner\(totalUnits\)\{[\s\S]*?\n  \}/, '');
 replace('$body.innerHTML = bundleBanner(b.totalUnits) + lines;', '$body.innerHTML = lines;');

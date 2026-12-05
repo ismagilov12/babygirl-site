@@ -1289,6 +1289,7 @@ body.pm-open{overflow:hidden}
 <link rel="stylesheet" href="/assets/babygirl-installments.css?v=20261026">
 <script defer src="/assets/babygirl-installments.js?v=20261026"></script>
 <style>#pmVersions{display:flex;flex-direction:column;gap:8px;margin:0 0 18px}#pmVersions button{font:inherit;font-size:14px;line-height:1.4;text-align:left;padding:12px;border:2px solid #171717;border-radius:10px;background:#fff;cursor:pointer}#pmVersions button.active{background:#ffd8eb;box-shadow:2px 2px 0 #171717}#pmVersions .pm-colors-label{font-size:12px;font-weight:700}</style>
+<script src="/assets/babygirl-offer.js"></script>
 </head>
 <body>
 
@@ -1346,6 +1347,7 @@ body.pm-open{overflow:hidden}
 <section id="top" class="hero">
   <video class="hero-video" data-bg-media="heroVideo" data-bg-poster="heroPoster" autoplay muted loop playsinline preload="metadata"></video>
   <div class="hero-content">
+    <div style="display:inline-block;max-width:94%;background:#ffacd2;color:#171017;padding:10px 14px;border:2px solid;border-radius:12px;margin-bottom:12px;text-shadow:none;line-height:1.25"><strong style="display:block;font-size:clamp(22px,5vw,38px)">−40% на другу річ</strong><span style="display:block;font:600 15px/1.35 Arial,sans-serif">Обирай дві футболки, худі чи костюми в будь-якому поєднанні. Знижка вже в кошику.</span></div>
     <div class="hero-eyebrow">★ DROP N°1 · 2026 ★</div>
     <div class="hero-sub">pink · soft<br><span class="pink">oversized</span></div>
   </div>
@@ -2753,7 +2755,7 @@ body.pm-open{overflow:hidden}
 
   // ===== Cart with bundle discount =====
   var cart = [];
-  var BUNDLE_DISCOUNT_PCT = 10;   // -10% на кожен товар, починаючи з 2-го
+  var BUNDLE_DISCOUNT_PCT = 40;
 
   function getSlotPct(){
     try { return parseInt(sessionStorage.getItem('bg_promo_pct') || '0', 10) || 0; } catch(e){ return 0; }
@@ -2767,34 +2769,22 @@ body.pm-open{overflow:hidden}
 
   // Считает: subtotal (без bundle), bundleDiscount, total
   function calcBreakdown(){
+    var catalog = new Map(D.all.map(p => [p.uid, p.family]));
     var slotPct = getSlotPct();
-    var subtotal = 0, bundleDiscount = 0, total = 0;
-    var unitIdx = 0;
-    cart.forEach(function(line){
-      var unitPrice = unitPriceWithSlot(line.price);
-      for (var i = 0; i < line.qty; i++){
-        subtotal += unitPrice;
-        if (unitIdx >= 1){
-          // bundle: −10% на каждый юнит начиная со второго
-          var disc = Math.round(unitPrice * BUNDLE_DISCOUNT_PCT / 100);
-          bundleDiscount += disc;
-          total += (unitPrice - disc);
-        } else {
-          total += unitPrice;
-        }
-        unitIdx++;
-      }
-    });
-    return { subtotal: subtotal, bundleDiscount: bundleDiscount, total: total, totalUnits: unitIdx, slotPct: slotPct };
+    var result = BabyGirlOffer.priceCart(cart.map(line => ({
+      unit_price: line.price, qty: line.qty, family: catalog.get(line.uid.split('|')[0])
+    })), slotPct, BUNDLE_DISCOUNT_PCT);
+    return Object.assign(result, { totalUnits: result.eligible, slotPct: slotPct });
   }
   function calcTotal(){ return calcBreakdown().total; }
 
   function bundleBanner(totalUnits){
     if (totalUnits >= 2){
-      return '<div class="bundle-banner active">🎁 знижка <b>−' + BUNDLE_DISCOUNT_PCT + '%</b> на кожну річ з другої <span class="check">✓</span></div>';
-    } else {
-      return '<div class="bundle-banner">🎁 додай ще 1 річ — і отримай <b>−' + BUNDLE_DISCOUNT_PCT + '%</b> на другу</div>';
+      return '<div class="bundle-banner active">🎁 знижка <b>−' + BUNDLE_DISCOUNT_PCT + '%</b> на другу акційну річ <span class="check">✓</span></div>';
+    } else if (totalUnits === 1) {
+      return '<div class="bundle-banner">🎁 додай ще футболку, худі або костюм — і отримай <b>−' + BUNDLE_DISCOUNT_PCT + '%</b> на другу</div>';
     }
+    return '';
   }
 
   function renderCart(){
@@ -2814,6 +2804,8 @@ body.pm-open{overflow:hidden}
         } else {
           priceStr = unitP + '₴ × ' + i.qty;
         }
+        var deal = b.lines.find(line => line.index === idx && line.discounted);
+        if (deal) priceStr += '<br><b>1 × ' + deal.unit_price + '₴' + ' (−40%)</b>';
         return '<div class="cart-line">'
           + img
           + '<div class="info"><div class="name">' + escapeHtml(i.title)
@@ -2864,7 +2856,7 @@ body.pm-open{overflow:hidden}
   function addToCart(uid, colorCode, sizeVal){
     var p = D.all.find(function(x){ return x.uid === uid; });
     if (!p) return;
-    var was = totalUnits();
+    var was = calcBreakdown().eligible;
     // Resolve color: explicit arg (from grid swatch) -> modal selection -> first color (never empty for multi-color items)
     var sel = colorCode || ((Array.isArray(p.colors) && pmSelectedColor) ? pmSelectedColor : null);
     if (Array.isArray(p.colors) && p.colors.length && !sel) sel = p.colors[0].code;
@@ -2878,7 +2870,7 @@ body.pm-open{overflow:hidden}
     var ex = cart.find(function(c){ return c.uid === cartUid && (c.size || '') === (sz || ''); });
     if (ex) ex.qty += 1;
     else cart.push({ uid: cartUid, title: p.title, color_name: col ? col.name : (p.color_name || ''), size: sz, price: p.price, price_old: Number(p.price_old || 0) || null, qty: 1, photo: col ? col.photo : (p.photo_main || (p.photos && p.photos[0]) || '') });
-    var now = totalUnits();
+    var now = calcBreakdown().eligible;
     renderCart(); openCart();
     try{ !window.BG_CATALOG_PAUSED && window.__bgUpsell && window.__bgUpsell(p, {cart:cart, render:renderCart, open:openCart, all:(typeof D!=="undefined"&&D.all)||[]}); }catch(e){}
     if (typeof fbq === 'function') fbq('track', 'AddToCart', { content_ids:[uid], value:p.price, currency:'UAH' });
@@ -3418,7 +3410,7 @@ body.pm-open{overflow:hidden}
             items: cart.map(function(c){ return { uid: c.uid, qty: c.qty }; }),
             payment_method: payload.payment,
             promo_code: promo,                            // ← застосовувати знижку серверно
-            bundle_discount_pct: BUNDLE_DISCOUNT_PCT,     // ← bundle −10% з 2-ї одиниці
+            bundle_discount_pct: BUNDLE_DISCOUNT_PCT,
             clientFirstName: fio.split(' ')[0] || '',
             clientLastName: fio.split(' ').slice(1).join(' ') || '',
             clientEmail: '', clientPhone: phone
@@ -3612,7 +3604,7 @@ body.pm-open{overflow:hidden}
       bullets:[
         ['🖤','<b>Оверсайз-фасон</b> з обʼємним капюшоном і приспущеним плечем. Тринитка-петля — тепло, але не парко.'],
         ['🔥','<b class="hl">Великий готичний принт на всю спину</b> і мінімалістичне лого на грудях.'],
-        ['🎀','<b>5 кольорів · one size (oversized).</b> Друга річ у замовленні — ще −10%.'],
+        ['🎀','<b>5 кольорів · one size (oversized).</b> −40% на другу футболку, худі чи костюм.'],
         ['📦','<b>Відправка за 3–5 днів</b> з моменту замовлення, Новою поштою.']
       ]},
     { uid:'zip-baby-girl', id:'zip', t1:'baby girl', t2:'zip hoodie',
@@ -3622,7 +3614,7 @@ body.pm-open{overflow:hidden}
       bullets:[
         ['🤍','<b>Повна блискавка</b> і обʼємний капюшон. Тринитка-петля всередині — мʼяко й тепло.'],
         ['🎀','<b class="hl">Вишивка «baby girl»</b> на грудях + кишені-кенгуру.'],
-        ['✨','<b>4 кольори · one size (oversized).</b> Друга річ у замовленні — ще −10%.'],
+        ['✨','<b>4 кольори · one size (oversized).</b> −40% на другу футболку, худі чи костюм.'],
         ['📦','<b>Відправка за 3–5 днів</b> з моменту замовлення, Новою поштою.']
       ]},
     { uid:'hoodie-mask-baby-girl', id:'mask', t1:'baby girl', t2:'mask hoodie',
@@ -3632,7 +3624,7 @@ body.pm-open{overflow:hidden}
       bullets:[
         ['🖤','<b class="hl">Капюшон-маска.</b> Коротка блискавка з високим коміром: піднімаєш — і закриває пів обличчя.'],
         ['🔥','<b>Щільний фліс</b> + кишеня-кенгуру. Вишивка «baby girl» біля блискавки.'],
-        ['🎀','<b>2 кольори · one size (oversized).</b> Друга річ у замовленні — ще −10%.'],
+        ['🎀','<b>2 кольори · one size (oversized).</b> −40% на другу футболку, худі чи костюм.'],
         ['📦','<b>Відправка за 3–5 днів</b> з моменту замовлення, Новою поштою.']
       ]}
 

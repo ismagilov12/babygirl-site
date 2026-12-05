@@ -1,3 +1,4 @@
+const priceBabyGirl = require('./_babygirl-offer');
 const showgirlOffer = require('../assets/showgirl-offer');
 // api/order.js — frontend → Supabase (+ optional KeyCRM proxy)
 // Скелет із досвіду ULTERA · v3 hardened
@@ -222,7 +223,7 @@ module.exports = async function handler(req, res) {
   const isShowgirl = body.items.some(item => String(item.uid || '').startsWith('sg-'));
   const isBlackFriday = blackFriday.requested(body);
   const decemberOffer = isShowgirl && showgirlOffer.active();
-  const bundlePctIn = isShowgirl ? (decemberOffer ? 50 : 10) : isBlackFriday ? 0 : Math.max(0, Math.min(50, parseInt(body.bundle_discount_pct || 0, 10) || 0));
+  let bundlePctIn = isShowgirl ? (decemberOffer ? 50 : 10) : 0;
   if (isBlackFriday && isShowgirl) {
     return res.status(400).json({ ok: false, error: 'Акція Black Friday діє тільки для BabyGirl.' });
   }
@@ -248,6 +249,7 @@ module.exports = async function handler(req, res) {
     }
     body.items = blackFriday.priceItems(body.items, priced);
   }
+  let offerItems = null;
   let total = null;
   let subtotal = null;
   let appliedPromoCode = null;
@@ -267,10 +269,14 @@ module.exports = async function handler(req, res) {
       appliedPromoCode = String(body.promo_code || '').toUpperCase().trim();
       appliedPromoPct  = promo.percent;
     }
-    total = applyDiscounts(decemberOffer ? showgirlOffer.priceLines(priced.breakdown, SHOWGIRL_SET_UIDS) : priced.breakdown, decemberOffer ? 0 : bundlePctIn, appliedPromoPct);
+    const regularOffer = !isShowgirl && !isBlackFriday ? await priceBabyGirl(body.items, priced.breakdown, appliedPromoPct, sb, T.PRODUCTS) : null;
+    if (!isShowgirl && !isBlackFriday && !regularOffer) return res.status(503).json({ error: 'Unable to verify the cart price. Please try again.' });
+    if (regularOffer && regularOffer.bundleDiscount > 0) bundlePctIn = 40;
+    if (regularOffer) offerItems = regularOffer.lines.map(line => ({ ...body.items[line.index], price: line.unit_price, qty: line.qty }));
+    total = regularOffer ? regularOffer.total : applyDiscounts(decemberOffer ? showgirlOffer.priceLines(priced.breakdown, SHOWGIRL_SET_UIDS) : priced.breakdown, decemberOffer ? 0 : bundlePctIn, appliedPromoPct);
     if (!(total > 0)) total = subtotal;
   } else {
-    if (!isLead && body.payment === 'card') {
+    if (!isLead && (!isShowgirl || body.payment === 'card')) {
       const fbTotal = (body.items || []).reduce(
         (s2, it) => s2 + (parseFloat(it.price) || 0) * (parseInt(it.qty || 1, 10)), 0);
       await saveFailedCheckout(body, 'price-verify', fbTotal);
@@ -316,7 +322,7 @@ module.exports = async function handler(req, res) {
     delivery_branch: body.wh || '',
     payment_method: body.payment || (isLead ? null : 'np'),
     payment_status: isLead ? 'lead' : (body.payment === 'card' ? 'pending' : 'cod'),
-    items: body.items,
+    items: offerItems || body.items,
     total: total,
     status: isLead ? 'lead' : 'new',
     notes: baseNotes + largeOrderPrepaymentNote + discountNote,
@@ -383,11 +389,11 @@ module.exports = async function handler(req, res) {
       status: 'not_paid',
       description: body.payment === 'card' ? 'Оплата карткою' : 'Наложений платіж'
     }] : [],
-    products: (body.items || []).map(it => {
+    products: (offerItems || body.items || []).map(it => {
       const line = priced && priced.breakdown
         ? priced.breakdown.find(b => b.uid === baseUid(it.uid))
         : null;
-      const unit = line ? Number(line.unit_price) : (parseFloat(it.price) || 0);
+      const unit = offerItems ? it.price : line ? Number(line.unit_price) : (parseFloat(it.price) || 0);
       return {
         sku: String(it.uid || ''),
         name: it.title + (it.color_name ? ' / ' + it.color_name : '') + (it.size ? ' / р.' + it.size : ''),

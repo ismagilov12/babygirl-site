@@ -1,3 +1,4 @@
+const priceBabyGirl = require('./_babygirl-offer');
 const showgirlOffer = require('../assets/showgirl-offer');
 // api/westernbid.js — BabyGirl international checkout (EN version, /en) via Western Bid.
 // Скелет із ULTERA api/westernbid.js, адаптовано під BabyGirl (_config, bg_* таблиці,
@@ -245,7 +246,7 @@ module.exports = async function handler(req, res) {
   let appliedPromoPct = 0;
   const isShowgirl = body.items.some(item => String(item.uid || '').startsWith('sg-'));
   const decemberOffer = isShowgirl && showgirlOffer.active();
-  const bundlePctIn = isShowgirl ? (decemberOffer ? 50 : 10) : Math.max(0, Math.min(50, parseInt(body.bundle_discount_pct || 0, 10) || 0));
+  let bundlePctIn = isShowgirl ? (decemberOffer ? 50 : 10) : 0;
   if (priced && priced.ok && Number(priced.total) > 0) {
     const subtotal = Number(priced.total);
     const promoCode = String(body.promo_code || '').toUpperCase().trim();
@@ -260,14 +261,14 @@ module.exports = async function handler(req, res) {
       appliedPromoCode = String(body.promo_code || '').toUpperCase().trim();
       appliedPromoPct = promo.percent;
     }
-    discounted = applyDiscounts(decemberOffer ? showgirlOffer.priceLines(priced.breakdown, SHOWGIRL_SET_UIDS) : priced.breakdown, decemberOffer ? 0 : bundlePctIn, appliedPromoPct);
+    const regularOffer = !isShowgirl ? await priceBabyGirl(body.items, priced.breakdown, appliedPromoPct, sb, T.PRODUCTS) : null;
+    if (!isShowgirl && !regularOffer) return res.status(503).json({ error: 'Unable to verify the cart price. Please try again.' });
+    if (regularOffer && regularOffer.bundleDiscount > 0) bundlePctIn = 40;
+    discounted = regularOffer ? { total: regularOffer.total, lines: regularOffer.lines.map(line => ({ ...line, unitPriceAfter: line.unit_price })) } : applyDiscounts(decemberOffer ? showgirlOffer.priceLines(priced.breakdown, SHOWGIRL_SET_UIDS) : priced.breakdown, decemberOffer ? 0 : bundlePctIn, appliedPromoPct);
     uahTotal = discounted.total;
   } else {
-    if (isShowgirl) return res.status(503).json({ ok: false, error: 'Unable to verify item prices. Please try again.' });
-    // Фолбек на клієнтські ціни (без знижок), щоб не блокувати продаж.
-    uahTotal = (body.items || []).reduce(function (s, it) {
-      return s + (parseFloat(it.price) || 0) * (parseInt(it.qty || 1, 10));
-    }, 0);
+    return res.status(503).json({ ok: false, error: 'Unable to verify item prices. Please try again.' });
+
   }
   if (!(uahTotal > 0)) return res.status(400).json({ ok: false, error: 'Invalid total' });
 
@@ -389,15 +390,13 @@ module.exports = async function handler(req, res) {
   }
 
   // Построчні позиції — по докам WB всі шість полів обовʼязкові.
-  const lineByUid = discounted ? discounted.lines : null;
-  const invoiceItems = isShowgirl ? discounted.lines.map(line => {
-    const item = body.items.find(it => String(it.uid).split('|')[0] === String(line.uid).split('|')[0]);
+  const invoiceItems = discounted ? discounted.lines.map(line => {
+    const item = line.index != null ? body.items[line.index] : body.items.find(it => String(it.uid).split('|')[0] === String(line.uid).split('|')[0]);
     return { ...item, qty: line.qty, unitPriceAfter: line.unitPriceAfter };
   }) : body.items;
   invoiceItems.forEach(function (it, i) {
     const n = i + 1;
-    const line = lineByUid ? lineByUid.find(function (b) { return b.uid === String(it.uid || ''); }) : null;
-    const unitUah = (line ? Number(line.unitPriceAfter) : (parseFloat(it.price) || 0)) * markup;
+    const unitUah = Number(it.unitPriceAfter) * markup;
     const unitCur = isShowgirl
       ? showgirlGoodsEur([{ uid: it.uid, qty: 1, unitPriceAfter: it.unitPriceAfter }], markup, fx)
       : Math.round((unitUah / fx) * 100) / 100;

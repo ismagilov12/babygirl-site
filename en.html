@@ -1293,6 +1293,7 @@ body.pm-open{overflow:hidden}
 .intl-merchant { max-width: 65ch; margin: 1.25rem auto 0; padding: 1rem 1.25rem; background: #fff9fc; color: #261a22; border: 2px solid currentColor; border-radius: .875rem; }
 .cart-form[hidden] .intl-order-note { display: none; }
 </style>
+<script src="/assets/babygirl-offer.js"></script>
 </head>
 <body>
 
@@ -1350,6 +1351,7 @@ body.pm-open{overflow:hidden}
 <section id="top" class="hero">
   <video class="hero-video" data-bg-media="heroVideo" data-bg-poster="heroPoster" autoplay muted loop playsinline preload="metadata"></video>
   <div class="hero-content">
+    <div style="display:inline-block;max-width:94%;background:#ffacd2;color:#171017;padding:10px 14px;border:2px solid;border-radius:12px;margin-bottom:12px;text-shadow:none;line-height:1.25"><strong style="display:block;font-size:clamp(22px,5vw,38px)">40% off your second item</strong><span style="display:block;font:600 15px/1.35 Arial,sans-serif">Mix any two tees, hoodies or tracksuits. Your discount is applied in the cart.</span></div>
     <div class="hero-eyebrow">★ DROP N°1 · 2026 ★</div>
     <div class="hero-sub">pink · soft<br><span class="pink">oversized</span></div>
   </div>
@@ -2787,7 +2789,7 @@ Object.assign(window.EN_DESCR, {
 
   // ===== Cart with bundle discount =====
   var cart = [];
-  var BUNDLE_DISCOUNT_PCT = 10;   // -10% на кожен товар, починаючи з 2-го
+  var BUNDLE_DISCOUNT_PCT = 40;
 
   function getSlotPct(){
     try { return parseInt(sessionStorage.getItem('bg_promo_pct') || '0', 10) || 0; } catch(e){ return 0; }
@@ -2801,34 +2803,22 @@ Object.assign(window.EN_DESCR, {
 
   // Считает: subtotal (без bundle), bundleDiscount, total
   function calcBreakdown(){
+    var catalog = new Map(D.all.map(p => [p.uid, p.family]));
     var slotPct = getSlotPct();
-    var subtotal = 0, bundleDiscount = 0, total = 0;
-    var unitIdx = 0;
-    cart.forEach(function(line){
-      var unitPrice = unitPriceWithSlot(line.price);
-      for (var i = 0; i < line.qty; i++){
-        subtotal += unitPrice;
-        if (unitIdx >= 1){
-          // bundle: −10% на каждый юнит начиная со второго
-          var disc = Math.round(unitPrice * BUNDLE_DISCOUNT_PCT / 100);
-          bundleDiscount += disc;
-          total += (unitPrice - disc);
-        } else {
-          total += unitPrice;
-        }
-        unitIdx++;
-      }
-    });
-    return { subtotal: subtotal, bundleDiscount: bundleDiscount, total: total, totalUnits: unitIdx, slotPct: slotPct };
+    var result = BabyGirlOffer.priceCart(cart.map(line => ({
+      unit_price: line.price, qty: line.qty, family: catalog.get(line.uid.split('|')[0])
+    })), slotPct, BUNDLE_DISCOUNT_PCT);
+    return Object.assign(result, { totalUnits: result.eligible, slotPct: slotPct });
   }
   function calcTotal(){ return calcBreakdown().total; }
 
   function bundleBanner(totalUnits){
     if (totalUnits >= 2){
-      return '<div class="bundle-banner active">🎁 <b>−' + BUNDLE_DISCOUNT_PCT + '%</b> off every item from the 2nd one <span class="check">✓</span></div>';
-    } else {
-      return '<div class="bundle-banner">🎁 add 1 more item — get <b>−' + BUNDLE_DISCOUNT_PCT + '%</b> off the 2nd</div>';
+      return '<div class="bundle-banner active">🎁 <b>−' + BUNDLE_DISCOUNT_PCT + '%</b> off the second eligible item <span class="check">✓</span></div>';
+    } else if (totalUnits === 1) {
+      return '<div class="bundle-banner">🎁 add another tee, hoodie or tracksuit — get <b>−' + BUNDLE_DISCOUNT_PCT + '%</b> off the 2nd</div>';
     }
+    return '';
   }
 
   function renderCart(){
@@ -2847,6 +2837,8 @@ Object.assign(window.EN_DESCR, {
         } else {
           priceStr = euro(i.price) + ' × ' + i.qty;
         }
+        var deal = b.lines.find(line => line.index === idx && line.discounted);
+        if (deal) priceStr += '<br><b>1 × ' + euro(deal.unit_price) + ' (−40%)</b>';
         return '<div class="cart-line">'
           + img
           + '<div class="info"><div class="name">' + escapeHtml(i.title) + (i.color_name ? ' · ' + escapeHtml([i.color_name,i.size].filter(Boolean).join(' · ')) : '') + '</div><div class="price">' + priceStr + '</div></div>'
@@ -2890,7 +2882,7 @@ Object.assign(window.EN_DESCR, {
   function addToCart(uid, colorCode, sizeVal){
     var p = D.all.find(function(x){ return x.uid === uid; });
     if (!p) return;
-    var was = totalUnits();
+    var was = calcBreakdown().eligible;
     // Resolve color: explicit arg (from grid swatch) -> modal selection -> first color (never empty for multi-color items)
     var sel = colorCode || ((Array.isArray(p.colors) && pmSelectedColor) ? pmSelectedColor : null);
     if (Array.isArray(p.colors) && p.colors.length && !sel) sel = p.colors[0].code;
@@ -2901,7 +2893,7 @@ Object.assign(window.EN_DESCR, {
     var ex = cart.find(function(c){ return c.uid === cartUid && (c.size || '') === (sz || ''); });
     if (ex) ex.qty += 1;
     else cart.push({ uid: cartUid, title: p.title, color_name: col ? col.name : (p.color_name || ''), size: sz, price: p.price, qty: 1, photo: col ? col.photo : (p.photo_main || (p.photos && p.photos[0]) || '') });
-    var now = totalUnits();
+    var now = calcBreakdown().eligible;
     renderCart(); openCart();
     if (typeof fbq === 'function') fbq('track', 'AddToCart', { content_ids:[fbSku(uid, sel)], content_type:'product', contents:[{id:fbSku(uid, sel), quantity:1}], value:eurNum(p.price), currency:'EUR' });
     try { window.bgTrack && window.bgTrack('add_to_cart', { product_uid: uid, value: p.price }); } catch(e){}
@@ -3410,7 +3402,7 @@ Object.assign(window.EN_DESCR, {
       bullets:[
         ['🖤','<b>Oversized fit</b> with a roomy hood and dropped shoulders. Warm, breathable French terry.'],
         ['🔥','<b class="hl">Large gothic back print</b> with a minimal chest logo.'],
-        ['🎀','<b>5 colors · one size (oversized).</b> Extra 10% off from the second item.'],
+        ['🎀','<b>5 colors · one size (oversized).</b> 40% off your second tee, hoodie or tracksuit.'],
         ['📦','<b>Worldwide shipping.</b> Choose your destination at checkout.']
       ]},
     { uid:'zip-baby-girl', id:'zip', t1:'baby girl', t2:'zip hoodie',
@@ -3420,7 +3412,7 @@ Object.assign(window.EN_DESCR, {
       bullets:[
         ['🤍','<b>Full zip</b> and a roomy hood. Soft, warm French terry inside.'],
         ['🎀','<b class="hl">Baby girl embroidery</b> on the chest and kangaroo pockets.'],
-        ['✨','<b>4 colors · one size (oversized).</b> Extra 10% off from the second item.'],
+        ['✨','<b>4 colors · one size (oversized).</b> 40% off your second tee, hoodie or tracksuit.'],
         ['📦','<b>Worldwide shipping.</b> Choose your destination at checkout.']
       ]},
     { uid:'hoodie-mask-baby-girl', id:'mask', t1:'baby girl', t2:'mask hoodie',
@@ -3430,7 +3422,7 @@ Object.assign(window.EN_DESCR, {
       bullets:[
         ['🖤','<b class="hl">Mask hood.</b> Half zip with a high collar that covers the lower face.'],
         ['🔥','<b>Heavyweight fleece</b> and a kangaroo pocket. Baby girl embroidery beside the zip.'],
-        ['🎀','<b>2 colors · one size (oversized).</b> Extra 10% off from the second item.'],
+        ['🎀','<b>2 colors · one size (oversized).</b> 40% off your second tee, hoodie or tracksuit.'],
         ['📦','<b>Worldwide shipping.</b> Choose your destination at checkout.']
       ]}
 

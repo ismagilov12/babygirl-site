@@ -1,3 +1,4 @@
+const priceBabyGirl = require('./_babygirl-offer');
 const showgirlOffer = require('../assets/showgirl-offer');
 // api/wayforpay.js — створює payment intent у WayForPay.
 
@@ -208,7 +209,7 @@ module.exports = async function handler(req, res) {
 
   const isShowgirl = items.some(item => String(item.uid || '').startsWith('sg-'));
   const decemberOffer = isShowgirl && showgirlOffer.active();
-  const bundlePctIn  = isShowgirl ? (decemberOffer ? 50 : 10) : isBlackFriday ? 0 : Math.max(0, Math.min(50, parseInt(body.bundle_discount_pct || 0, 10) || 0));
+  let bundlePctIn  = isShowgirl ? (decemberOffer ? 50 : 10) : 0;
   if (isShowgirl && payment_method !== 'card') {
     return res.status(400).json({ ok: false, error: 'Showgirl: доступна лише повна оплата карткою.' });
   }
@@ -245,7 +246,10 @@ module.exports = async function handler(req, res) {
   const promo = wheelPromoPct !== null
     ? { valid: wheelPromoPct > 0, percent: wheelPromoPct }
     : await validatePromoServer(promoCodeIn, subtotal);
-  const discounted = applyDiscounts(decemberOffer ? showgirlOffer.priceLines(priceResult.breakdown, SHOWGIRL_SET_UIDS) : priceResult.breakdown, decemberOffer ? 0 : bundlePctIn, promo.percent);
+  const regularOffer = !isShowgirl && !isBlackFriday ? await priceBabyGirl(items, priceResult.breakdown, promo.percent, sb, T.PRODUCTS) : null;
+  if (!isShowgirl && !isBlackFriday && !regularOffer) return res.status(503).json({ error: 'Unable to verify the cart price. Please try again.' });
+  if (regularOffer && regularOffer.bundleDiscount > 0) bundlePctIn = 40;
+  const discounted = regularOffer ? { total: regularOffer.total, lines: regularOffer.lines.map(line => ({ ...line, unitPriceAfter: line.unit_price })) } : applyDiscounts(decemberOffer ? showgirlOffer.priceLines(priceResult.breakdown, SHOWGIRL_SET_UIDS) : priceResult.breakdown, decemberOffer ? 0 : bundlePctIn, promo.percent);
   const fullOrderAmount = discounted.total;
   if (!(fullOrderAmount > 0)) {
     return res.status(400).json({ error: 'Discounted amount is not positive' });
