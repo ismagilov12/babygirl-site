@@ -36,9 +36,20 @@ async function main() {
     body:JSON.stringify(missing.map(p => ({...p, attrs:{...p.attrs, catalog_release:'poster-tees-pending'}})))});
   const rows = await sb('bg_products?' + filter + '&select=*');
   for (const p of products) {
-    const row = rows.find(item => item.uid === p.uid);
+    let row = rows.find(item => item.uid === p.uid);
     if (!row) throw Error('Missing product ' + p.uid);
     if (row.attrs?.catalog_release === p.attrs.catalog_release) continue;
+    if (row.attrs?.catalog_release === 'poster-tees-20261207' || row.attrs?.catalog_release === 'poster-tees-pending') {
+      const color = row.colors.find(c => c.code === p.colors[0].code);
+      if (!color) throw Error('Missing cover variant ' + p.uid);
+      const colors = [color, ...row.colors.filter(c => c.code !== color.code)];
+      const photos = [color.photo, ...row.photos.filter(photo => photo !== color.photo)];
+      [row] = await sb('bg_products?uid=eq.' + p.uid, {method:'PATCH', body:JSON.stringify({
+        title:p.title, description:p.description, photo_main:color.photo, colors, photos,
+        attrs:{...row.attrs, catalog_release:'poster-tees-pending'}
+      })});
+    }
+    if (row.photo_main !== p.photo_main || row.colors[0].code !== p.colors[0].code) throw Error('Unexpected cover ' + p.uid);
     if (row.attrs?.catalog_release !== 'poster-tees-pending' || row.title !== p.title || Number(row.price) !== 1500 ||
         !row.active || !row.in_grid || row.description !== p.description || !p.colors.every(c => row.colors?.some(v => v.code === c.code && v.photo === c.photo))) throw Error('Unexpected product ' + p.uid);
     await syncProductToCrm(sb, row, {siteOrigin:'https://www.babygirl.com.ua'});
