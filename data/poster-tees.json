@@ -1,0 +1,2004 @@
+[
+  {
+    "uid": "tee-fifth-element",
+    "title": "The Fifth Element Tee",
+    "family": "tee",
+    "price": 1500,
+    "price_old": null,
+    "active": true,
+    "featured": false,
+    "in_grid": true,
+    "sort_order": 4,
+    "ribbon": "NEW",
+    "photo_main": "assets/tee-fifth-element-pink.webp",
+    "photos": [
+      "assets/tee-fifth-element-black.webp",
+      "assets/tee-fifth-element-white.webp",
+      "assets/tee-fifth-element-pink.webp",
+      "assets/size-oversize.webp"
+    ],
+    "sizes": [
+      "ONE SIZE"
+    ],
+    "colors": [
+      {
+        "code": "black",
+        "name": "Чорний",
+        "hex": "#0A0A0A",
+        "photo": "assets/tee-fifth-element-black.webp",
+        "photos": [
+          "assets/tee-fifth-element-black.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
+      {
+        "code": "white",
+        "name": "Білий",
+        "hex": "#FFFFFF",
+        "photo": "assets/tee-fifth-element-white.webp",
+        "photos": [
+          "assets/tee-fifth-element-white.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
+      {
+        "code": "pink",
+        "name": "Рожевий",
+        "hex": "#FF8DBF",
+        "photo": "assets/tee-fifth-element-pink.webp",
+        "photos": [
+          "assets/tee-fifth-element-pink.webp",
+          "assets/size-oversize.webp"
+        ]
+      }
+    ],
+    "description": "Помаранчеве каре Лілу, жовте таксі й трохи хаосу майбутнього. Додай срібні прикраси — і ти вже в кадрі. 🧡\n\n💋 Розмір: універсальний (ONE SIZE), oversize\n💋 Кольори: чорний, білий, рожевий\n\nЗ любовʼю, Baby Girl 💌",
+    "attrs": {
+      "catalog_release": "poster-tees-20261207",
+      "feed_enabled": true,
+      "specs": [
+        {
+          "l": "розмір",
+          "v": "one size<br>oversized"
+        },
+        {
+          "l": "тканина",
+          "v": "бавовна<br>95%"
+        },
+        {
+          "l": "фасон",
+          "v": "oversize<br>tee"
+        },
+        {
+          "l": "кольори",
+          "v": "Black / White / Pink"
+        }
+      ]
+    }
+  },
+  {
+    "uid": "tee-mj-yokohama",
+    "title": "Michael Jackson — Yokohama Tee",
+    "family": "tee",
+    "price": 1500,
+    "price_old": null,
+    "active": true,
+    "featured": false,
+    "in_grid": true,
+    "sort_order": 5,
+    "ribbon": "NEW",
+    "photo_main": "assets/tee-mj-yokohama-pink.webp",
+    "photos": [
+      "assets/tee-mj-yokohama-black.webp",
+      "assets/tee-mj-yokohama-white.webp",
+      "assets/tee-mj-yokohama-pink.webp",
+      "assets/size-oversize.webp"
+    ],
+    "sizes": [
+      "ONE SIZE"
+    ],
+    "colors": [
+      {
+        "code": "black",
+        "name": "Чорний",
+        "hex": "#0A0A0A",
+        "photo": "assets/tee-mj-yokohama-black.webp",
+        "photos": [
+          "assets/tee-mj-yokohama-black.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
+      {
+        "code": "white",
+        "name": "Білий",
+        "hex": "#FFFFFF",
+        "photo": "assets/tee-mj-yokohama-white.webp",
+        "photos": [
+          "assets/tee-mj-yokohama-white.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
+      {
+        "code": "pink",
+        "name": "Рожевий",
+        "hex": "#FF8DBF",
+        "photo": "assets/tee-mj-yokohama-pink.webp",
+        "photos": [
+          "assets/tee-mj-yokohama-pink.webp",
+          "assets/size-oversize.webp"
+        ]
+      }
+    ],
+    "description": "Японська афіша Bad Tour — для тих, у кого перші такти вмикають місячну ходу. Носи з прямими джинсами й лоферами. 🎤\n\n💋 Розмір: універсальний (ONE SIZE), oversize\n💋 Кольори: чорний, білий, рожевий\n\nЗ любовʼю, Baby Girl 💌",
+    "attrs": {
+      "catalog_release": "poster-tees-20261207",
+      "feed_enabled": true,
+      "specs": [
+        {
+          "l": "розмір",
+          "v": "one size<br>oversized"
+        },
+        {
+          "l": "тканина",
+          "v": "бавовна<br>95%"
+        },
+        {
+          "l": "фасон",
+          "v": "oversize<br>tee"
+        },
+        {
+          "l": "кольори",
+          "v": "Black / White / Pink"
+        }
+      ]
+    }
+  },
+  {
+    "uid": "tee-pretty-woman-pink",
+    "title": "Pretty Woman — Pink Type Tee",
+    "family": "tee",
+    "price": 1500,
+    "price_old": null,
+    "active": true,
+    "featured": false,
+    "in_grid": true,
+    "sort_order": 6,
+    "ribbon": "NEW",
+    "photo_main": "assets/tee-pretty-woman-pink-pink.webp",
+    "photos": [
+      "assets/tee-pretty-woman-pink-black.webp",
+      "assets/tee-pretty-woman-pink-white.webp",
+      "assets/tee-pretty-woman-pink-pink.webp",
+      "assets/size-oversize.webp"
+    ],
+    "sizes": [
+      "ONE SIZE"
+    ],
+    "colors": [
+      {
+        "code": "black",
+        "name": "Чорний",
+        "hex": "#0A0A0A",
+        "photo": "assets/tee-pretty-woman-pink-black.webp",
+        "photos": [
+          "assets/tee-pretty-woman-pink-black.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
+      {
+        "code": "white",
+        "name": "Білий",
+        "hex": "#FFFFFF",
+        "photo": "assets/tee-pretty-woman-pink-white.webp",
+        "photos": [
+          "assets/tee-pretty-woman-pink-white.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
+      {
+        "code": "pink",
+        "name": "Рожевий",
+        "hex": "#FF8DBF",
+        "photo": "assets/tee-pretty-woman-pink-pink.webp",
+        "photos": [
+          "assets/tee-pretty-woman-pink-pink.webp",
+          "assets/size-oversize.webp"
+        ]
+      }
+    ],
+    "description": "Чорно-білий кадр і рожеві літери — романтика дев’яностих у двох штрихах. Приміряй з міні й високими чоботами. 💗\n\n💋 Розмір: універсальний (ONE SIZE), oversize\n💋 Кольори: чорний, білий, рожевий\n\nЗ любовʼю, Baby Girl 💌",
+    "attrs": {
+      "catalog_release": "poster-tees-20261207",
+      "feed_enabled": true,
+      "specs": [
+        {
+          "l": "розмір",
+          "v": "one size<br>oversized"
+        },
+        {
+          "l": "тканина",
+          "v": "бавовна<br>95%"
+        },
+        {
+          "l": "фасон",
+          "v": "oversize<br>tee"
+        },
+        {
+          "l": "кольори",
+          "v": "Black / White / Pink"
+        }
+      ]
+    }
+  },
+  {
+    "uid": "tee-showgirls",
+    "title": "Showgirls Tee",
+    "family": "tee",
+    "price": 1500,
+    "price_old": null,
+    "active": true,
+    "featured": false,
+    "in_grid": true,
+    "sort_order": 7,
+    "ribbon": "NEW",
+    "photo_main": "assets/tee-showgirls-pink.webp",
+    "photos": [
+      "assets/tee-showgirls-black.webp",
+      "assets/tee-showgirls-white.webp",
+      "assets/tee-showgirls-pink.webp",
+      "assets/size-oversize.webp"
+    ],
+    "sizes": [
+      "ONE SIZE"
+    ],
+    "colors": [
+      {
+        "code": "black",
+        "name": "Чорний",
+        "hex": "#0A0A0A",
+        "photo": "assets/tee-showgirls-black.webp",
+        "photos": [
+          "assets/tee-showgirls-black.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
+      {
+        "code": "white",
+        "name": "Білий",
+        "hex": "#FFFFFF",
+        "photo": "assets/tee-showgirls-white.webp",
+        "photos": [
+          "assets/tee-showgirls-white.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
+      {
+        "code": "pink",
+        "name": "Рожевий",
+        "hex": "#FF8DBF",
+        "photo": "assets/tee-showgirls-pink.webp",
+        "photos": [
+          "assets/tee-showgirls-pink.webp",
+          "assets/size-oversize.webp"
+        ]
+      }
+    ],
+    "description": "Рожеві літери на чорній кіноафіші, силует у світлі софіта. Міні зі стразами пасуватиме до настрою Вегаса. ✨\n\n💋 Розмір: універсальний (ONE SIZE), oversize\n💋 Кольори: чорний, білий, рожевий\n\nЗ любовʼю, Baby Girl 💌",
+    "attrs": {
+      "catalog_release": "poster-tees-20261207",
+      "feed_enabled": true,
+      "specs": [
+        {
+          "l": "розмір",
+          "v": "one size<br>oversized"
+        },
+        {
+          "l": "тканина",
+          "v": "бавовна<br>95%"
+        },
+        {
+          "l": "фасон",
+          "v": "oversize<br>tee"
+        },
+        {
+          "l": "кольори",
+          "v": "Black / White / Pink"
+        }
+      ]
+    }
+  },
+  {
+    "uid": "tee-pretty-woman-cinema",
+    "title": "Pretty Woman — Cinema Tee",
+    "family": "tee",
+    "price": 1500,
+    "price_old": null,
+    "active": true,
+    "featured": false,
+    "in_grid": true,
+    "sort_order": 8,
+    "ribbon": "NEW",
+    "photo_main": "assets/tee-pretty-woman-cinema-pink.webp",
+    "photos": [
+      "assets/tee-pretty-woman-cinema-black.webp",
+      "assets/tee-pretty-woman-cinema-white.webp",
+      "assets/tee-pretty-woman-cinema-pink.webp",
+      "assets/size-oversize.webp"
+    ],
+    "sizes": [
+      "ONE SIZE"
+    ],
+    "colors": [
+      {
+        "code": "black",
+        "name": "Чорний",
+        "hex": "#0A0A0A",
+        "photo": "assets/tee-pretty-woman-cinema-black.webp",
+        "photos": [
+          "assets/tee-pretty-woman-cinema-black.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
+      {
+        "code": "white",
+        "name": "Білий",
+        "hex": "#FFFFFF",
+        "photo": "assets/tee-pretty-woman-cinema-white.webp",
+        "photos": [
+          "assets/tee-pretty-woman-cinema-white.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
+      {
+        "code": "pink",
+        "name": "Рожевий",
+        "hex": "#FF8DBF",
+        "photo": "assets/tee-pretty-woman-cinema-pink.webp",
+        "photos": [
+          "assets/tee-pretty-woman-cinema-pink.webp",
+          "assets/size-oversize.webp"
+        ]
+      }
+    ],
+    "description": "Вівіан та Едвард на кольоровій кіноафіші. Підкоти рукави, додай червону помаду — і можна на побачення. 💋\n\n💋 Розмір: універсальний (ONE SIZE), oversize\n💋 Кольори: чорний, білий, рожевий\n\nЗ любовʼю, Baby Girl 💌",
+    "attrs": {
+      "catalog_release": "poster-tees-20261207",
+      "feed_enabled": true,
+      "specs": [
+        {
+          "l": "розмір",
+          "v": "one size<br>oversized"
+        },
+        {
+          "l": "тканина",
+          "v": "бавовна<br>95%"
+        },
+        {
+          "l": "фасон",
+          "v": "oversize<br>tee"
+        },
+        {
+          "l": "кольори",
+          "v": "Black / White / Pink"
+        }
+      ]
+    }
+  },
+  {
+    "uid": "tee-mj-bad-1987",
+    "title": "Michael Jackson — Bad 1987 Tee",
+    "family": "tee",
+    "price": 1500,
+    "price_old": null,
+    "active": true,
+    "featured": false,
+    "in_grid": true,
+    "sort_order": 9,
+    "ribbon": "NEW",
+    "photo_main": "assets/tee-mj-bad-1987-pink.webp",
+    "photos": [
+      "assets/tee-mj-bad-1987-black.webp",
+      "assets/tee-mj-bad-1987-white.webp",
+      "assets/tee-mj-bad-1987-pink.webp",
+      "assets/size-oversize.webp"
+    ],
+    "sizes": [
+      "ONE SIZE"
+    ],
+    "colors": [
+      {
+        "code": "black",
+        "name": "Чорний",
+        "hex": "#0A0A0A",
+        "photo": "assets/tee-mj-bad-1987-black.webp",
+        "photos": [
+          "assets/tee-mj-bad-1987-black.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
+      {
+        "code": "white",
+        "name": "Білий",
+        "hex": "#FFFFFF",
+        "photo": "assets/tee-mj-bad-1987-white.webp",
+        "photos": [
+          "assets/tee-mj-bad-1987-white.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
+      {
+        "code": "pink",
+        "name": "Рожевий",
+        "hex": "#FF8DBF",
+        "photo": "assets/tee-mj-bad-1987-pink.webp",
+        "photos": [
+          "assets/tee-mj-bad-1987-pink.webp",
+          "assets/size-oversize.webp"
+        ]
+      }
+    ],
+    "description": "Вінтажний постер Bad у теплих тонах — ніби знахідка з музичної крамниці. Носи з темним денімом і шкіряним ременем. 🖤\n\n💋 Розмір: універсальний (ONE SIZE), oversize\n💋 Кольори: чорний, білий, рожевий\n\nЗ любовʼю, Baby Girl 💌",
+    "attrs": {
+      "catalog_release": "poster-tees-20261207",
+      "feed_enabled": true,
+      "specs": [
+        {
+          "l": "розмір",
+          "v": "one size<br>oversized"
+        },
+        {
+          "l": "тканина",
+          "v": "бавовна<br>95%"
+        },
+        {
+          "l": "фасон",
+          "v": "oversize<br>tee"
+        },
+        {
+          "l": "кольори",
+          "v": "Black / White / Pink"
+        }
+      ]
+    }
+  },
+  {
+    "uid": "tee-rugrats-bedtime",
+    "title": "Rugrats — Bedtime Bash Tee",
+    "family": "tee",
+    "price": 1500,
+    "price_old": null,
+    "active": true,
+    "featured": false,
+    "in_grid": true,
+    "sort_order": 10,
+    "ribbon": "NEW",
+    "photo_main": "assets/tee-rugrats-bedtime-pink.webp",
+    "photos": [
+      "assets/tee-rugrats-bedtime-black.webp",
+      "assets/tee-rugrats-bedtime-white.webp",
+      "assets/tee-rugrats-bedtime-pink.webp",
+      "assets/size-oversize.webp"
+    ],
+    "sizes": [
+      "ONE SIZE"
+    ],
+    "colors": [
+      {
+        "code": "black",
+        "name": "Чорний",
+        "hex": "#0A0A0A",
+        "photo": "assets/tee-rugrats-bedtime-black.webp",
+        "photos": [
+          "assets/tee-rugrats-bedtime-black.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
+      {
+        "code": "white",
+        "name": "Білий",
+        "hex": "#FFFFFF",
+        "photo": "assets/tee-rugrats-bedtime-white.webp",
+        "photos": [
+          "assets/tee-rugrats-bedtime-white.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
+      {
+        "code": "pink",
+        "name": "Рожевий",
+        "hex": "#FF8DBF",
+        "photo": "assets/tee-rugrats-bedtime-pink.webp",
+        "photos": [
+          "assets/tee-rugrats-bedtime-pink.webp",
+          "assets/size-oversize.webp"
+        ]
+      }
+    ],
+    "description": "Малюки з Rugrats уже зібралися на Bedtime Bash. Додай кольорові шкарпетки й кеди для суботи в стилі дитячих мультиків. 💜\n\n💋 Розмір: універсальний (ONE SIZE), oversize\n💋 Кольори: чорний, білий, рожевий\n\nЗ любовʼю, Baby Girl 💌",
+    "attrs": {
+      "catalog_release": "poster-tees-20261207",
+      "feed_enabled": true,
+      "specs": [
+        {
+          "l": "розмір",
+          "v": "one size<br>oversized"
+        },
+        {
+          "l": "тканина",
+          "v": "бавовна<br>95%"
+        },
+        {
+          "l": "фасон",
+          "v": "oversize<br>tee"
+        },
+        {
+          "l": "кольори",
+          "v": "Black / White / Pink"
+        }
+      ]
+    }
+  },
+  {
+    "uid": "tee-mj-boys-girls",
+    "title": "Michael Jackson — Boys et Girls Tee",
+    "family": "tee",
+    "price": 1500,
+    "price_old": null,
+    "active": true,
+    "featured": false,
+    "in_grid": true,
+    "sort_order": 11,
+    "ribbon": "NEW",
+    "photo_main": "assets/tee-mj-boys-girls-pink.webp",
+    "photos": [
+      "assets/tee-mj-boys-girls-black.webp",
+      "assets/tee-mj-boys-girls-white.webp",
+      "assets/tee-mj-boys-girls-pink.webp",
+      "assets/size-oversize.webp"
+    ],
+    "sizes": [
+      "ONE SIZE"
+    ],
+    "colors": [
+      {
+        "code": "black",
+        "name": "Чорний",
+        "hex": "#0A0A0A",
+        "photo": "assets/tee-mj-boys-girls-black.webp",
+        "photos": [
+          "assets/tee-mj-boys-girls-black.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
+      {
+        "code": "white",
+        "name": "Білий",
+        "hex": "#FFFFFF",
+        "photo": "assets/tee-mj-boys-girls-white.webp",
+        "photos": [
+          "assets/tee-mj-boys-girls-white.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
+      {
+        "code": "pink",
+        "name": "Рожевий",
+        "hex": "#FF8DBF",
+        "photo": "assets/tee-mj-boys-girls-pink.webp",
+        "photos": [
+          "assets/tee-mj-boys-girls-pink.webp",
+          "assets/size-oversize.webp"
+        ]
+      }
+    ],
+    "description": "Майкл на журнальній обкладинці Boys et Girls — той самий постер, який хочеться повісити над ліжком. Носи з широкими джинсами. 🎶\n\n💋 Розмір: універсальний (ONE SIZE), oversize\n💋 Кольори: чорний, білий, рожевий\n\nЗ любовʼю, Baby Girl 💌",
+    "attrs": {
+      "catalog_release": "poster-tees-20261207",
+      "feed_enabled": true,
+      "specs": [
+        {
+          "l": "розмір",
+          "v": "one size<br>oversized"
+        },
+        {
+          "l": "тканина",
+          "v": "бавовна<br>95%"
+        },
+        {
+          "l": "фасон",
+          "v": "oversize<br>tee"
+        },
+        {
+          "l": "кольори",
+          "v": "Black / White / Pink"
+        }
+      ]
+    }
+  },
+  {
+    "uid": "tee-leon-cinema",
+    "title": "Léon — The Professional Tee",
+    "family": "tee",
+    "price": 1500,
+    "price_old": null,
+    "active": true,
+    "featured": false,
+    "in_grid": true,
+    "sort_order": 12,
+    "ribbon": "NEW",
+    "photo_main": "assets/tee-leon-cinema-pink.webp",
+    "photos": [
+      "assets/tee-leon-cinema-black.webp",
+      "assets/tee-leon-cinema-white.webp",
+      "assets/tee-leon-cinema-pink.webp",
+      "assets/size-oversize.webp"
+    ],
+    "sizes": [
+      "ONE SIZE"
+    ],
+    "colors": [
+      {
+        "code": "black",
+        "name": "Чорний",
+        "hex": "#0A0A0A",
+        "photo": "assets/tee-leon-cinema-black.webp",
+        "photos": [
+          "assets/tee-leon-cinema-black.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
+      {
+        "code": "white",
+        "name": "Білий",
+        "hex": "#FFFFFF",
+        "photo": "assets/tee-leon-cinema-white.webp",
+        "photos": [
+          "assets/tee-leon-cinema-white.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
+      {
+        "code": "pink",
+        "name": "Рожевий",
+        "hex": "#FF8DBF",
+        "photo": "assets/tee-leon-cinema-pink.webp",
+        "photos": [
+          "assets/tee-leon-cinema-pink.webp",
+          "assets/size-oversize.webp"
+        ]
+      }
+    ],
+    "description": "Каре Матильди, червоні титри й тепле світло кіноплівки. Поєднуй із чорними шортами та грубими черевиками. 🖤\n\n💋 Розмір: універсальний (ONE SIZE), oversize\n💋 Кольори: чорний, білий, рожевий\n\nЗ любовʼю, Baby Girl 💌",
+    "attrs": {
+      "catalog_release": "poster-tees-20261207",
+      "feed_enabled": true,
+      "specs": [
+        {
+          "l": "розмір",
+          "v": "one size<br>oversized"
+        },
+        {
+          "l": "тканина",
+          "v": "бавовна<br>95%"
+        },
+        {
+          "l": "фасон",
+          "v": "oversize<br>tee"
+        },
+        {
+          "l": "кольори",
+          "v": "Black / White / Pink"
+        }
+      ]
+    }
+  },
+  {
+    "uid": "tee-kill-bill-vol-1",
+    "title": "Kill Bill Vol. 1 Tee",
+    "family": "tee",
+    "price": 1500,
+    "price_old": null,
+    "active": true,
+    "featured": false,
+    "in_grid": true,
+    "sort_order": 13,
+    "ribbon": "NEW",
+    "photo_main": "assets/tee-kill-bill-vol-1-pink.webp",
+    "photos": [
+      "assets/tee-kill-bill-vol-1-black.webp",
+      "assets/tee-kill-bill-vol-1-white.webp",
+      "assets/tee-kill-bill-vol-1-pink.webp",
+      "assets/size-oversize.webp"
+    ],
+    "sizes": [
+      "ONE SIZE"
+    ],
+    "colors": [
+      {
+        "code": "black",
+        "name": "Чорний",
+        "hex": "#0A0A0A",
+        "photo": "assets/tee-kill-bill-vol-1-black.webp",
+        "photos": [
+          "assets/tee-kill-bill-vol-1-black.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
+      {
+        "code": "white",
+        "name": "Білий",
+        "hex": "#FFFFFF",
+        "photo": "assets/tee-kill-bill-vol-1-white.webp",
+        "photos": [
+          "assets/tee-kill-bill-vol-1-white.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
+      {
+        "code": "pink",
+        "name": "Рожевий",
+        "hex": "#FF8DBF",
+        "photo": "assets/tee-kill-bill-vol-1-pink.webp",
+        "photos": [
+          "assets/tee-kill-bill-vol-1-pink.webp",
+          "assets/size-oversize.webp"
+        ]
+      }
+    ],
+    "description": "Жовтий костюм Нареченої та чорно-білі кадри внизу афіші. Зі шкіряною міні цей кінолук має особливий характер. ⚡\n\n💋 Розмір: універсальний (ONE SIZE), oversize\n💋 Кольори: чорний, білий, рожевий\n\nЗ любовʼю, Baby Girl 💌",
+    "attrs": {
+      "catalog_release": "poster-tees-20261207",
+      "feed_enabled": true,
+      "specs": [
+        {
+          "l": "розмір",
+          "v": "one size<br>oversized"
+        },
+        {
+          "l": "тканина",
+          "v": "бавовна<br>95%"
+        },
+        {
+          "l": "фасон",
+          "v": "oversize<br>tee"
+        },
+        {
+          "l": "кольори",
+          "v": "Black / White / Pink"
+        }
+      ]
+    }
+  },
+  {
+    "uid": "tee-titanic-cinema",
+    "title": "Titanic Tee",
+    "family": "tee",
+    "price": 1500,
+    "price_old": null,
+    "active": true,
+    "featured": false,
+    "in_grid": true,
+    "sort_order": 14,
+    "ribbon": "NEW",
+    "photo_main": "assets/tee-titanic-cinema-pink.webp",
+    "photos": [
+      "assets/tee-titanic-cinema-black.webp",
+      "assets/tee-titanic-cinema-white.webp",
+      "assets/tee-titanic-cinema-pink.webp",
+      "assets/size-oversize.webp"
+    ],
+    "sizes": [
+      "ONE SIZE"
+    ],
+    "colors": [
+      {
+        "code": "black",
+        "name": "Чорний",
+        "hex": "#0A0A0A",
+        "photo": "assets/tee-titanic-cinema-black.webp",
+        "photos": [
+          "assets/tee-titanic-cinema-black.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
+      {
+        "code": "white",
+        "name": "Білий",
+        "hex": "#FFFFFF",
+        "photo": "assets/tee-titanic-cinema-white.webp",
+        "photos": [
+          "assets/tee-titanic-cinema-white.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
+      {
+        "code": "pink",
+        "name": "Рожевий",
+        "hex": "#FF8DBF",
+        "photo": "assets/tee-titanic-cinema-pink.webp",
+        "photos": [
+          "assets/tee-titanic-cinema-pink.webp",
+          "assets/size-oversize.webp"
+        ]
+      }
+    ],
+    "description": "Джек і Роуз на кіноафіші — для тих, хто досі знає приспів напам’ять. Додай тонкий ланцюжок і улюблений денім. 💙\n\n💋 Розмір: універсальний (ONE SIZE), oversize\n💋 Кольори: чорний, білий, рожевий\n\nЗ любовʼю, Baby Girl 💌",
+    "attrs": {
+      "catalog_release": "poster-tees-20261207",
+      "feed_enabled": true,
+      "specs": [
+        {
+          "l": "розмір",
+          "v": "one size<br>oversized"
+        },
+        {
+          "l": "тканина",
+          "v": "бавовна<br>95%"
+        },
+        {
+          "l": "фасон",
+          "v": "oversize<br>tee"
+        },
+        {
+          "l": "кольори",
+          "v": "Black / White / Pink"
+        }
+      ]
+    }
+  },
+  {
+    "uid": "tee-friends-classic",
+    "title": "Friends — Classic Tee",
+    "family": "tee",
+    "price": 1500,
+    "price_old": null,
+    "active": true,
+    "featured": false,
+    "in_grid": true,
+    "sort_order": 15,
+    "ribbon": "NEW",
+    "photo_main": "assets/tee-friends-classic-pink.webp",
+    "photos": [
+      "assets/tee-friends-classic-black.webp",
+      "assets/tee-friends-classic-white.webp",
+      "assets/tee-friends-classic-pink.webp",
+      "assets/size-oversize.webp"
+    ],
+    "sizes": [
+      "ONE SIZE"
+    ],
+    "colors": [
+      {
+        "code": "black",
+        "name": "Чорний",
+        "hex": "#0A0A0A",
+        "photo": "assets/tee-friends-classic-black.webp",
+        "photos": [
+          "assets/tee-friends-classic-black.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
+      {
+        "code": "white",
+        "name": "Білий",
+        "hex": "#FFFFFF",
+        "photo": "assets/tee-friends-classic-white.webp",
+        "photos": [
+          "assets/tee-friends-classic-white.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
+      {
+        "code": "pink",
+        "name": "Рожевий",
+        "hex": "#FF8DBF",
+        "photo": "assets/tee-friends-classic-pink.webp",
+        "photos": [
+          "assets/tee-friends-classic-pink.webp",
+          "assets/size-oversize.webp"
+        ]
+      }
+    ],
+    "description": "Уся шістка разом на темно-синьому принті. Футболка для кави з друзями й розмов, що затягуються ще на одну серію. ☕\n\n💋 Розмір: універсальний (ONE SIZE), oversize\n💋 Кольори: чорний, білий, рожевий\n\nЗ любовʼю, Baby Girl 💌",
+    "attrs": {
+      "catalog_release": "poster-tees-20261207",
+      "feed_enabled": true,
+      "specs": [
+        {
+          "l": "розмір",
+          "v": "one size<br>oversized"
+        },
+        {
+          "l": "тканина",
+          "v": "бавовна<br>95%"
+        },
+        {
+          "l": "фасон",
+          "v": "oversize<br>tee"
+        },
+        {
+          "l": "кольори",
+          "v": "Black / White / Pink"
+        }
+      ]
+    }
+  },
+  {
+    "uid": "tee-casper-cinema",
+    "title": "Casper Tee",
+    "family": "tee",
+    "price": 1500,
+    "price_old": null,
+    "active": true,
+    "featured": false,
+    "in_grid": true,
+    "sort_order": 16,
+    "ribbon": "NEW",
+    "photo_main": "assets/tee-casper-cinema-pink.webp",
+    "photos": [
+      "assets/tee-casper-cinema-black.webp",
+      "assets/tee-casper-cinema-white.webp",
+      "assets/tee-casper-cinema-pink.webp",
+      "assets/size-oversize.webp"
+    ],
+    "sizes": [
+      "ONE SIZE"
+    ],
+    "colors": [
+      {
+        "code": "black",
+        "name": "Чорний",
+        "hex": "#0A0A0A",
+        "photo": "assets/tee-casper-cinema-black.webp",
+        "photos": [
+          "assets/tee-casper-cinema-black.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
+      {
+        "code": "white",
+        "name": "Білий",
+        "hex": "#FFFFFF",
+        "photo": "assets/tee-casper-cinema-white.webp",
+        "photos": [
+          "assets/tee-casper-cinema-white.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
+      {
+        "code": "pink",
+        "name": "Рожевий",
+        "hex": "#FF8DBF",
+        "photo": "assets/tee-casper-cinema-pink.webp",
+        "photos": [
+          "assets/tee-casper-cinema-pink.webp",
+          "assets/size-oversize.webp"
+        ]
+      }
+    ],
+    "description": "Каспер із тієї самої історії про найніжнішого привида. Носи з м’якими шортами й кедами — для вечора старого кіно. 👻\n\n💋 Розмір: універсальний (ONE SIZE), oversize\n💋 Кольори: чорний, білий, рожевий\n\nЗ любовʼю, Baby Girl 💌",
+    "attrs": {
+      "catalog_release": "poster-tees-20261207",
+      "feed_enabled": true,
+      "specs": [
+        {
+          "l": "розмір",
+          "v": "one size<br>oversized"
+        },
+        {
+          "l": "тканина",
+          "v": "бавовна<br>95%"
+        },
+        {
+          "l": "фасон",
+          "v": "oversize<br>tee"
+        },
+        {
+          "l": "кольори",
+          "v": "Black / White / Pink"
+        }
+      ]
+    }
+  },
+  {
+    "uid": "tee-friends-color",
+    "title": "Friends — Color Pop Tee",
+    "family": "tee",
+    "price": 1500,
+    "price_old": null,
+    "active": true,
+    "featured": false,
+    "in_grid": true,
+    "sort_order": 17,
+    "ribbon": "NEW",
+    "photo_main": "assets/tee-friends-color-pink.webp",
+    "photos": [
+      "assets/tee-friends-color-black.webp",
+      "assets/tee-friends-color-white.webp",
+      "assets/tee-friends-color-pink.webp",
+      "assets/size-oversize.webp"
+    ],
+    "sizes": [
+      "ONE SIZE"
+    ],
+    "colors": [
+      {
+        "code": "black",
+        "name": "Чорний",
+        "hex": "#0A0A0A",
+        "photo": "assets/tee-friends-color-black.webp",
+        "photos": [
+          "assets/tee-friends-color-black.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
+      {
+        "code": "white",
+        "name": "Білий",
+        "hex": "#FFFFFF",
+        "photo": "assets/tee-friends-color-white.webp",
+        "photos": [
+          "assets/tee-friends-color-white.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
+      {
+        "code": "pink",
+        "name": "Рожевий",
+        "hex": "#FF8DBF",
+        "photo": "assets/tee-friends-color-pink.webp",
+        "photos": [
+          "assets/tee-friends-color-pink.webp",
+          "assets/size-oversize.webp"
+        ]
+      }
+    ],
+    "description": "Фіолетовий, помаранчевий і шестеро улюблених друзів. Підхопи один із кольорів принта сумочкою — і образ зібрано. 💜\n\n💋 Розмір: універсальний (ONE SIZE), oversize\n💋 Кольори: чорний, білий, рожевий\n\nЗ любовʼю, Baby Girl 💌",
+    "attrs": {
+      "catalog_release": "poster-tees-20261207",
+      "feed_enabled": true,
+      "specs": [
+        {
+          "l": "розмір",
+          "v": "one size<br>oversized"
+        },
+        {
+          "l": "тканина",
+          "v": "бавовна<br>95%"
+        },
+        {
+          "l": "фасон",
+          "v": "oversize<br>tee"
+        },
+        {
+          "l": "кольори",
+          "v": "Black / White / Pink"
+        }
+      ]
+    }
+  },
+  {
+    "uid": "tee-basic-instinct",
+    "title": "Basic Instinct Tee",
+    "family": "tee",
+    "price": 1500,
+    "price_old": null,
+    "active": true,
+    "featured": false,
+    "in_grid": true,
+    "sort_order": 18,
+    "ribbon": "NEW",
+    "photo_main": "assets/tee-basic-instinct-pink.webp",
+    "photos": [
+      "assets/tee-basic-instinct-black.webp",
+      "assets/tee-basic-instinct-white.webp",
+      "assets/tee-basic-instinct-pink.webp",
+      "assets/size-oversize.webp"
+    ],
+    "sizes": [
+      "ONE SIZE"
+    ],
+    "colors": [
+      {
+        "code": "black",
+        "name": "Чорний",
+        "hex": "#0A0A0A",
+        "photo": "assets/tee-basic-instinct-black.webp",
+        "photos": [
+          "assets/tee-basic-instinct-black.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
+      {
+        "code": "white",
+        "name": "Білий",
+        "hex": "#FFFFFF",
+        "photo": "assets/tee-basic-instinct-white.webp",
+        "photos": [
+          "assets/tee-basic-instinct-white.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
+      {
+        "code": "pink",
+        "name": "Рожевий",
+        "hex": "#FF8DBF",
+        "photo": "assets/tee-basic-instinct-pink.webp",
+        "photos": [
+          "assets/tee-basic-instinct-pink.webp",
+          "assets/size-oversize.webp"
+        ]
+      }
+    ],
+    "description": "Крижаний погляд Шерон Стоун і червоні літери на холодному синьому тлі. Носи із сатиновою спідницею та срібними сережками. 🧊\n\n💋 Розмір: універсальний (ONE SIZE), oversize\n💋 Кольори: чорний, білий, рожевий\n\nЗ любовʼю, Baby Girl 💌",
+    "attrs": {
+      "catalog_release": "poster-tees-20261207",
+      "feed_enabled": true,
+      "specs": [
+        {
+          "l": "розмір",
+          "v": "one size<br>oversized"
+        },
+        {
+          "l": "тканина",
+          "v": "бавовна<br>95%"
+        },
+        {
+          "l": "фасон",
+          "v": "oversize<br>tee"
+        },
+        {
+          "l": "кольори",
+          "v": "Black / White / Pink"
+        }
+      ]
+    }
+  },
+  {
+    "uid": "tee-tom-jerry-double-trouble",
+    "title": "Tom & Jerry — Double Trouble Tee",
+    "family": "tee",
+    "price": 1500,
+    "price_old": null,
+    "active": true,
+    "featured": false,
+    "in_grid": true,
+    "sort_order": 19,
+    "ribbon": "NEW",
+    "photo_main": "assets/tee-tom-jerry-double-trouble-pink.webp",
+    "photos": [
+      "assets/tee-tom-jerry-double-trouble-black.webp",
+      "assets/tee-tom-jerry-double-trouble-white.webp",
+      "assets/tee-tom-jerry-double-trouble-pink.webp",
+      "assets/size-oversize.webp"
+    ],
+    "sizes": [
+      "ONE SIZE"
+    ],
+    "colors": [
+      {
+        "code": "black",
+        "name": "Чорний",
+        "hex": "#0A0A0A",
+        "photo": "assets/tee-tom-jerry-double-trouble-black.webp",
+        "photos": [
+          "assets/tee-tom-jerry-double-trouble-black.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
+      {
+        "code": "white",
+        "name": "Білий",
+        "hex": "#FFFFFF",
+        "photo": "assets/tee-tom-jerry-double-trouble-white.webp",
+        "photos": [
+          "assets/tee-tom-jerry-double-trouble-white.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
+      {
+        "code": "pink",
+        "name": "Рожевий",
+        "hex": "#FF8DBF",
+        "photo": "assets/tee-tom-jerry-double-trouble-pink.webp",
+        "photos": [
+          "assets/tee-tom-jerry-double-trouble-pink.webp",
+          "assets/size-oversize.webp"
+        ]
+      }
+    ],
+    "description": "Джеррі влаштував купіль у мисці Тома, а на жовтій обкладинці вже написано Double Trouble. Додай червоні кеди в тон логотипу. 💛\n\n💋 Розмір: універсальний (ONE SIZE), oversize\n💋 Кольори: чорний, білий, рожевий\n\nЗ любовʼю, Baby Girl 💌",
+    "attrs": {
+      "catalog_release": "poster-tees-20261207",
+      "feed_enabled": true,
+      "specs": [
+        {
+          "l": "розмір",
+          "v": "one size<br>oversized"
+        },
+        {
+          "l": "тканина",
+          "v": "бавовна<br>95%"
+        },
+        {
+          "l": "фасон",
+          "v": "oversize<br>tee"
+        },
+        {
+          "l": "кольори",
+          "v": "Black / White / Pink"
+        }
+      ]
+    }
+  },
+  {
+    "uid": "tee-sex-and-the-city",
+    "title": "Sex and the City Tee",
+    "family": "tee",
+    "price": 1500,
+    "price_old": null,
+    "active": true,
+    "featured": false,
+    "in_grid": true,
+    "sort_order": 20,
+    "ribbon": "NEW",
+    "photo_main": "assets/tee-sex-and-the-city-pink.webp",
+    "photos": [
+      "assets/tee-sex-and-the-city-black.webp",
+      "assets/tee-sex-and-the-city-white.webp",
+      "assets/tee-sex-and-the-city-pink.webp",
+      "assets/size-oversize.webp"
+    ],
+    "sizes": [
+      "ONE SIZE"
+    ],
+    "colors": [
+      {
+        "code": "black",
+        "name": "Чорний",
+        "hex": "#0A0A0A",
+        "photo": "assets/tee-sex-and-the-city-black.webp",
+        "photos": [
+          "assets/tee-sex-and-the-city-black.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
+      {
+        "code": "white",
+        "name": "Білий",
+        "hex": "#FFFFFF",
+        "photo": "assets/tee-sex-and-the-city-white.webp",
+        "photos": [
+          "assets/tee-sex-and-the-city-white.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
+      {
+        "code": "pink",
+        "name": "Рожевий",
+        "hex": "#FF8DBF",
+        "photo": "assets/tee-sex-and-the-city-pink.webp",
+        "photos": [
+          "assets/tee-sex-and-the-city-pink.webp",
+          "assets/size-oversize.webp"
+        ]
+      }
+    ],
+    "description": "Для кави по дорозі на бранч і розмов із подругами про все на світі. Носи зі спідницею й найсміливішою парою туфель, як Керрі. 👠\n\n💋 Розмір: універсальний (ONE SIZE), oversize\n💋 Кольори: чорний, білий, рожевий\n\nЗ любовʼю, Baby Girl 💌",
+    "attrs": {
+      "catalog_release": "poster-tees-20261207",
+      "feed_enabled": true,
+      "specs": [
+        {
+          "l": "розмір",
+          "v": "one size<br>oversized"
+        },
+        {
+          "l": "тканина",
+          "v": "бавовна<br>95%"
+        },
+        {
+          "l": "фасон",
+          "v": "oversize<br>tee"
+        },
+        {
+          "l": "кольори",
+          "v": "Black / White / Pink"
+        }
+      ]
+    }
+  },
+  {
+    "uid": "tee-marilyn-vogue",
+    "title": "Marilyn — Vogue Tee",
+    "family": "tee",
+    "price": 1500,
+    "price_old": null,
+    "active": true,
+    "featured": false,
+    "in_grid": true,
+    "sort_order": 21,
+    "ribbon": "NEW",
+    "photo_main": "assets/tee-marilyn-vogue-pink.webp",
+    "photos": [
+      "assets/tee-marilyn-vogue-black.webp",
+      "assets/tee-marilyn-vogue-white.webp",
+      "assets/tee-marilyn-vogue-pink.webp",
+      "assets/size-oversize.webp"
+    ],
+    "sizes": [
+      "ONE SIZE"
+    ],
+    "colors": [
+      {
+        "code": "black",
+        "name": "Чорний",
+        "hex": "#0A0A0A",
+        "photo": "assets/tee-marilyn-vogue-black.webp",
+        "photos": [
+          "assets/tee-marilyn-vogue-black.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
+      {
+        "code": "white",
+        "name": "Білий",
+        "hex": "#FFFFFF",
+        "photo": "assets/tee-marilyn-vogue-white.webp",
+        "photos": [
+          "assets/tee-marilyn-vogue-white.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
+      {
+        "code": "pink",
+        "name": "Рожевий",
+        "hex": "#FF8DBF",
+        "photo": "assets/tee-marilyn-vogue-pink.webp",
+        "photos": [
+          "assets/tee-marilyn-vogue-pink.webp",
+          "assets/size-oversize.webp"
+        ]
+      }
+    ],
+    "description": "Мерилін на обкладинці Vogue — маленька доза старого Голлівуду. Червона помада й джинси із завищеною талією їй до лиця. 💋\n\n💋 Розмір: універсальний (ONE SIZE), oversize\n💋 Кольори: чорний, білий, рожевий\n\nЗ любовʼю, Baby Girl 💌",
+    "attrs": {
+      "catalog_release": "poster-tees-20261207",
+      "feed_enabled": true,
+      "specs": [
+        {
+          "l": "розмір",
+          "v": "one size<br>oversized"
+        },
+        {
+          "l": "тканина",
+          "v": "бавовна<br>95%"
+        },
+        {
+          "l": "фасон",
+          "v": "oversize<br>tee"
+        },
+        {
+          "l": "кольори",
+          "v": "Black / White / Pink"
+        }
+      ]
+    }
+  },
+  {
+    "uid": "tee-britney-tour-2001",
+    "title": "Britney Spears — Tour 2001 Tee",
+    "family": "tee",
+    "price": 1500,
+    "price_old": null,
+    "active": true,
+    "featured": false,
+    "in_grid": true,
+    "sort_order": 22,
+    "ribbon": "NEW",
+    "photo_main": "assets/tee-britney-tour-2001-pink.webp",
+    "photos": [
+      "assets/tee-britney-tour-2001-black.webp",
+      "assets/tee-britney-tour-2001-white.webp",
+      "assets/tee-britney-tour-2001-pink.webp",
+      "assets/size-oversize.webp"
+    ],
+    "sizes": [
+      "ONE SIZE"
+    ],
+    "colors": [
+      {
+        "code": "black",
+        "name": "Чорний",
+        "hex": "#0A0A0A",
+        "photo": "assets/tee-britney-tour-2001-black.webp",
+        "photos": [
+          "assets/tee-britney-tour-2001-black.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
+      {
+        "code": "white",
+        "name": "Білий",
+        "hex": "#FFFFFF",
+        "photo": "assets/tee-britney-tour-2001-white.webp",
+        "photos": [
+          "assets/tee-britney-tour-2001-white.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
+      {
+        "code": "pink",
+        "name": "Рожевий",
+        "hex": "#FF8DBF",
+        "photo": "assets/tee-britney-tour-2001-pink.webp",
+        "photos": [
+          "assets/tee-britney-tour-2001-pink.webp",
+          "assets/size-oversize.webp"
+        ]
+      }
+    ],
+    "description": "Брітні, тур 2001-го й настрій першого улюбленого попальбому. Додай блиск для губ і джинси на стегнах. 🎤\n\n💋 Розмір: універсальний (ONE SIZE), oversize\n💋 Кольори: чорний, білий, рожевий\n\nЗ любовʼю, Baby Girl 💌",
+    "attrs": {
+      "catalog_release": "poster-tees-20261207",
+      "feed_enabled": true,
+      "specs": [
+        {
+          "l": "розмір",
+          "v": "one size<br>oversized"
+        },
+        {
+          "l": "тканина",
+          "v": "бавовна<br>95%"
+        },
+        {
+          "l": "фасон",
+          "v": "oversize<br>tee"
+        },
+        {
+          "l": "кольори",
+          "v": "Black / White / Pink"
+        }
+      ]
+    }
+  },
+  {
+    "uid": "tee-mickey-comic",
+    "title": "Mickey Mouse — Comic Cover Tee",
+    "family": "tee",
+    "price": 1500,
+    "price_old": null,
+    "active": true,
+    "featured": false,
+    "in_grid": true,
+    "sort_order": 23,
+    "ribbon": "NEW",
+    "photo_main": "assets/tee-mickey-comic-pink.webp",
+    "photos": [
+      "assets/tee-mickey-comic-black.webp",
+      "assets/tee-mickey-comic-white.webp",
+      "assets/tee-mickey-comic-pink.webp",
+      "assets/size-oversize.webp"
+    ],
+    "sizes": [
+      "ONE SIZE"
+    ],
+    "colors": [
+      {
+        "code": "black",
+        "name": "Чорний",
+        "hex": "#0A0A0A",
+        "photo": "assets/tee-mickey-comic-black.webp",
+        "photos": [
+          "assets/tee-mickey-comic-black.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
+      {
+        "code": "white",
+        "name": "Білий",
+        "hex": "#FFFFFF",
+        "photo": "assets/tee-mickey-comic-white.webp",
+        "photos": [
+          "assets/tee-mickey-comic-white.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
+      {
+        "code": "pink",
+        "name": "Рожевий",
+        "hex": "#FF8DBF",
+        "photo": "assets/tee-mickey-comic-pink.webp",
+        "photos": [
+          "assets/tee-mickey-comic-pink.webp",
+          "assets/size-oversize.webp"
+        ]
+      }
+    ],
+    "description": "Міккі та Плуто заплуталися в садовому шлангу на зеленій обкладинці коміксу. Носи з джинсовими шортами й кольоровими кедами. 💚\n\n💋 Розмір: універсальний (ONE SIZE), oversize\n💋 Кольори: чорний, білий, рожевий\n\nЗ любовʼю, Baby Girl 💌",
+    "attrs": {
+      "catalog_release": "poster-tees-20261207",
+      "feed_enabled": true,
+      "specs": [
+        {
+          "l": "розмір",
+          "v": "one size<br>oversized"
+        },
+        {
+          "l": "тканина",
+          "v": "бавовна<br>95%"
+        },
+        {
+          "l": "фасон",
+          "v": "oversize<br>tee"
+        },
+        {
+          "l": "кольори",
+          "v": "Black / White / Pink"
+        }
+      ]
+    }
+  },
+  {
+    "uid": "tee-bride-of-chucky",
+    "title": "Bride of Chucky Tee",
+    "family": "tee",
+    "price": 1500,
+    "price_old": null,
+    "active": true,
+    "featured": false,
+    "in_grid": true,
+    "sort_order": 24,
+    "ribbon": "NEW",
+    "photo_main": "assets/tee-bride-of-chucky-pink.webp",
+    "photos": [
+      "assets/tee-bride-of-chucky-black.webp",
+      "assets/tee-bride-of-chucky-white.webp",
+      "assets/tee-bride-of-chucky-pink.webp",
+      "assets/size-oversize.webp"
+    ],
+    "sizes": [
+      "ONE SIZE"
+    ],
+    "colors": [
+      {
+        "code": "black",
+        "name": "Чорний",
+        "hex": "#0A0A0A",
+        "photo": "assets/tee-bride-of-chucky-black.webp",
+        "photos": [
+          "assets/tee-bride-of-chucky-black.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
+      {
+        "code": "white",
+        "name": "Білий",
+        "hex": "#FFFFFF",
+        "photo": "assets/tee-bride-of-chucky-white.webp",
+        "photos": [
+          "assets/tee-bride-of-chucky-white.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
+      {
+        "code": "pink",
+        "name": "Рожевий",
+        "hex": "#FF8DBF",
+        "photo": "assets/tee-bride-of-chucky-pink.webp",
+        "photos": [
+          "assets/tee-bride-of-chucky-pink.webp",
+          "assets/size-oversize.webp"
+        ]
+      }
+    ],
+    "description": "Тіффані та Чакі на обкладинці в стилі старих DVD. Чорна міні й темна помада — дрескод для побачення з горором. 🖤\n\n💋 Розмір: універсальний (ONE SIZE), oversize\n💋 Кольори: чорний, білий, рожевий\n\nЗ любовʼю, Baby Girl 💌",
+    "attrs": {
+      "catalog_release": "poster-tees-20261207",
+      "feed_enabled": true,
+      "specs": [
+        {
+          "l": "розмір",
+          "v": "one size<br>oversized"
+        },
+        {
+          "l": "тканина",
+          "v": "бавовна<br>95%"
+        },
+        {
+          "l": "фасон",
+          "v": "oversize<br>tee"
+        },
+        {
+          "l": "кольори",
+          "v": "Black / White / Pink"
+        }
+      ]
+    }
+  },
+  {
+    "uid": "tee-bambi-poster",
+    "title": "Bambi Tee",
+    "family": "tee",
+    "price": 1500,
+    "price_old": null,
+    "active": true,
+    "featured": false,
+    "in_grid": true,
+    "sort_order": 25,
+    "ribbon": "NEW",
+    "photo_main": "assets/tee-bambi-poster-pink.webp",
+    "photos": [
+      "assets/tee-bambi-poster-black.webp",
+      "assets/tee-bambi-poster-white.webp",
+      "assets/tee-bambi-poster-pink.webp",
+      "assets/size-oversize.webp"
+    ],
+    "sizes": [
+      "ONE SIZE"
+    ],
+    "colors": [
+      {
+        "code": "black",
+        "name": "Чорний",
+        "hex": "#0A0A0A",
+        "photo": "assets/tee-bambi-poster-black.webp",
+        "photos": [
+          "assets/tee-bambi-poster-black.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
+      {
+        "code": "white",
+        "name": "Білий",
+        "hex": "#FFFFFF",
+        "photo": "assets/tee-bambi-poster-white.webp",
+        "photos": [
+          "assets/tee-bambi-poster-white.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
+      {
+        "code": "pink",
+        "name": "Рожевий",
+        "hex": "#FF8DBF",
+        "photo": "assets/tee-bambi-poster-pink.webp",
+        "photos": [
+          "assets/tee-bambi-poster-pink.webp",
+          "assets/size-oversize.webp"
+        ]
+      }
+    ],
+    "description": "Бембі, Тупотун і ромашки на вінтажній італійській афіші. Ніжний принт особливо гарно виглядає з блакитним денімом. 🌼\n\n💋 Розмір: універсальний (ONE SIZE), oversize\n💋 Кольори: чорний, білий, рожевий\n\nЗ любовʼю, Baby Girl 💌",
+    "attrs": {
+      "catalog_release": "poster-tees-20261207",
+      "feed_enabled": true,
+      "specs": [
+        {
+          "l": "розмір",
+          "v": "one size<br>oversized"
+        },
+        {
+          "l": "тканина",
+          "v": "бавовна<br>95%"
+        },
+        {
+          "l": "фасон",
+          "v": "oversize<br>tee"
+        },
+        {
+          "l": "кольори",
+          "v": "Black / White / Pink"
+        }
+      ]
+    }
+  },
+  {
+    "uid": "tee-edward-scissorhands",
+    "title": "Edward Scissorhands Tee",
+    "family": "tee",
+    "price": 1500,
+    "price_old": null,
+    "active": true,
+    "featured": false,
+    "in_grid": true,
+    "sort_order": 26,
+    "ribbon": "NEW",
+    "photo_main": "assets/tee-edward-scissorhands-pink.webp",
+    "photos": [
+      "assets/tee-edward-scissorhands-black.webp",
+      "assets/tee-edward-scissorhands-white.webp",
+      "assets/tee-edward-scissorhands-pink.webp",
+      "assets/size-oversize.webp"
+    ],
+    "sizes": [
+      "ONE SIZE"
+    ],
+    "colors": [
+      {
+        "code": "black",
+        "name": "Чорний",
+        "hex": "#0A0A0A",
+        "photo": "assets/tee-edward-scissorhands-black.webp",
+        "photos": [
+          "assets/tee-edward-scissorhands-black.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
+      {
+        "code": "white",
+        "name": "Білий",
+        "hex": "#FFFFFF",
+        "photo": "assets/tee-edward-scissorhands-white.webp",
+        "photos": [
+          "assets/tee-edward-scissorhands-white.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
+      {
+        "code": "pink",
+        "name": "Рожевий",
+        "hex": "#FF8DBF",
+        "photo": "assets/tee-edward-scissorhands-pink.webp",
+        "photos": [
+          "assets/tee-edward-scissorhands-pink.webp",
+          "assets/size-oversize.webp"
+        ]
+      }
+    ],
+    "description": "Едвард Руки-ножиці — для романтичних дівчат із любов’ю до похмурих казок. Додай мереживо й масивні черевики. 🖤\n\n💋 Розмір: універсальний (ONE SIZE), oversize\n💋 Кольори: чорний, білий, рожевий\n\nЗ любовʼю, Baby Girl 💌",
+    "attrs": {
+      "catalog_release": "poster-tees-20261207",
+      "feed_enabled": true,
+      "specs": [
+        {
+          "l": "розмір",
+          "v": "one size<br>oversized"
+        },
+        {
+          "l": "тканина",
+          "v": "бавовна<br>95%"
+        },
+        {
+          "l": "фасон",
+          "v": "oversize<br>tee"
+        },
+        {
+          "l": "кольори",
+          "v": "Black / White / Pink"
+        }
+      ]
+    }
+  },
+  {
+    "uid": "tee-batman-returns",
+    "title": "Batman Returns — Catwoman Tee",
+    "family": "tee",
+    "price": 1500,
+    "price_old": null,
+    "active": true,
+    "featured": false,
+    "in_grid": true,
+    "sort_order": 27,
+    "ribbon": "NEW",
+    "photo_main": "assets/tee-batman-returns-pink.webp",
+    "photos": [
+      "assets/tee-batman-returns-black.webp",
+      "assets/tee-batman-returns-white.webp",
+      "assets/tee-batman-returns-pink.webp",
+      "assets/size-oversize.webp"
+    ],
+    "sizes": [
+      "ONE SIZE"
+    ],
+    "colors": [
+      {
+        "code": "black",
+        "name": "Чорний",
+        "hex": "#0A0A0A",
+        "photo": "assets/tee-batman-returns-black.webp",
+        "photos": [
+          "assets/tee-batman-returns-black.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
+      {
+        "code": "white",
+        "name": "Білий",
+        "hex": "#FFFFFF",
+        "photo": "assets/tee-batman-returns-white.webp",
+        "photos": [
+          "assets/tee-batman-returns-white.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
+      {
+        "code": "pink",
+        "name": "Рожевий",
+        "hex": "#FF8DBF",
+        "photo": "assets/tee-batman-returns-pink.webp",
+        "photos": [
+          "assets/tee-batman-returns-pink.webp",
+          "assets/size-oversize.webp"
+        ]
+      }
+    ],
+    "description": "Жінка-кішка з Ґотема задає настрій цього принта. Глянцева міні й тонка стрілка на повіках завершать образ. 🐈‍⬛\n\n💋 Розмір: універсальний (ONE SIZE), oversize\n💋 Кольори: чорний, білий, рожевий\n\nЗ любовʼю, Baby Girl 💌",
+    "attrs": {
+      "catalog_release": "poster-tees-20261207",
+      "feed_enabled": true,
+      "specs": [
+        {
+          "l": "розмір",
+          "v": "one size<br>oversized"
+        },
+        {
+          "l": "тканина",
+          "v": "бавовна<br>95%"
+        },
+        {
+          "l": "фасон",
+          "v": "oversize<br>tee"
+        },
+        {
+          "l": "кольори",
+          "v": "Black / White / Pink"
+        }
+      ]
+    }
+  },
+  {
+    "uid": "tee-pulp-fiction-poster",
+    "title": "Pulp Fiction Tee",
+    "family": "tee",
+    "price": 1500,
+    "price_old": null,
+    "active": true,
+    "featured": false,
+    "in_grid": true,
+    "sort_order": 28,
+    "ribbon": "NEW",
+    "photo_main": "assets/tee-pulp-fiction-poster-pink.webp",
+    "photos": [
+      "assets/tee-pulp-fiction-poster-black.webp",
+      "assets/tee-pulp-fiction-poster-white.webp",
+      "assets/tee-pulp-fiction-poster-pink.webp",
+      "assets/size-oversize.webp"
+    ],
+    "sizes": [
+      "ONE SIZE"
+    ],
+    "colors": [
+      {
+        "code": "black",
+        "name": "Чорний",
+        "hex": "#0A0A0A",
+        "photo": "assets/tee-pulp-fiction-poster-black.webp",
+        "photos": [
+          "assets/tee-pulp-fiction-poster-black.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
+      {
+        "code": "white",
+        "name": "Білий",
+        "hex": "#FFFFFF",
+        "photo": "assets/tee-pulp-fiction-poster-white.webp",
+        "photos": [
+          "assets/tee-pulp-fiction-poster-white.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
+      {
+        "code": "pink",
+        "name": "Рожевий",
+        "hex": "#FF8DBF",
+        "photo": "assets/tee-pulp-fiction-poster-pink.webp",
+        "photos": [
+          "assets/tee-pulp-fiction-poster-pink.webp",
+          "assets/size-oversize.webp"
+        ]
+      }
+    ],
+    "description": "Мія Воллес, жовтий заголовок і потерті краї кінопостера. Носи з чорними штанами й виходь танцювати твіст. ❤️\n\n💋 Розмір: універсальний (ONE SIZE), oversize\n💋 Кольори: чорний, білий, рожевий\n\nЗ любовʼю, Baby Girl 💌",
+    "attrs": {
+      "catalog_release": "poster-tees-20261207",
+      "feed_enabled": true,
+      "specs": [
+        {
+          "l": "розмір",
+          "v": "one size<br>oversized"
+        },
+        {
+          "l": "тканина",
+          "v": "бавовна<br>95%"
+        },
+        {
+          "l": "фасон",
+          "v": "oversize<br>tee"
+        },
+        {
+          "l": "кольори",
+          "v": "Black / White / Pink"
+        }
+      ]
+    }
+  },
+  {
+    "uid": "tee-scooby-zoinks",
+    "title": "Scooby-Doo — Zoinks! Tee",
+    "family": "tee",
+    "price": 1500,
+    "price_old": null,
+    "active": true,
+    "featured": false,
+    "in_grid": true,
+    "sort_order": 29,
+    "ribbon": "NEW",
+    "photo_main": "assets/tee-scooby-zoinks-pink.webp",
+    "photos": [
+      "assets/tee-scooby-zoinks-black.webp",
+      "assets/tee-scooby-zoinks-white.webp",
+      "assets/tee-scooby-zoinks-pink.webp",
+      "assets/size-oversize.webp"
+    ],
+    "sizes": [
+      "ONE SIZE"
+    ],
+    "colors": [
+      {
+        "code": "black",
+        "name": "Чорний",
+        "hex": "#0A0A0A",
+        "photo": "assets/tee-scooby-zoinks-black.webp",
+        "photos": [
+          "assets/tee-scooby-zoinks-black.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
+      {
+        "code": "white",
+        "name": "Білий",
+        "hex": "#FFFFFF",
+        "photo": "assets/tee-scooby-zoinks-white.webp",
+        "photos": [
+          "assets/tee-scooby-zoinks-white.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
+      {
+        "code": "pink",
+        "name": "Рожевий",
+        "hex": "#FF8DBF",
+        "photo": "assets/tee-scooby-zoinks-pink.webp",
+        "photos": [
+          "assets/tee-scooby-zoinks-pink.webp",
+          "assets/size-oversize.webp"
+        ]
+      }
+    ],
+    "description": "Скубі, череп і Mystery Machine на жовтій коміксній афіші. Додай зелені кеди в тон фургона й збирай свою команду. 🔎\n\n💋 Розмір: універсальний (ONE SIZE), oversize\n💋 Кольори: чорний, білий, рожевий\n\nЗ любовʼю, Baby Girl 💌",
+    "attrs": {
+      "catalog_release": "poster-tees-20261207",
+      "feed_enabled": true,
+      "specs": [
+        {
+          "l": "розмір",
+          "v": "one size<br>oversized"
+        },
+        {
+          "l": "тканина",
+          "v": "бавовна<br>95%"
+        },
+        {
+          "l": "фасон",
+          "v": "oversize<br>tee"
+        },
+        {
+          "l": "кольори",
+          "v": "Black / White / Pink"
+        }
+      ]
+    }
+  }
+]
