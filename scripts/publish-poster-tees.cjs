@@ -2,6 +2,38 @@ const fs = require('node:fs');
 const products = require('../data/poster-tees.json');
 const {syncProductToCrm, expectedCrmRows} = require('../api/_crm-catalog');
 
+async function restoreBritneyAndCheckCatalog(sb, fallback) {
+  const uid = 'britney-bubble';
+  const path = 'bg_products?uid=eq.' + uid;
+  let [britney] = await sb(path + '&select=*');
+  if (britney?.attrs?.poster_collection_crm_checked === true) return;
+  if (!britney) {
+    if (!fallback || !fs.existsSync(fallback.photo_main)) throw Error('Missing Britney Bubble original');
+    await sb('bg_products?on_conflict=uid', {method:'POST', headers:{Prefer:'resolution=ignore-duplicates,return=minimal'},
+      body:JSON.stringify({...fallback, active:true, in_grid:true, price:1500})});
+  }
+  [britney] = await sb(path, {method:'PATCH', body:JSON.stringify({active:true, in_grid:true, price:1500})});
+  const uids = products.map(p => p.uid).concat(uid);
+  const filter = 'in.(' + uids.join(',') + ')';
+  const cards = await sb('bg_products?uid=' + filter + '&select=*');
+  if (cards.length !== uids.length || !cards.every(p => p.active && p.in_grid && Number(p.price) === 1500) ||
+      !products.every(p => cards.find(c => c.uid === p.uid)?.colors?.length === 3)) throw Error('Admin catalog verification failed');
+  const origin = 'https://www.babygirl.com.ua';
+  const crmPath = 'products?bg_uid=' + filter + '&select=sku,bg_uid,name,price,description,image_url,is_active';
+  function matches(product, rows) {
+    return expectedCrmRows(product, origin).every(e => rows.some(r => r.sku === e.sku && r.bg_uid === e.bg_uid &&
+      r.is_active && Number(r.price) === e.price && r.name === e.name && r.description === e.description && r.image_url === e.image_url));
+  }
+  let crm = await sb(crmPath);
+  for (const card of cards) {
+    if (!matches(card, crm)) await syncProductToCrm(sb, card, {siteOrigin:origin});
+  }
+  crm = await sb(crmPath);
+  if (!cards.every(p => matches(p, crm))) throw Error('CRM card or color missing');
+  await sb(path, {method:'PATCH', body:JSON.stringify({attrs:{...britney.attrs, poster_collection_crm_checked:true}})});
+  console.log('Verified 26 poster tees and 78 color variants in CRM; 27 active admin cards including Britney Bubble.');
+}
+
 async function main() {
   const html = fs.readFileSync('index.html', 'utf8');
   const pattern = /(<script id="DATA" type="application\/json">)([\s\S]*?)(<\/script>)/;
@@ -57,6 +89,8 @@ async function main() {
     if (!expectedCrmRows(row).every(e => crm.some(r => r.sku === e.sku && Number(r.price) === 1500 && r.is_active))) throw Error('CRM verification: ' + p.uid);
     await sb('bg_products?uid=eq.' + p.uid, {method:'PATCH', body:JSON.stringify({attrs:{...row.attrs, catalog_release:p.attrs.catalog_release}})});
   }
+  const embedded = JSON.parse(updated.match(pattern)[2]);
+  await restoreBritneyAndCheckCatalog(sb, embedded.all.find(p => p.uid === 'britney-bubble'));
   console.log('Poster tees verified: ' + rows.length + ' catalog entries');
 }
 main().catch(error => { console.error(error.message); process.exitCode = 1; });
