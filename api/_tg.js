@@ -26,7 +26,7 @@ function formatMoney(n) {
 function formatPayment(p) {
   if (p === 'card') return '💳 картка';
   if (p === 'cod')  return '📦 наложка (передплата)';
-  if (p === 'np')   return '📦 наложка';
+  if (p === 'np')   return '📦 Оплата на пошті';
   return p || '—';
 }
 

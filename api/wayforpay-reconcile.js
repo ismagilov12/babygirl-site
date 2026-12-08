@@ -86,7 +86,7 @@ module.exports = async function handler(req, res) {
   const orders = await sb(
     T.ORDERS +
     '?select=number,total,payment_status,paid_at,created_at' +
-    '&payment_status=neq.paid&paid_at=is.null' +
+    '&payment_status=not.in.(paid,pay_on_delivery)&paid_at=is.null' +
     '&created_at=gte.' + encodeURIComponent(sinceIso) +
     '&order=created_at.desc&limit=' + limit
   );

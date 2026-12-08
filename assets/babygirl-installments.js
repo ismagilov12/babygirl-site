@@ -3,7 +3,8 @@
   if (document.documentElement.lang !== 'uk') return;
 
   var PAYMENTS = 4;
-  var PRICE_SELECTOR = '.card-meta, .suit-launch__price, .suits-price, #pmPrice';
+  var codOnly = document.currentScript.hasAttribute('data-cod-only');
+  var PRICE_SELECTOR = codOnly ? '.suit-launch__price' : '.card-meta, .suit-launch__price, .suits-price, #pmPrice';
   var scheduled = false;
   var money = new Intl.NumberFormat('uk-UA', { maximumFractionDigits: 2 });
   var moneyWithCents = new Intl.NumberFormat('uk-UA', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -76,6 +77,7 @@
       var stickerText = suitPrice + (onSale ? ' · −' + discount + '%' : '');
       if (sticker && sticker.textContent !== stickerText) sticker.textContent = stickerText;
     }
+    if (codOnly) return;
     document.querySelectorAll('.card').forEach(function (card) {
       var price = card.querySelector('.card-price:not(.old)');
       show(currentPrice(price), card.querySelector('.card-meta'), 'card');

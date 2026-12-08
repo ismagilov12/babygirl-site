@@ -232,7 +232,7 @@ fbq('track','PageView');
 
   <div class="steps" id="steps">
     <div class="step"><span class="ic">💬</span><span class="tx"><b>Менеджер напише</b> — підтвердимо замовлення та деталі</span></div>
-    <div class="step"><span class="ic">💳</span><span class="tx">Оплата підтверджується <b>автоматично</b></span></div>
+    <div class="step"><span class="ic">💳</span><span class="tx" id="paymentStep">Оплата підтверджується <b>автоматично</b></span></div>
     <div class="step"><span class="ic">🚚</span><span class="tx">Відправка з Харкова — <b>Нова Пошта</b>, 1–3 дні</span></div>
   </div>
 
@@ -253,6 +253,9 @@ fbq('track','PageView');
   var order = (params.get('order') || '').trim();
   var BOT = 'loveyourhaire_bot';
   var declined = (paid === '0' || paid === 'fail');
+
+  var postal = params.get('payment') === 'cod' && !paid;
+  if (postal) document.getElementById('paymentStep').textContent = 'Оплата на пошті при отриманні замовлення.';
 
   if (order) {
     document.getElementById('ordbox').style.display = 'inline-flex';
@@ -280,13 +283,13 @@ fbq('track','PageView');
   // Meta Pixel Purchase (paid=1, есть order). eventID == order для дедупа
   // с серверным Purchase из api/wayforpay-callback.
   try {
-    if (paid === '1' && order && typeof fbq === 'function') {
+    if ((paid === '1' || postal) && order && typeof fbq === 'function') {
       var amt = parseFloat(params.get('amount') || '0') || 0;
       var n   = parseInt(params.get('n') || '1', 10) || 1;
       var payload = { currency: 'UAH', eventID: order };
       if (amt > 0) payload.value = amt;
       if (n   > 0) payload.num_items = n;
-      fbq('track', 'Purchase', payload);
+      fbq('track', 'Purchase', payload, { eventID: order });
     }
   } catch(e){}
 

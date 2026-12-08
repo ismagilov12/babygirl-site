@@ -207,7 +207,10 @@ module.exports = async function handler(req, res) {
     return res.status(400).json({ error: 'items must be a non-empty array of {uid, qty}' });
   }
 
-  const isShowgirl = items.some(item => String(item.uid || '').startsWith('sg-'));
+  const isShowgirl = items.every(item => String(item.uid || '').startsWith('sg-'));
+  if (!isShowgirl || isBlackFriday) {
+    return res.status(409).json({ ok: false, error: 'Для замовлень Baby Girl в Україні діє оплата на пошті.' });
+  }
   const decemberOffer = isShowgirl && showgirlOffer.active();
   let bundlePctIn  = isShowgirl ? (decemberOffer ? 50 : 10) : 0;
   if (isShowgirl && payment_method !== 'card') {

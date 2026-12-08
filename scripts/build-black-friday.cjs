@@ -99,7 +99,6 @@ replace('$body.innerHTML = bundleBanner(b.totalUnits) + lines;', '$body.innerHTM
 replace('if (was < 2 && now >= 2){', 'if (BUNDLE_DISCOUNT_PCT > 0 && was < 2 && now >= 2){');
 replace("    try { promo = sessionStorage.getItem('bg_promo_code'); } catch(e){}", '    // Campaign pricing cannot be combined with regular-store promo codes.');
 replace("      stage: 'final', fio: fio, phone: phone,", "      stage: 'final', fio: fio, phone: phone,\n      campaign: 'babygirl-black-friday-2026', expected_total: calcTotal(),");
-replace('            orderReference: data.order_num,', "            orderReference: data.order_num,\n            campaign: 'babygirl-black-friday-2026',");
 
 // Curated cards, catalog cards and cart totals.
 replace("+ '<div class=\"card-img\"><span class=\"heart-tag\">♥</span><div class=\"card-photos\">'", "+ '<div class=\"card-img\">' + (bfPercent(p) ? '<span class=\"sale-badge\">' + bfPercent(p) + '</span>' : '') + '<span class=\"heart-tag\">♥</span><div class=\"card-photos\">'");
@@ -109,20 +108,12 @@ html = html.replaceAll("+ newPrice + '₴</span>'", "+ bfMoney(newPrice) + '₴<
 replace("priceStr = '<span class=\"old\">' + cartOld + '₴</span> ' + unitP + '₴ × ' + i.qty;", "priceStr = '<span class=\"old\">' + bfMoney(cartOld) + '₴</span> ' + bfMoney(unitP) + '₴ × ' + i.qty;");
 replace("priceStr = unitP + '₴ × ' + i.qty;", "priceStr = bfMoney(unitP) + '₴ × ' + i.qty;");
 between('      // Разбивка в total', '      $total.innerHTML = html;', `      var originalTotal = cart.reduce(function(sum, item){ return sum + (item.price_old || item.price) * item.qty; }, 0);
-      var dueNow = b.total;
-      if (b.total > LARGE_ORDER_THRESHOLD_UAH) dueNow = LARGE_ORDER_PREPAYMENT_UAH;
-      else if ($payment.value === 'cod') dueNow = Math.min(200, b.total);
       var html = '';
       if (originalTotal > b.total) {
         html = '<div class="total-row sub"><span>Без знижки</span><span>' + bfMoney(originalTotal) + ' ₴</span></div>'
           + '<div class="total-row disc"><span>Знижка Black Friday</span><span>−' + bfMoney(originalTotal - b.total) + ' ₴</span></div>';
       }
-      html += '<div class="total-row main"><span>Сума замовлення</span><span class="num">' + bfMoney(b.total) + ' ₴</span></div>';
-      if (dueNow < b.total) {
-        html += '<div class="total-row sub"><span>Передоплата зараз</span><span>' + bfMoney(dueNow) + ' ₴</span></div>'
-          + '<div class="total-row sub"><span>Залишок</span><span>' + bfMoney(b.total - dueNow) + ' ₴</span></div>';
-      }`);
-replace('  // Checkout submit', "  $payment.addEventListener('change', renderCart);\n\n  // Checkout submit");
+      html += '<div class="total-row main"><span>Сума замовлення</span><span class="num">' + bfMoney(b.total) + ' ₴</span></div>';`);
 replace("pmPrice.innerHTML = '<span class=\"pm-old\">' + po + '\\u20b4</span>' + p.price;", "pmPrice.innerHTML = '<span class=\"pm-old\">' + bfMoney(po) + '\\u20b4</span>' + bfMoney(p.price);");
 replace('pmPrice.textContent = p.price;', 'pmPrice.textContent = bfMoney(p.price);');
 replace("'<span class=\"hd\">⚡ передзамовлення −' + (po.discount_pct || 20) + '%</span>'", "'<span class=\"hd\">Передзамовлення</span>'");
@@ -136,10 +127,6 @@ replace('~ обери свій принт ~', 'Футболки за ' + offer.t
 replace('<span class="marquee-item">3490₴</span>', '<span class="marquee-item">' + offer.hoodie + ' ₴</span>');
 html = html.replaceAll(' Друга річ у замовленні — ще −10%.', '');
 html = html.replaceAll('preorder −26%', 'Black Friday · ' + offer.hoodie + ' ₴');
-replace('з передоплатою <b>200 грн</b>', 'з передоплатою <b>до 200 грн</b> (не більше вартості замовлення)');
-replace('<option value="cod">наложений платіж (200₴ передоплата)</option>', '<option value="cod">післяплата (до 200₴ передоплата)</option>');
-replace("? 'наложений платіж (1500₴ передоплата)'", "? 'післяплата (1 500₴ передоплата)'");
-replace(": 'наложений платіж (200₴ передоплата)';", ": 'післяплата (' + bfMoney(Math.min(200, total)) + '₴ передоплата)';");
 replace("      if (nowEl) nowEl.textContent = p.price + '₴';", "      if (nowEl) nowEl.innerHTML = (p.price_old ? '<del class=\"old\">' + bfMoney(p.price_old) + ' ₴</del> ' : '') + bfMoney(p.price) + ' ₴';");
 replace('© 2026 BabyGirl™ · made with ♥ from Y2K · v2 · skeleton-powered', '© 2026 BabyGirl™ · Black Friday edition · made with ♥');
 
