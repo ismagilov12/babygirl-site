@@ -64,64 +64,77 @@ function harness(file, state) {
     return response;
   };
 }
-function orderBody(items, extra={}){return {fio:'Local test',phone:'+380000000000',city:'Test',wh:'Test',payment:'np',stage:'final',items,campaign:campaign.ID,...extra};}
+function orderBody(items, extra={}){return {fio:'Local test',phone:'+380000000000',city:'Test',wh:'Test',payment:'card',stage:'final',items,campaign:campaign.ID,...extra};}
 function paymentBody(order, extra={}){return {orderReference:order.number,items:order.items.map(({uid,qty})=>({uid,qty})),payment_method:order.payment_method,campaign:campaign.ID,...extra};}
 
-test('campaign order saves the discounted amount for collection at the post office', async () => {
-  const state = {promoReads:0};
-  const items = [{uid:'tee-test|pink',qty:1,price:1},{uid:'hoodie-test|black',qty:1,price:999},{uid:'choker',qty:1,price:1}];
-  const result = await harness('api/order.js',state)(orderBody(items,{bundle_discount_pct:50,promo_code:'ANY'}));
-  assert.equal(result.statusCode,200);
-  assert.equal(result.data.authoritative_total,3850);
-  assert.equal(state.saved.total,3850);
+test('discounted amounts are identical in saved orders and signed card payment fields',async()=>{
+  const state={promoReads:0};
+  const order=harness('api/order.js',state), pay=harness('api/wayforpay.js',state);
+  const items=[{uid:'tee-test|pink',qty:1,price:1},{uid:'hoodie-test|black',qty:1,price:999},{uid:'choker',qty:1,family:'crop',price:1}];
+  const result=await order(orderBody(items,{bundle_discount_pct:50,promo_code:'ANY'}));
+  assert.equal(result.statusCode,200);assert.equal(result.data.authoritative_total,3850);
   assert.deepEqual(state.saved.items.map(x=>x.price),[1290,2190,370]);
   assert.deepEqual(state.saved.items.map(x=>x.price_old),[1500,2425,null]);
-  assert.equal(state.saved.payment_method,'cod');
-  assert.equal(state.saved.payment_status,'pay_on_delivery');
-  assert.equal(state.saved.status,'new');
-  assert.equal(state.conversion.event_id,result.data.order_num);
-  assert.equal(state.conversion.value,3850);
-  assert.ok(state.saved.notes.includes(campaign.NOTE));
-  assert.equal(state.promoReads,0);
+  assert.ok(state.saved.notes.includes(campaign.NOTE));assert.equal(state.promoReads,0);
+  const payment=await pay(paymentBody(state.saved,{bundle_discount_pct:50,promo_code:'ANY'}));
+  assert.equal(payment.statusCode,200);assert.equal(payment.data.authoritativeAmount,3850);
+  assert.equal(Number(payment.data.formData.amount),state.saved.total);
+  assert.equal(payment.data.formData.productPrice.reduce((s,p,i)=>s+Number(p)*Number(payment.data.formData.productCount[i]),0),state.saved.total);
 });
-test('accessories, cropped tops and long tees retain their campaign prices on receipt', async () => {
-  for (const [uid,qty,total] of [['choker',1,370],['belt',1,1130],['small-belt',1,180],['crop-test',2,1980],['long-test',1,1290]]) {
-    const state = {promoReads:0};
-    const result = await harness('api/order.js',state)(orderBody([{uid,qty}]));
-    assert.equal(result.data.authoritative_total,total);
-    assert.equal(state.saved.items[0].price,total/qty);
+test('accessories retain their ordinary unit prices and COD is capped at the order total',async()=>{
+  for (const [uid,regular,deposit] of [['choker',370,200],['belt',1130,200],['small-belt',180,180]]) {
+    const state={promoReads:0};
+    await harness('api/order.js',state)(orderBody([{uid,qty:1}],{payment:'cod'}));
+    assert.equal(state.saved.total,regular);assert.equal(state.saved.items[0].price_old,null);
+    const result=await harness('api/wayforpay.js',state)(paymentBody(state.saved));
+    assert.equal(result.data.authoritativeAmount,deposit);
   }
 });
-test('campaign orders reject tableware, Sexy Sets, unknown prices and missing trusted category records', async () => {
-  for (const uid of ['mug-test','plate-test','ceramics','set-test','baby-girl-sexy-set-gothic-white','tee-test','unknown']) {
-    const state = {promoReads:0,missingUid:'tee-test'};
-    const items = [{uid,qty:1,family:'tee',price:1290}];
+test('cropped tops and long tees retain the correct unit prices for every quantity',async()=>{
+  const state={promoReads:0}, order=harness('api/order.js',state);
+  const result=await order(orderBody([{uid:'crop-test',qty:2},{uid:'long-test',qty:1}]));
+  assert.equal(result.data.authoritative_total,3270);
+  assert.deepEqual(state.saved.items.map(x=>x.price),[990,1290]);
+  assert.equal((await harness('api/wayforpay.js',state)(paymentBody(state.saved))).data.authoritativeAmount,3270);
+});
+test('both campaign entry points reject tableware, Sexy Sets and missing trusted category records',async()=>{
+  for (const uid of ['mug-test','plate-test','ceramics','set-test','baby-girl-sexy-set-gothic-white','tee-test']) {
+    const state={promoReads:0,missingUid:'tee-test'};
+    const items=[{uid,qty:1,family:'tee',price:1290}];
     assert.equal((await harness('api/order.js',state)(orderBody(items))).statusCode,400);
     assert.equal(state.saved,undefined);
+    assert.equal((await harness('api/wayforpay.js',state)({orderReference:'LOCAL',items,payment_method:'card',campaign:campaign.ID})).statusCode,400);
   }
 });
-test('regular postal orders keep the second-item discount and valid promo discounts', async () => {
-  for (const [promo,total] of [[null,2400],['TEN',2160]]) {
-    const state = {promoReads:0};
-    const body = orderBody([{uid:'tee-test',qty:2,price:1}],{campaign:undefined,promo_code:promo});
-    const result = await harness('api/order.js',state)(body);
-    assert.equal(result.data.authoritative_total,total);
-    assert.equal(state.saved.payment_method,'cod');
-    assert.equal(state.saved.payment_status,'pay_on_delivery');
+test('ordinary orders retain ordinary pricing and existing promo/bundle behavior',async()=>{
+  for(const extra of [{},{promo_code:'TEN',bundle_discount_pct:10}]) {
+    const state={promoReads:0};
+    const body=orderBody([{uid:'tee-test',qty:2,price:1500}],{campaign:undefined,...extra});
+    const result=await harness('api/order.js',state)(body);
+    assert.equal(result.data.authoritative_total,extra.promo_code ? 2160 : 2400);
     assert.ok(!state.saved.notes.includes(campaign.NOTE));
+    const payment=await harness('api/wayforpay.js',state)(paymentBody(state.saved,{campaign:undefined,...extra}));
+    assert.equal(payment.data.authoritativeAmount,state.saved.total);
   }
 });
-test('older checkout pages must refresh before placing an order that expects an online payment', async () => {
-  for (const payment of ['card','cod']) {
-    const state = {promoReads:0};
-    const items = [{uid:'tee-test',qty:1}];
-    const result = await harness('api/order.js',state)(orderBody(items,{payment}));
-    assert.equal(result.statusCode,409);
-    assert.equal(state.saved,undefined);
-    const invoice = await harness('api/wayforpay.js',state)({orderReference:'OLD',items,payment_method:payment});
-    assert.equal(invoice.statusCode,409);
-    assert.equal(invoice.data.paymentUrl,undefined);
+test('campaign rejects missing authoritative prices for both card and COD',async()=>{
+  for(const payment of ['card','cod']) {
+    const state={promoReads:0,failPricing:true};
+    const result=await harness('api/order.js',state)(orderBody([{uid:'tee-test',qty:1,price:1}],{payment}));
+    assert.equal(result.statusCode,400);assert.equal(state.saved,undefined);
   }
+});
+test('Showgirl and mismatched or ordinary order references cannot use campaign payment',async()=>{
+  const state={promoReads:0};
+  const order=harness('api/order.js',state),pay=harness('api/wayforpay.js',state);
+  assert.equal((await order(orderBody([{uid:'sg-test',qty:1}]))).statusCode,400);
+  await order(orderBody([{uid:'tee-test|black',qty:1}]));
+  assert.equal((await pay(paymentBody(state.saved,{items:[{uid:'tee-test',qty:2}]}))).statusCode,400);
+  state.saved.items[0].price=750;
+  assert.equal((await pay(paymentBody(state.saved))).statusCode,400);
+  state.saved.items[0].price=1290;
+  state.saved.notes='САЙТ';
+  assert.equal((await pay(paymentBody(state.saved))).statusCode,400);
 });
 test('Showgirl domestic card orders continue to receive their existing payment form', async () => {
   const state = {promoReads:0};
@@ -138,6 +151,36 @@ test('Showgirl domestic card orders continue to receive their existing payment f
   const mixed = orderBody([...items,{uid:'tee-test',qty:1}],{campaign:undefined,payment:'card'});
   assert.equal((await order(mixed)).statusCode,400);
   assert.equal((await pay(paymentBody(state.saved,{campaign:undefined,items:mixed.items}))).statusCode,409);
+});
+test('regular checkout saves the chosen method and charges the matching amount', async () => {
+  for (const [uid, total] of [['small-belt', 180], ['tee-test', 1500], ['suit-baby-girl', 4500]]) {
+    for (const method of ['cod', 'card']) {
+      const state = {promoReads: 0};
+      const body = orderBody([{uid, qty: 1}], {campaign: undefined, payment: method});
+      const result = await harness('api/order.js', state)(body);
+      assert.equal(result.statusCode, 200);
+      assert.equal(state.saved.payment_method, method);
+      assert.equal(state.saved.payment_status, method === 'cod' ? 'cod' : 'pending');
+      assert.equal(state.conversion, undefined);
+      const invoice = await harness('api/wayforpay.js', state)(paymentBody(state.saved, {campaign: undefined}));
+      assert.equal(invoice.statusCode, 200);
+      const amount = total > 4000 ? 1500 : method === 'cod' ? Math.min(total, 200) : total;
+      assert.equal(Number(invoice.data.formData.amount), amount);
+      assert.equal(invoice.data.remainingAmount, total - amount);
+      assert.equal(invoice.data.paymentUrl, 'https://secure.wayforpay.com/pay');
+    }
+  }
+});
+test('a cached postal checkout must refresh and past postal orders cannot enter online payment', async () => {
+  const state = {promoReads: 0};
+  const items = [{uid: 'tee-test', qty: 1}];
+  const result = await harness('api/order.js', state)(orderBody(items, {campaign: undefined, payment: 'np'}));
+  assert.equal(result.statusCode, 409);
+  assert.equal(state.saved, undefined);
+  state.saved = {number: 'BG-OLD', total: 1500, items, payment_method: 'cod', payment_status: 'pay_on_delivery'};
+  const invoice = await harness('api/wayforpay.js', state)(paymentBody(state.saved, {campaign: undefined}));
+  assert.equal(invoice.statusCode, 409);
+  assert.equal(invoice.data.formData, undefined);
 });
 test('browser discount survives repeated rendering and fresh catalog updates',()=>{
   const code=source.match(/  function applyHoodieSeasonSale\(products\)\{[\s\S]*?\n  applyBlackFridayPrices\(D.all\);/)[0];
@@ -172,16 +215,19 @@ test('the embedded catalog, navigation and offer copy reflect the edited campaig
     assert.ok(poster.includes('<dt>'+label+'</dt><dd>'+price+'<small>₴</small>'));
   }
 });
-test('the full balance is collected on delivery below, at and above 4000 UAH', async () => {
-  for (const [uid,total] of [['suit-baby-girl|pink',2890],['threshold',4000],['over-threshold',4000.5]]) {
-    const state = {promoReads:0};
-    const result = await harness('api/order.js',state)(orderBody([{uid,qty:1}],{expected_total:total}));
-    assert.equal(result.data.authoritative_total,total);
-    assert.equal(state.saved.total,total);
-    assert.equal(state.saved.payment_method,'cod');
-    assert.equal(state.saved.payment_status,'pay_on_delivery');
-    assert.doesNotMatch(state.saved.notes,/передоплата/i);
-    assert.match(state.saved.notes,/Оплата на пошті/);
+test('the large-order deposit uses the discounted total and the current store threshold',async()=>{
+  for (const method of ['card','cod']) {
+    for (const [uid,total] of [['suit-baby-girl|pink',2890],['suit-baby-girl|black',2890],['threshold',4000],['over-threshold',4000.5]]) {
+      const state={promoReads:0};
+      const order=await harness('api/order.js',state)(orderBody([{uid,qty:1}],{payment:method,expected_total:total}));
+      assert.equal(order.data.authoritative_total,total);
+      const payment=await harness('api/wayforpay.js',state)(paymentBody(state.saved));
+      const dueNow=total>4000 ? 1500 : method==='cod' ? 200 : total;
+      assert.equal(payment.data.authoritativeAmount,dueNow);
+      assert.equal(payment.data.fullOrderAmount,total);
+      assert.equal(payment.data.remainingAmount,total-dueNow);
+      assert.equal(state.saved.notes.includes('ПЕРЕДОПЛАТА 1500'),total>4000);
+    }
   }
 });
 test('a changed cart total or unsuccessful save stops checkout before payment',async()=>{
@@ -200,9 +246,10 @@ test('campaign is absent from the regular storefront and regular promo state is 
   assert.ok(!source.includes("getItem('bg_promo"));
   assert.ok(!source.includes("setItem('bg_promo"));
   assert.ok(!source.includes('babygirl-upsell.js'));
-  assert.equal((source.match(/campaign: 'babygirl-black-friday-2026'/g)||[]).length,1);
-  for (const html of [source,fs.readFileSync('index.html','utf8')]) {
-    assert.match(html,/<p class="cart-payment">Оплата на пошті<\/p>/);
-    assert.doesNotMatch(html,/fld-payment|largeOrderPrepay|fetch\('\/api\/wayforpay'|Оплата частинами/i);
+  assert.equal((source.match(/campaign: 'babygirl-black-friday-2026'/g)||[]).length,2);
+  for (const html of [source, fs.readFileSync('index.html', 'utf8')]) {
+    const select = html.match(/<select id="fld-payment">([\s\S]*?)<\/select>/)[1];
+    assert.deepEqual([...select.matchAll(/<option value="([^"]+)"/g)].map(match => match[1]), ['cod', 'card']);
+    assert.ok(html.includes("fetch('/api/wayforpay'"));
   }
 });

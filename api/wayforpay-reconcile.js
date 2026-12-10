@@ -103,16 +103,17 @@ module.exports = async function handler(req, res) {
     if (!ref) continue;
     const st = await wfpCheckStatus(merchantAccount, secret, ref);
     const status = st && (st.transactionStatus || st.reason || '');
-    if (st && st.transactionStatus === 'Approved') {
+    const paidAmount = Number(st && st.amount);
+    if (st && st.transactionStatus === 'Approved' && paidAmount > 0) {
       approved++;
       const paidAt = st.processingDate
         ? new Date(Number(st.processingDate) * 1000).toISOString()
         : new Date().toISOString();
 
-      // Mark paid (fires bg_orders_mirror_to_orders → prepayment/наложка in CRM).
+      // Record the same payment state as the approval callback.
       await sb(T.ORDERS + '?number=eq.' + encodeURIComponent(ref), {
         method: 'PATCH',
-        body: JSON.stringify({ payment_status: 'paid', paid_at: paidAt })
+        body: JSON.stringify({ payment_status: paidAmount < Number(o.total) ? 'prepaid' : 'paid', paid_at: paidAt })
       });
 
       // Audit event (idempotent).

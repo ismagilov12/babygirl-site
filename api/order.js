@@ -7,7 +7,6 @@ const cfg = require('./_config');
 const blackFriday = require('./_black-friday');
 const T = cfg.T;
 const tg = require('./_tg');
-const capi = require('./_fb_capi');
 const ALLOWED_ORIGINS_EXACT = new Set(cfg.ALLOWED_ORIGINS_EXACT);
 
 function setCors(req, res) {
@@ -222,16 +221,11 @@ module.exports = async function handler(req, res) {
   const isLead = stage === 'lead';
 
   const isShowgirl = body.items.some(item => String(item.uid || '').startsWith('sg-'));
-  const isPostalOrder = !isLead && !isShowgirl;
   if (isShowgirl && body.items.some(item => !String(item.uid || '').startsWith('sg-'))) {
     return res.status(400).json({ ok: false, error: 'Оформи товари Baby Girl і Showgirl окремо.' });
   }
-  if (isPostalOrder) {
-    // Older checkout pages submit card/cod and then try to collect an online payment.
-    if (body.payment && body.payment !== 'np') {
-      return res.status(409).json({ ok: false, error: 'Тепер діє оплата на пошті. Онови сторінку й оформи замовлення.' });
-    }
-    body.payment = 'np';
+  if (!isLead && !isShowgirl && !['cod', 'card'].includes(body.payment)) {
+    return res.status(409).json({ ok: false, error: 'Онови сторінку й обери спосіб оплати у кошику.' });
   }
   const isBlackFriday = blackFriday.requested(body);
   const decemberOffer = isShowgirl && showgirlOffer.active();
@@ -320,8 +314,8 @@ module.exports = async function handler(req, res) {
   const baseNotes = isLead
     ? 'abandoned-cart lead'
     : ('САЙТ' + (userComment ? ' · ' + userComment : ''));
-  const paymentNote = isPostalOrder ? ' · Оплата на пошті'
-    : (!isLead && total > 4000 ? ' · ПЕРЕДОПЛАТА 1500₴ (замовлення понад 4000₴)' : '');
+  const paymentNote = !isLead && total > 4000
+    ? ' · ПЕРЕДОПЛАТА 1500₴ (замовлення понад 4000₴)' : '';
 
   const orderRow = await saveOrder({
     number: orderNum,
@@ -331,9 +325,8 @@ module.exports = async function handler(req, res) {
     delivery_type: body.delivery_type || 'np',
     delivery_city: body.city || '',
     delivery_branch: body.wh || '',
-    // The CRM mirror uses 'cod' for the full outstanding balance on unpaid orders.
-    payment_method: isPostalOrder ? 'cod' : (body.payment || null),
-    payment_status: isLead ? 'lead' : (isPostalOrder ? 'pay_on_delivery' : 'pending'),
+    payment_method: body.payment || null,
+    payment_status: isLead ? 'lead' : (body.payment === 'cod' ? 'cod' : 'pending'),
     items: offerItems || body.items,
     total: total,
     status: isLead ? 'lead' : 'new',
@@ -343,7 +336,7 @@ module.exports = async function handler(req, res) {
     landing_url: (typeof body.landing_url === 'string' ? body.landing_url : '').slice(0, 2000) || null,
   });
 
-  if ((isPostalOrder || isBlackFriday) && !orderRow) {
+  if (!isLead && !isShowgirl && !orderRow) {
     return res.status(503).json({ ok: false, error: 'Не вдалося зберегти замовлення. Спробуй ще раз.' });
   }
   if (isLead) {
@@ -352,18 +345,6 @@ module.exports = async function handler(req, res) {
       order_num: orderNum,
       authoritative_total: total,
       message: 'Lead saved; CRM deferred until final stage.'
-    });
-  }
-
-  // Postal orders have no payment callback to report the accepted order.
-  if (isPostalOrder) {
-    const lines = orderRow.items;
-    capi.sendPurchaseFireAndForget({
-      event_id: orderNum, order_id: orderNum, value: total, currency: 'UAH',
-      content_ids: lines.map(item => item.uid),
-      num_items: lines.reduce((sum, item) => sum + Number(item.qty || 1), 0),
-      phone: orderRow.customer_phone, fio: orderRow.customer_name, city: orderRow.delivery_city,
-      country: 'ua', event_source_url: orderRow.landing_url || ('https://' + cfg.SITE_DOMAIN + '/')
     });
   }
 
@@ -397,8 +378,8 @@ module.exports = async function handler(req, res) {
   const crmPayload = {
     source_id: parseInt(process.env.KEYCRM_SOURCE_ID || '1', 10),
     manager_comment: cfg.PROJECT_NAME + ' · ' + orderNum +
-      (body.payment === 'np' ? ' · наложка' : ' · картка') +
-      (!isPostalOrder && total > 4000 ? ' · передоплата 1500₴' : ''),
+      (body.payment === 'cod' ? ' · післяплата' : ' · картка') +
+      (total > 4000 ? ' · передоплата 1500₴' : ''),
     buyer: { full_name: body.fio, phone: body.phone },
     shipping: {
       delivery_service_id: parseInt(process.env.KEYCRM_DS_NP || '1', 10),

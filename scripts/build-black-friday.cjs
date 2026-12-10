@@ -99,6 +99,7 @@ replace('$body.innerHTML = bundleBanner(b.totalUnits) + lines;', '$body.innerHTM
 replace('if (was < 2 && now >= 2){', 'if (BUNDLE_DISCOUNT_PCT > 0 && was < 2 && now >= 2){');
 replace("    try { promo = sessionStorage.getItem('bg_promo_code'); } catch(e){}", '    // Campaign pricing cannot be combined with regular-store promo codes.');
 replace("      stage: 'final', fio: fio, phone: phone,", "      stage: 'final', fio: fio, phone: phone,\n      campaign: 'babygirl-black-friday-2026', expected_total: calcTotal(),");
+replace('            orderReference: data.order_num,', "            orderReference: data.order_num,\n            campaign: 'babygirl-black-friday-2026',");
 
 // Curated cards, catalog cards and cart totals.
 replace("+ '<div class=\"card-img\"><span class=\"heart-tag\">♥</span><div class=\"card-photos\">'", "+ '<div class=\"card-img\">' + (bfPercent(p) ? '<span class=\"sale-badge\">' + bfPercent(p) + '</span>' : '') + '<span class=\"heart-tag\">♥</span><div class=\"card-photos\">'");
@@ -108,12 +109,17 @@ html = html.replaceAll("+ newPrice + '₴</span>'", "+ bfMoney(newPrice) + '₴<
 replace("priceStr = '<span class=\"old\">' + cartOld + '₴</span> ' + unitP + '₴ × ' + i.qty;", "priceStr = '<span class=\"old\">' + bfMoney(cartOld) + '₴</span> ' + bfMoney(unitP) + '₴ × ' + i.qty;");
 replace("priceStr = unitP + '₴ × ' + i.qty;", "priceStr = bfMoney(unitP) + '₴ × ' + i.qty;");
 between('      // Разбивка в total', '      $total.innerHTML = html;', `      var originalTotal = cart.reduce(function(sum, item){ return sum + (item.price_old || item.price) * item.qty; }, 0);
+      var dueNow = dueAtCheckout(b.total);
       var html = '';
       if (originalTotal > b.total) {
         html = '<div class="total-row sub"><span>Без знижки</span><span>' + bfMoney(originalTotal) + ' ₴</span></div>'
           + '<div class="total-row disc"><span>Знижка Black Friday</span><span>−' + bfMoney(originalTotal - b.total) + ' ₴</span></div>';
       }
-      html += '<div class="total-row main"><span>Сума замовлення</span><span class="num">' + bfMoney(b.total) + ' ₴</span></div>';`);
+      html += '<div class="total-row main"><span>Сума замовлення</span><span class="num">' + bfMoney(b.total) + ' ₴</span></div>';
+      if (dueNow < b.total) {
+        html += '<div class="total-row sub"><span>Передоплата зараз</span><span>' + bfMoney(dueNow) + ' ₴</span></div>'
+          + '<div class="total-row sub"><span>Залишок</span><span>' + bfMoney(b.total - dueNow) + ' ₴</span></div>';
+      }`);
 replace("pmPrice.innerHTML = '<span class=\"pm-old\">' + po + '\\u20b4</span>' + p.price;", "pmPrice.innerHTML = '<span class=\"pm-old\">' + bfMoney(po) + '\\u20b4</span>' + bfMoney(p.price);");
 replace('pmPrice.textContent = p.price;', 'pmPrice.textContent = bfMoney(p.price);');
 replace("'<span class=\"hd\">⚡ передзамовлення −' + (po.discount_pct || 20) + '%</span>'", "'<span class=\"hd\">Передзамовлення</span>'");

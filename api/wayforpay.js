@@ -207,9 +207,12 @@ module.exports = async function handler(req, res) {
     return res.status(400).json({ error: 'items must be a non-empty array of {uid, qty}' });
   }
 
-  const isShowgirl = items.every(item => String(item.uid || '').startsWith('sg-'));
-  if (!isShowgirl || isBlackFriday) {
-    return res.status(409).json({ ok: false, error: 'Для замовлень Baby Girl в Україні діє оплата на пошті.' });
+  const isShowgirl = items.some(item => String(item.uid || '').startsWith('sg-'));
+  if (isShowgirl && (isBlackFriday || items.some(item => !String(item.uid || '').startsWith('sg-')))) {
+    return res.status(409).json({ ok: false, error: 'Оформи товари Baby Girl і Showgirl окремо.' });
+  }
+  if (!isShowgirl && !['cod', 'card'].includes(payment_method)) {
+    return res.status(409).json({ ok: false, error: 'Онови сторінку й обери спосіб оплати у кошику.' });
   }
   const decemberOffer = isShowgirl && showgirlOffer.active();
   let bundlePctIn  = isShowgirl ? (decemberOffer ? 50 : 10) : 0;
@@ -224,10 +227,6 @@ module.exports = async function handler(req, res) {
     priceResult = await blackFriday.apply(priceResult, sb, T.PRODUCTS);
     if (!priceResult) {
       return res.status(400).json({ ok: false, error: 'Не вдалося перевірити акційні ціни BabyGirl.' });
-    }
-    const orders = await sb(T.ORDERS + '?number=eq.' + encodeURIComponent(orderReference) + '&select=items,total,notes,payment_method&limit=1');
-    if (!blackFriday.matchesOrder(orders && orders[0], items, priceResult, payment_method)) {
-      return res.status(400).json({ ok: false, error: 'Кошик або ціни змінилися. Онови сторінку й оформи замовлення ще раз.' });
     }
   }
   if (!priceResult || !priceResult.ok) {
@@ -258,6 +257,25 @@ module.exports = async function handler(req, res) {
     return res.status(400).json({ error: 'Discounted amount is not positive' });
   }
 
+  if (!isShowgirl) {
+    const orders = await sb(T.ORDERS + '?number=eq.' + encodeURIComponent(orderReference) +
+      '&select=items,total,notes,payment_method,payment_status,paid_at&limit=1');
+    if (!Array.isArray(orders)) {
+      return res.status(503).json({ ok: false, error: 'Не вдалося перевірити замовлення. Спробуй ще раз.' });
+    }
+    const order = orders[0];
+    if (!order || order.payment_method !== payment_method || order.paid_at ||
+        ['pay_on_delivery', 'prepaid', 'paid'].includes(order.payment_status)) {
+      return res.status(409).json({ ok: false, error: 'Перевір номер замовлення та обраний спосіб оплати.' });
+    }
+    if (isBlackFriday && !blackFriday.matchesOrder(order, items, priceResult, payment_method)) {
+      return res.status(400).json({ ok: false, error: 'Кошик або ціни змінилися. Онови сторінку й оформи замовлення ще раз.' });
+    }
+    if (Number(order.total) !== fullOrderAmount) {
+      return res.status(409).json({ ok: false, error: 'Ціна змінилася. Онови сторінку й перевір кошик.' });
+    }
+  }
+
   const LARGE_ORDER_THRESHOLD_UAH = 4000;
   const LARGE_ORDER_PREPAYMENT_UAH = 1500;
   const isLargeBabyGirlOrder = !isShowgirl && fullOrderAmount > LARGE_ORDER_THRESHOLD_UAH;
@@ -270,9 +288,7 @@ module.exports = async function handler(req, res) {
     productCount = ['1'];
     productPrice = [authoritativeAmount.toFixed(2)];
   } else if (payment_method === 'cod' && cfg.COD_PREPAYMENT_AMOUNT_UAH > 0) {
-    authoritativeAmount = isBlackFriday
-      ? Math.min(Number(cfg.COD_PREPAYMENT_AMOUNT_UAH), fullOrderAmount)
-      : Number(cfg.COD_PREPAYMENT_AMOUNT_UAH);
+    authoritativeAmount = Math.min(Number(cfg.COD_PREPAYMENT_AMOUNT_UAH), fullOrderAmount);
     paymentType = 'cod_prepayment';
     productName = ['Передплата ' + cfg.PROJECT_NAME];
     productCount = ['1'];

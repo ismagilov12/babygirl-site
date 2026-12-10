@@ -1287,7 +1287,7 @@ body.pm-open{overflow:hidden}
 @media(max-width:600px){.set-collection-content{grid-template-columns:1fr}.set-main-photo{height:250px;border-right:0;border-bottom:2px solid #171717}.set-main-photo img{height:250px}.set-collection .card-body{padding:15px;gap:10px}.set-collection .card-title{font-size:22px}.set-options{gap:11px}.set-choice{font-size:13px}}
 </style>
 <link rel="stylesheet" href="/assets/babygirl-installments.css?v=20261026">
-<script defer data-cod-only src="/assets/babygirl-installments.js?v=20261208-cod"></script>
+<script defer src="/assets/babygirl-installments.js?v=20261026"></script>
 <style>#pmVersions{display:flex;flex-direction:column;gap:8px;margin:0 0 18px}#pmVersions button{font:inherit;font-size:14px;line-height:1.4;text-align:left;padding:12px;border:2px solid #171717;border-radius:10px;background:#fff;cursor:pointer}#pmVersions button.active{background:#ffd8eb;box-shadow:2px 2px 0 #171717}#pmVersions .pm-colors-label{font-size:12px;font-weight:700}</style>
 <script src="/assets/babygirl-offer.js"></script>
 </head>
@@ -1818,12 +1818,16 @@ body.pm-open{overflow:hidden}
         <p>Доставляємо у відділення <b>«Нова пошта»</b> по всій Україні.</p>
         <p>Зазвичай доставка займає <b>3–5 днів</b>.</p>
         <p>Вартість доставки розраховується відповідно до тарифів сервісу доставки.</p>
+        <p class="muted">Передоплачений товар може отримати тільки та людина, на яку оформлена доставка.</p>
       </article>
 
       <article class="info-card yellow" id="payment">
-        <h3>Оплата на пошті</h3>
-        <p>Повну суму замовлення сплачуєш при отриманні у відділенні Нової пошти.</p>
-        <p><a href="/international-policies#ukraine-payment-terms">Умови оплати в Україні</a></p>
+        <h3>💳 Оплата</h3>
+        <p><b>— Картою Visa або MasterCard</b><br>через WayForPay (онлайн, миттєво)</p>
+        <p><b>— Післяплата Новою Поштою</b><br>з передоплатою <b>до 200 грн</b> (Visa / MasterCard через WayForPay)</p>
+        <p><b>— Замовлення понад 4000 грн</b><br>передоплата <b>1500 грн</b>, решта суми сплачується пізніше</p>
+        <p><b>— Оплата частинами</b><br>до <b>4 платежів</b> від <b>mono</b> та <b>ПриватБанк</b> — спосіб обирається на сторінці оплати</p>
+        <p class="muted">Усі платежі захищені SSL-шифруванням.</p>
       </article>
 
       <article class="info-card" id="returns">
@@ -1909,7 +1913,7 @@ body.pm-open{overflow:hidden}
   <div class="cart-total" id="cartTotal" hidden="">
     <span>total</span><span class="num" id="cartTotalNum">0₴</span>
   </div>
-  <style>.cart-payment{margin:8px 0 0;font-weight:700}.pm-sizes{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 4px}.pm-size{border:2px solid var(--black);background:#fff;color:var(--black);border-radius:999px;padding:7px 16px;font-size:13px;font-weight:700;cursor:pointer;transition:background .15s,color .15s}.pm-size.active{background:var(--black);color:#fff}.pm-preorder{margin:12px 0 14px;border:2px solid var(--pink);border-radius:14px;background:#fff6fb;padding:12px 14px;display:flex;flex-direction:column;gap:6px;font-size:13px;line-height:1.5;color:#3a3a3a}.pm-preorder .hd{font-family:'Bowlby One',sans-serif;font-size:14px;color:var(--pink);letter-spacing:.02em}.pm-preorder b{color:var(--black)}.pm-stock{margin-top:2px;display:flex;flex-direction:column;gap:6px;font-size:13px}.pm-stock .bar{height:8px;border-radius:999px;background:#ffe3f0;border:1.5px solid var(--pink);overflow:hidden}.pm-stock .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--pink),#ffd600);transition:width .3s}.pm-stock.low .bar i{background:linear-gradient(90deg,#ff2d55,var(--pink))}.pm-stock.out{color:#c00}.pm-cta:disabled{background:#bdbdbd;border-color:#8a8a8a;cursor:not-allowed;box-shadow:none}</style>
+  <style>.cart-parts-hint{margin:-4px 0 10px;font-size:11.5px;line-height:1.45;color:#7a7a7a;background:#fff6fb;border:1.5px dashed var(--pink);border-radius:10px;padding:8px 10px}.cart-parts-hint b{color:var(--pink)}.large-order-prepay{margin:0 0 10px;padding:11px 12px;border:2px solid var(--pink);border-radius:12px;background:#fff0f7;color:#222;font-size:12.5px;line-height:1.45}.large-order-prepay b{color:var(--pink)}.pm-sizes{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 4px}.pm-size{border:2px solid var(--black);background:#fff;color:var(--black);border-radius:999px;padding:7px 16px;font-size:13px;font-weight:700;cursor:pointer;transition:background .15s,color .15s}.pm-size.active{background:var(--black);color:#fff}.pm-preorder{margin:12px 0 14px;border:2px solid var(--pink);border-radius:14px;background:#fff6fb;padding:12px 14px;display:flex;flex-direction:column;gap:6px;font-size:13px;line-height:1.5;color:#3a3a3a}.pm-preorder .hd{font-family:'Bowlby One',sans-serif;font-size:14px;color:var(--pink);letter-spacing:.02em}.pm-preorder b{color:var(--black)}.pm-stock{margin-top:2px;display:flex;flex-direction:column;gap:6px;font-size:13px}.pm-stock .bar{height:8px;border-radius:999px;background:#ffe3f0;border:1.5px solid var(--pink);overflow:hidden}.pm-stock .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--pink),#ffd600);transition:width .3s}.pm-stock.low .bar i{background:linear-gradient(90deg,#ff2d55,var(--pink))}.pm-stock.out{color:#c00}.pm-cta:disabled{background:#bdbdbd;border-color:#8a8a8a;cursor:not-allowed;box-shadow:none}</style>
 <form class="cart-form" id="cartForm" hidden="">
     <label>імʼя та прізвище</label>
     <input id="fld-fio" placeholder="Maria Ivanenko" required="" autocomplete="name">
@@ -1919,7 +1923,14 @@ body.pm-open{overflow:hidden}
     <input id="fld-city" placeholder="Київ" required="">
     <label>відділення нової пошти</label>
     <input id="fld-wh" placeholder="№ 12" required="">
-    <p class="cart-payment">Оплата на пошті</p>
+    <label for="fld-payment">оплата</label>
+    <select id="fld-payment">
+      <option value="cod">Післяплата Новою поштою (передоплата 200 ₴)</option>
+      <option value="card">Повна оплата карткою</option>
+    </select>
+    <div class="large-order-prepay" id="largeOrderPrepay" hidden><b>Замовлення понад 4000₴</b><br>Зараз сплачується передоплата <b>1500₴</b>. Решта суми — пізніше.</div>
+    <p class="cart-parts-hint">💳 на сторінці оплати доступна <b>оплата частинами</b> — до 4 платежів від mono та Приват</p>
+    <p><a href="/international-policies#ukraine-payment-terms" target="_blank" rel="noopener">Умови оплати в Україні · WayForPay</a></p>
     <button type="submit" class="cart-submit" id="cartSubmit">оформити ♥</button>
     <div id="cartResult" class="cart-result" role="status"></div>
   </form>
@@ -2255,6 +2266,32 @@ body.pm-open{overflow:hidden}
   var $totalN  = document.getElementById('cartTotalNum');
   var $form    = document.getElementById('cartForm');
   var $navCart = document.getElementById('navCart');
+  var $payment = document.getElementById('fld-payment');
+  var $largeOrderPrepay = document.getElementById('largeOrderPrepay');
+  var $cartSubmit = document.getElementById('cartSubmit');
+  var LARGE_ORDER_THRESHOLD_UAH = 4000;
+  var LARGE_ORDER_PREPAYMENT_UAH = 1500;
+
+  var COD_PREPAYMENT_UAH = 200;
+
+  function dueAtCheckout(total){
+    if (total > LARGE_ORDER_THRESHOLD_UAH) return LARGE_ORDER_PREPAYMENT_UAH;
+    return $payment.value === 'cod' ? Math.min(COD_PREPAYMENT_UAH, total) : total;
+  }
+
+  function syncLargeOrderPayment(total){
+    var isLarge = Number(total) > LARGE_ORDER_THRESHOLD_UAH;
+    if ($largeOrderPrepay) $largeOrderPrepay.hidden = !isLarge;
+    if ($payment && $payment.options.length >= 2) {
+      var deposit = isLarge ? LARGE_ORDER_PREPAYMENT_UAH : Math.min(COD_PREPAYMENT_UAH, total);
+      $payment.options[0].textContent = 'Післяплата Новою поштою (передоплата ' + deposit + ' ₴)';
+      $payment.options[1].textContent = isLarge ? 'Передоплата карткою 1 500 ₴' : 'Повна оплата карткою';
+    }
+    if ($cartSubmit && !$cartSubmit.disabled) {
+      $cartSubmit.textContent = isLarge ? 'сплатити передоплату 1500₴ ♥' : 'оформити ♥';
+    }
+  }
+
   var familyFilter = null;
 
   function escapeHtml(s){
@@ -2757,7 +2794,7 @@ body.pm-open{overflow:hidden}
   function renderCart(){
     if (!cart.length) {
       $body.innerHTML = '<div class="cart-empty">кошик порожній<br>~ обери щось ~</div>';
-      $total.hidden = true; $form.hidden = true;
+      $total.hidden = true; $form.hidden = true; syncLargeOrderPayment(0);
     } else {
       var b = calcBreakdown();
       var lines = cart.map(function(i, idx){
@@ -2794,9 +2831,14 @@ body.pm-open{overflow:hidden}
       if (b.bundleDiscount > 0) {
         html += '<div class="total-row disc"><span>− знижка на другу річ (' + BUNDLE_DISCOUNT_PCT + '%)</span><span>−' + b.bundleDiscount + '₴</span></div>';
       }
+      var dueNow = dueAtCheckout(b.total);
       html += '<div class="total-row main"><span>сума замовлення</span><span class="num">' + b.total + '₴</span></div>';
+      if (dueNow < b.total) {
+        html += '<div class="total-row disc"><span>передоплата зараз</span><span>' + dueNow + '₴</span></div>'
+          + '<div class="total-row sub"><span>залишок</span><span>' + Math.round((b.total - dueNow) * 100) / 100 + '₴</span></div>';
+      }
       $total.innerHTML = html;
-      $total.hidden = false; $form.hidden = false;
+      $total.hidden = false; $form.hidden = false; syncLargeOrderPayment(b.total);
     }
     if ($navCart) $navCart.textContent = 'Cart [' + cart.length + ']';
   }
@@ -3169,6 +3211,7 @@ body.pm-open{overflow:hidden}
       d.className = 'pm-preorder'; d.id = 'pmPreorder';
       d.innerHTML = '<span class="hd">⚡ передзамовлення −' + (po.discount_pct || 20) + '%</span>'
         + '<span>📦 Перша поставка — <b>' + escapeHtml(po.eta || '10–15 днів') + '</b>. Відправимо Новою поштою одразу, щойно приїде.</span>'
+        + '<span>💳 <b>Оплата частинами до 4 платежів</b> від mono та Приват — обери спосіб на сторінці оплати.</span>'
         + '<span class="pm-stock" id="pmStockLine" hidden></span>';
       var sp = document.getElementById('pmSpecs');
       if (sp && sp.parentNode) sp.parentNode.insertBefore(d, sp);
@@ -3312,6 +3355,9 @@ body.pm-open{overflow:hidden}
     renderCart();
   });
 
+  $payment.addEventListener('change', renderCart);
+  var pendingCheckout = null;
+
   // Checkout submit
   $form.addEventListener('submit', function(e){
     e.preventDefault();
@@ -3327,7 +3373,8 @@ body.pm-open{overflow:hidden}
       return;
     }
     $btn.disabled = true; $btn.textContent = 'обробка…'; $res.textContent = ''; $res.className = 'cart-result';
-    // Meta InitiateCheckout
+    // Meta InitiateCheckout — начало оформления заказа (срабатывает на сайте, ДО редиректа в оплату,
+    // поэтому Facebook его получает независимо от проблемы с возвратом из WayForPay).
     try {
       var icItems = cart.map(function(c){ return String(c.uid); });
       var icValue = Math.round(cart.reduce(function(s,c){ return s + (Number(c.price)||0)*(parseInt(c.qty,10)||1); },0)*100)/100;
@@ -3343,7 +3390,7 @@ body.pm-open{overflow:hidden}
     var payload = {
       stage: 'final', fio: fio, phone: phone,
       city: city, wh: wh,
-      payment: 'np',
+      payment: document.getElementById('fld-payment').value,
       promo_code: promo,
       bundle_discount_pct: BUNDLE_DISCOUNT_PCT,
       items: cart.map(function(c){
@@ -3354,24 +3401,51 @@ body.pm-open{overflow:hidden}
       landing_url: window.LANDING_URL || location.href
     };
 
-    fetch('/api/order', {
-      method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(payload)
-    })
-    .then(function(r){ return r.json(); })
-    .then(function(data){
+    var orderBody = JSON.stringify(payload);
+    var orderRequest = pendingCheckout && pendingCheckout.body === orderBody
+      ? Promise.resolve(pendingCheckout.order)
+      : fetch('/api/order', {
+          method: 'POST', headers: {'Content-Type':'application/json'}, body: orderBody
+        }).then(function(r){ return r.json(); });
+    orderRequest.then(function(data){
       if (!data.ok || !data.order_num) throw new Error(data.error || 'Не вдалося зберегти замовлення');
-      var confirmation = new URLSearchParams({
-        payment: 'cod', order: data.order_num, amount: data.authoritative_total, n: totalUnits()
-      });
-      try { window.bgTrack && window.bgTrack('purchase', { event_id: data.order_num, value: data.authoritative_total }); } catch(e){}
-      cart = [];
-      renderCart();
-      location.replace('/api/thanks?' + confirmation.toString());
+      pendingCheckout = { body: orderBody, order: data };
+      $res.textContent = 'Переходимо до оплати…';
+      $res.className = 'cart-result ok';
+      return fetch('/api/wayforpay', {
+          method: 'POST', headers: {'Content-Type':'application/json'},
+          body: JSON.stringify({
+            orderReference: data.order_num,
+            items: payload.items.map(function(c){ return { uid: c.uid, qty: c.qty }; }),
+            payment_method: payload.payment,
+            promo_code: promo,                            // ← застосовувати знижку серверно
+            bundle_discount_pct: BUNDLE_DISCOUNT_PCT,
+            clientFirstName: fio.split(' ')[0] || '',
+            clientLastName: fio.split(' ').slice(1).join(' ') || '',
+            clientEmail: '', clientPhone: phone
+          })
+        })
+        .then(function(r){ return r.json(); })
+        .then(function(wfpData){
+          if (!wfpData.ok) throw new Error(wfpData.error || 'Не вдалося відкрити оплату. Спробуй ще раз.');
+          var form = document.createElement('form');
+          form.method = 'POST'; form.action = wfpData.paymentUrl; form.acceptCharset = 'utf-8';
+          Object.keys(wfpData.formData).forEach(function(k){
+            var v = wfpData.formData[k];
+            var values = Array.isArray(v) ? v : [v];
+            values.forEach(function(value){
+              var inp = document.createElement('input');
+              inp.type = 'hidden'; inp.name = Array.isArray(v) ? k + '[]' : k; inp.value = value; form.appendChild(inp);
+            });
+          });
+          document.body.appendChild(form);
+          form.submit();
+        });
     })
     .catch(function(err){
       $res.textContent = 'помилка: ' + err.message;
       $res.className = 'cart-result err';
-      $btn.disabled = false; $btn.textContent = 'оформити ♥';
+      $btn.disabled = false; syncLargeOrderPayment(calcTotal());
     });
   });
 
