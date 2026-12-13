@@ -56,14 +56,14 @@ function sync(ua, en) {
     'обрати худі ♥':'choose hoodie ♥', 'обрати зіпку ♥':'choose zip hoodie ♥', 'обрати худі з маскою ♥':'choose mask hoodie ♥',
     '<b>Оверсайз-фасон</b> з обʼємним капюшоном і приспущеним плечем. Тринитка-петля — тепло, але не парко.':'<b>Oversized fit</b> with a roomy hood and dropped shoulders. Warm, breathable French terry.',
     '<b class="hl">Великий готичний принт на всю спину</b> і мінімалістичне лого на грудях.':'<b class="hl">Large gothic back print</b> with a minimal chest logo.',
-    '<b>5 кольорів · one size (oversized).</b> Друга річ у замовленні — ще −10%.':'<b>5 colors · one size (oversized).</b> Extra 10% off from the second item.',
+    '<b>5 кольорів · one size (oversized).</b>':'<b>5 colors · one size (oversized).</b>',
     '<b>Відправка за 3–5 днів</b> з моменту замовлення, Новою поштою.':'<b>Worldwide shipping.</b> Choose your destination at checkout.',
     '<b>Повна блискавка</b> і обʼємний капюшон. Тринитка-петля всередині — мʼяко й тепло.':'<b>Full zip</b> and a roomy hood. Soft, warm French terry inside.',
     '<b class="hl">Вишивка «baby girl»</b> на грудях + кишені-кенгуру.':'<b class="hl">Baby girl embroidery</b> on the chest and kangaroo pockets.',
-    '<b>4 кольори · one size (oversized).</b> Друга річ у замовленні — ще −10%.':'<b>4 colors · one size (oversized).</b> Extra 10% off from the second item.',
+    '<b>4 кольори · one size (oversized).</b>':'<b>4 colors · one size (oversized).</b>',
     '<b class="hl">Капюшон-маска.</b> Коротка блискавка з високим коміром: піднімаєш — і закриває пів обличчя.':'<b class="hl">Mask hood.</b> Half zip with a high collar that covers the lower face.',
     '<b>Щільний фліс</b> + кишеня-кенгуру. Вишивка «baby girl» біля блискавки.':'<b>Heavyweight fleece</b> and a kangaroo pocket. Baby girl embroidery beside the zip.',
-    '<b>2 кольори · one size (oversized).</b> Друга річ у замовленні — ще −10%.':'<b>2 colors · one size (oversized).</b> Extra 10% off from the second item.',
+    '<b>2 кольори · one size (oversized).</b>':'<b>2 colors · one size (oversized).</b>',
     'one size · oversized фасон · відправка 3–5 днів':'one size · oversized fit · worldwide shipping',
     'передзамовлення':'preorder', 'відправка 3–5 днів':'worldwide shipping'
   };

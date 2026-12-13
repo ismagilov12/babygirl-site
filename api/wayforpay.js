@@ -195,8 +195,7 @@ module.exports = async function handler(req, res) {
   body = body || {};
 
   const { orderReference, items, clientFirstName, clientLastName, clientEmail, clientPhone, payment_method } = body;
-  // Discount inputs (опціональні): promo_code валідується серверно, bundle_discount_pct
-  // береться з фронту як параметр UX, але обмежується розумним діапазоном.
+  // Validate promo codes server-side. Only Showgirl has a second-item offer.
   const isBlackFriday = blackFriday.requested(body);
   const promoCodeIn  = (!isBlackFriday && typeof body.promo_code === 'string' ? body.promo_code : '').trim();
 
@@ -215,7 +214,7 @@ module.exports = async function handler(req, res) {
     return res.status(409).json({ ok: false, error: 'Онови сторінку й обери спосіб оплати у кошику.' });
   }
   const decemberOffer = isShowgirl && showgirlOffer.active();
-  let bundlePctIn  = isShowgirl ? (decemberOffer ? 50 : 10) : 0;
+  const bundlePctIn = isShowgirl ? (decemberOffer ? 50 : 10) : 0;
   if (isShowgirl && payment_method !== 'card') {
     return res.status(400).json({ ok: false, error: 'Showgirl: доступна лише повна оплата карткою.' });
   }
@@ -250,7 +249,6 @@ module.exports = async function handler(req, res) {
     : await validatePromoServer(promoCodeIn, subtotal);
   const regularOffer = !isShowgirl && !isBlackFriday ? await priceBabyGirl(items, priceResult.breakdown, promo.percent, sb, T.PRODUCTS) : null;
   if (!isShowgirl && !isBlackFriday && !regularOffer) return res.status(503).json({ error: 'Unable to verify the cart price. Please try again.' });
-  if (regularOffer && regularOffer.bundleDiscount > 0) bundlePctIn = 40;
   const discounted = regularOffer ? { total: regularOffer.total, lines: regularOffer.lines.map(line => ({ ...line, unitPriceAfter: line.unit_price })) } : applyDiscounts(decemberOffer ? showgirlOffer.priceLines(priceResult.breakdown, SHOWGIRL_SET_UIDS) : priceResult.breakdown, decemberOffer ? 0 : bundlePctIn, promo.percent);
   const fullOrderAmount = discounted.total;
   if (!(fullOrderAmount > 0)) {

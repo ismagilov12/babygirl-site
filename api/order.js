@@ -229,7 +229,7 @@ module.exports = async function handler(req, res) {
   }
   const isBlackFriday = blackFriday.requested(body);
   const decemberOffer = isShowgirl && showgirlOffer.active();
-  let bundlePctIn = isShowgirl ? (decemberOffer ? 50 : 10) : 0;
+  const bundlePctIn = isShowgirl ? (decemberOffer ? 50 : 10) : 0;
   if (isBlackFriday && isShowgirl) {
     return res.status(400).json({ ok: false, error: 'Акція Black Friday діє тільки для BabyGirl.' });
   }
@@ -277,7 +277,6 @@ module.exports = async function handler(req, res) {
     }
     const regularOffer = !isShowgirl && !isBlackFriday ? await priceBabyGirl(body.items, priced.breakdown, appliedPromoPct, sb, T.PRODUCTS) : null;
     if (!isShowgirl && !isBlackFriday && !regularOffer) return res.status(503).json({ error: 'Unable to verify the cart price. Please try again.' });
-    if (regularOffer && regularOffer.bundleDiscount > 0) bundlePctIn = 40;
     if (regularOffer) offerItems = regularOffer.lines.map(line => ({ ...body.items[line.index], price: line.unit_price, qty: line.qty }));
     total = regularOffer ? regularOffer.total : applyDiscounts(decemberOffer ? showgirlOffer.priceLines(priced.breakdown, SHOWGIRL_SET_UIDS) : priced.breakdown, decemberOffer ? 0 : bundlePctIn, appliedPromoPct);
     if (!(total > 0)) total = subtotal;

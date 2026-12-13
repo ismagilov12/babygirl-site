@@ -246,7 +246,7 @@ module.exports = async function handler(req, res) {
   let appliedPromoPct = 0;
   const isShowgirl = body.items.some(item => String(item.uid || '').startsWith('sg-'));
   const decemberOffer = isShowgirl && showgirlOffer.active();
-  let bundlePctIn = isShowgirl ? (decemberOffer ? 50 : 10) : 0;
+  const bundlePctIn = isShowgirl ? (decemberOffer ? 50 : 10) : 0;
   if (priced && priced.ok && Number(priced.total) > 0) {
     const subtotal = Number(priced.total);
     const promoCode = String(body.promo_code || '').toUpperCase().trim();
@@ -263,7 +263,6 @@ module.exports = async function handler(req, res) {
     }
     const regularOffer = !isShowgirl ? await priceBabyGirl(body.items, priced.breakdown, appliedPromoPct, sb, T.PRODUCTS) : null;
     if (!isShowgirl && !regularOffer) return res.status(503).json({ error: 'Unable to verify the cart price. Please try again.' });
-    if (regularOffer && regularOffer.bundleDiscount > 0) bundlePctIn = 40;
     discounted = regularOffer ? { total: regularOffer.total, lines: regularOffer.lines.map(line => ({ ...line, unitPriceAfter: line.unit_price })) } : applyDiscounts(decemberOffer ? showgirlOffer.priceLines(priced.breakdown, SHOWGIRL_SET_UIDS) : priced.breakdown, decemberOffer ? 0 : bundlePctIn, appliedPromoPct);
     uahTotal = discounted.total;
   } else {

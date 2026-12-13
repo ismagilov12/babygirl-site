@@ -22,14 +22,16 @@ const cfg = {
 function harness(file, state) {
   const sandbox = {
     module:{exports:{}}, console, URL, URLSearchParams, Buffer,
-    process:{env:{SUPABASE_URL:'https://example.invalid',SUPABASE_SERVICE_ROLE_KEY:'test-only',WAYFORPAY_MERCHANT:'test-only',WAYFORPAY_SECRET:'test-only'}},
+    process:{env:{SUPABASE_URL:'https://example.invalid',SUPABASE_SERVICE_ROLE_KEY:'test-only',WAYFORPAY_MERCHANT:'test-only',WAYFORPAY_SECRET:'test-only',
+      WB_FX_UAH_PER_UNIT:'53.43',WB_LOGIN:'test-only',WB_SECRET:'test-only'}},
     require(name){
       if(name==='./_config')return cfg;
       if(name==='./_black-friday')return campaign;
+      if(name==='./_en_i18n')return require('../api/_en_i18n');
       if(name==='./_babygirl-offer')return require('../api/_babygirl-offer');
       if(name==='../assets/showgirl-offer')return require('../assets/showgirl-offer');
       if(name==='./_fb_capi')return {sendPurchaseFireAndForget(event){state.conversion=event;}};
-      if(name==='./_tg')return {fireAndForget(){},notifyAdminNewOrder(){}};
+      if(name==='./_tg')return {fireAndForget(){},notifyAdminNewOrder(){},sendAdminMessage(){}};
       if(name==='crypto')return require('node:crypto');
       throw new Error('Unexpected dependency '+name);
     },
@@ -106,15 +108,51 @@ test('both campaign entry points reject tableware, Sexy Sets and missing trusted
     assert.equal((await harness('api/wayforpay.js',state)({orderReference:'LOCAL',items,payment_method:'card',campaign:campaign.ID})).statusCode,400);
   }
 });
-test('ordinary orders retain ordinary pricing and existing promo/bundle behavior',async()=>{
-  for(const extra of [{},{promo_code:'TEN',bundle_discount_pct:10}]) {
-    const state={promoReads:0};
-    const body=orderBody([{uid:'tee-test',qty:2,price:1500}],{campaign:undefined,...extra});
-    const result=await harness('api/order.js',state)(body);
-    assert.equal(result.data.authoritative_total,extra.promo_code ? 2160 : 2400);
+test('BabyGirl charges both units at the listed price and still honors valid promo codes', async () => {
+  for (const extra of [{}, {bundle_discount_pct:40}, {promo_code:'TEN', bundle_discount_pct:40}]) {
+    const state = {promoReads:0};
+    const params = {campaign:undefined, ...extra};
+    const expectedUnit = extra.promo_code ? 1350 : 1500;
+    const body = orderBody([{uid:'tee-test|pink', qty:2, price:1500}], params);
+    const result = await harness('api/order.js',state)(body);
+    assert.equal(result.data.authoritative_total, 2 * expectedUnit);
+    assert.equal(state.saved.items.length, 1);
+    assert.equal(state.saved.items[0].qty, 2);
+    assert.equal(state.saved.items[0].price, expectedUnit);
     assert.ok(!state.saved.notes.includes(campaign.NOTE));
-    const payment=await harness('api/wayforpay.js',state)(paymentBody(state.saved,{campaign:undefined,...extra}));
-    assert.equal(payment.data.authoritativeAmount,state.saved.total);
+    assert.doesNotMatch(state.saved.notes, /bundle/);
+    const payment = await harness('api/wayforpay.js',state)(paymentBody(state.saved, params));
+    assert.equal(payment.data.authoritativeAmount, 2 * expectedUnit);
+    assert.equal(Number(payment.data.formData.productCount[0]), 2);
+    assert.equal(Number(payment.data.formData.productPrice[0]), expectedUnit);
+  }
+});
+test('mixed regular items keep their prices for both payment methods', async () => {
+  for (const payment of ['card', 'cod']) {
+    const state = {promoReads:0};
+    const params = {campaign:undefined, payment, bundle_discount_pct:40};
+    const items = [{uid:'tee-test|white',qty:1}, {uid:'hoodie-test|black',qty:1}];
+    const result = await harness('api/order.js',state)(orderBody(items, params));
+    assert.equal(result.data.authoritative_total, 3925);
+    assert.deepEqual(state.saved.items.map(item => item.price), [1500, 2425]);
+    const invoice = await harness('api/wayforpay.js',state)(paymentBody(state.saved, params));
+    assert.equal(invoice.data.fullOrderAmount, 3925);
+    assert.equal(invoice.data.authoritativeAmount, payment === 'cod' ? 200 : 3925);
+  }
+});
+test('international BabyGirl invoices keep both units at the regular market price', async () => {
+  const state = {promoReads:0};
+  const result = await harness('api/westernbid.js',state)(orderBody([{uid:'tee-test',qty:2}], {
+    campaign:undefined, bundle_discount_pct:40, email:'test@example.invalid', country:'DE', address1:'Test'
+  }));
+  assert.equal(result.statusCode, 200);
+  assert.equal(result.data.amount, (3000 * 1.6 / 53.43).toFixed(2));
+  assert.equal(result.data.fields.quantity_1, '2');
+  assert.doesNotMatch(state.saved.notes, /bundle/);
+});
+test('BabyGirl pages no longer advertise the second-item offer', () => {
+  for (const page of [source, fs.readFileSync('index.html', 'utf8'), fs.readFileSync('en.html', 'utf8')]) {
+    assert.doesNotMatch(page, /40% (на другу|off your second)|BUNDLE_DISCOUNT_PCT|bundleBanner/i);
   }
 });
 test('campaign rejects missing authoritative prices for both card and COD',async()=>{

@@ -1056,17 +1056,6 @@ body.drawer-open{overflow:hidden}
 .cart-line .rm{background:none;border:none;color:var(--pink-deep);font-size:18px;cursor:pointer;padding:0 4px}
 .cart-line .price .old{text-decoration:line-through;opacity:.55;font-size:11px;margin-right:4px;color:var(--silver-deep)}
 
-.bundle-banner{
-  background:var(--pink-bg);border:2.5px solid var(--black);border-radius:10px;
-  padding:9px 12px;margin-bottom:12px;
-  font-family:'VT323',monospace;font-size:14px;color:var(--pink-deep);line-height:1.3;
-  display:flex;align-items:center;justify-content:space-between;gap:8px;
-}
-.bundle-banner b{font-family:'Bowlby One',sans-serif;font-size:11px;letter-spacing:.04em;text-transform:uppercase;background:var(--yellow);padding:1px 6px;border:1.5px solid var(--black);border-radius:4px}
-.bundle-banner.active{background:var(--lime);color:var(--black);border-color:var(--black);animation:bundleIn .35s ease-out}
-.bundle-banner.active .check{background:var(--pink);color:#fff;border:1.5px solid var(--black);border-radius:50%;width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;font-size:11px}
-@keyframes bundleIn{from{transform:scale(.9);opacity:.6}50%{transform:scale(1.05)}to{transform:scale(1);opacity:1}}
-
 .cart-total{flex-direction:column;align-items:stretch;gap:4px}
 .cart-total .total-row{display:flex;align-items:center;justify-content:space-between;font-family:"DM Sans",sans-serif;font-size:14px;text-transform:none}
 .cart-total .total-row.sub{color:var(--silver-deep)}
@@ -1074,20 +1063,6 @@ body.drawer-open{overflow:hidden}
 .cart-total .total-row.main{font-family:"Bowlby One",sans-serif;font-size:14px;text-transform:uppercase;margin-top:4px;padding-top:6px;border-top:2px dashed rgba(0,0,0,.12)}
 .cart-total .total-row.main .num{font-family:"Bagel Fat One",sans-serif;font-size:24px;color:var(--pink-deep);-webkit-text-stroke:1.5px var(--black)}
 
-.bg-toast{
-  position:fixed;bottom:24px;left:50%;transform:translate(-50%, 0);z-index:200;
-  background:var(--lime);color:var(--black);
-  border:3px solid var(--black);border-radius:14px;
-  padding:12px 18px;
-  font-family:"Bowlby One",sans-serif;font-size:13px;letter-spacing:.04em;text-transform:lowercase;
-  box-shadow:5px 5px 0 var(--black);
-  animation:toastIn .4s cubic-bezier(.2,.8,.2,1);
-  max-width:90vw;text-align:center;
-}
-.bg-toast b{background:var(--pink);color:#fff;padding:1px 8px;border:1.5px solid var(--black);border-radius:6px;margin:0 2px}
-.bg-toast.hide{animation:toastOut .35s ease-in forwards}
-@keyframes toastIn{from{transform:translate(-50%, 60px);opacity:0}to{transform:translate(-50%, 0);opacity:1}}
-@keyframes toastOut{to{transform:translate(-50%, 60px);opacity:0}}
 .cart-total{padding:14px 16px;background:var(--pink-bg);border-top:3px solid var(--black);border-bottom:3px solid var(--black);display:flex;align-items:center;justify-content:space-between;font-family:'Bowlby One',sans-serif;font-size:16px;text-transform:uppercase}
 .cart-total .num{font-family:'Bagel Fat One';font-size:24px;color:var(--pink-deep);-webkit-text-stroke:1.5px var(--black)}
 .cart-form{padding:16px;display:flex;flex-direction:column;gap:8px}
@@ -1289,7 +1264,7 @@ body.pm-open{overflow:hidden}
 <link rel="stylesheet" href="/assets/babygirl-installments.css?v=20261026">
 <script defer src="/assets/babygirl-installments.js?v=20261026"></script>
 <style>#pmVersions{display:flex;flex-direction:column;gap:8px;margin:0 0 18px}#pmVersions button{font:inherit;font-size:14px;line-height:1.4;text-align:left;padding:12px;border:2px solid #171717;border-radius:10px;background:#fff;cursor:pointer}#pmVersions button.active{background:#ffd8eb;box-shadow:2px 2px 0 #171717}#pmVersions .pm-colors-label{font-size:12px;font-weight:700}</style>
-<script src="/assets/babygirl-offer.js"></script>
+<script src="/assets/babygirl-offer.js?v=20261213"></script>
 </head>
 <body>
 
@@ -1347,7 +1322,6 @@ body.pm-open{overflow:hidden}
 <section id="top" class="hero">
   <video class="hero-video" data-bg-media="heroVideo" data-bg-poster="heroPoster" autoplay muted loop playsinline preload="metadata"></video>
   <div class="hero-content">
-    <div style="display:inline-block;max-width:94%;background:#ffacd2;color:#171017;padding:10px 14px;border:2px solid;border-radius:12px;margin-bottom:12px;text-shadow:none;line-height:1.25"><strong style="display:block;font-size:clamp(22px,5vw,38px)">−40% на другу річ</strong><span style="display:block;font:600 15px/1.35 Arial,sans-serif">Обирай дві футболки, худі чи костюми в будь-якому поєднанні. Знижка вже в кошику.</span></div>
     <div class="hero-eyebrow">★ DROP N°1 · 2026 ★</div>
     <div class="hero-sub">pink · soft<br><span class="pink">oversized</span></div>
   </div>
@@ -2757,39 +2731,21 @@ body.pm-open{overflow:hidden}
     .catch(function(e){ console.warn('[SB inject]', e.message); });
   }
 
-  // ===== Cart with bundle discount =====
+  // ===== Cart =====
   var cart = [];
-  var BUNDLE_DISCOUNT_PCT = 40;
 
   function getSlotPct(){
     try { return parseInt(sessionStorage.getItem('bg_promo_pct') || '0', 10) || 0; } catch(e){ return 0; }
   }
 
-  // Применяем slot-промо к unit-цене
-  function unitPriceWithSlot(basePrice){
-    var sp = getSlotPct();
-    return sp > 0 ? Math.round(basePrice * (100 - sp) / 100) : basePrice;
-  }
-
-  // Считает: subtotal (без bundle), bundleDiscount, total
   function calcBreakdown(){
-    var catalog = new Map(D.all.map(p => [p.uid, p.family]));
     var slotPct = getSlotPct();
     var result = BabyGirlOffer.priceCart(cart.map(line => ({
-      unit_price: line.price, qty: line.qty, family: catalog.get(line.uid.split('|')[0])
-    })), slotPct, BUNDLE_DISCOUNT_PCT);
-    return Object.assign(result, { totalUnits: result.eligible, slotPct: slotPct });
+      unit_price: line.price, qty: line.qty
+    })), slotPct);
+    return Object.assign(result, { slotPct: slotPct });
   }
   function calcTotal(){ return calcBreakdown().total; }
-
-  function bundleBanner(totalUnits){
-    if (totalUnits >= 2){
-      return '<div class="bundle-banner active">🎁 знижка <b>−' + BUNDLE_DISCOUNT_PCT + '%</b> на другу акційну річ <span class="check">✓</span></div>';
-    } else if (totalUnits === 1) {
-      return '<div class="bundle-banner">🎁 додай ще футболку, худі або костюм — і отримай <b>−' + BUNDLE_DISCOUNT_PCT + '%</b> на другу</div>';
-    }
-    return '';
-  }
 
   function renderCart(){
     if (!cart.length) {
@@ -2800,7 +2756,7 @@ body.pm-open{overflow:hidden}
       var lines = cart.map(function(i, idx){
         var img = i.photo ? '<img src="' + escapeHtml(i.photo) + '" alt="">'
           : '<div style="width:54px;height:54px;background:var(--pink-soft);border:2px solid var(--black);border-radius:8px"></div>';
-        var unitP = unitPriceWithSlot(i.price);
+        var unitP = b.lines[idx].unit_price;
         var priceStr;
         var cartOld = (b.slotPct > 0) ? i.price : (Number(i.price_old || 0) || 0);
         if (cartOld > unitP) {
@@ -2808,8 +2764,6 @@ body.pm-open{overflow:hidden}
         } else {
           priceStr = unitP + '₴ × ' + i.qty;
         }
-        var deal = b.lines.find(line => line.index === idx && line.discounted);
-        if (deal) priceStr += '<br><b>1 × ' + deal.unit_price + '₴' + ' (−40%)</b>';
         return '<div class="cart-line">'
           + img
           + '<div class="info"><div class="name">' + escapeHtml(i.title)
@@ -2821,15 +2775,12 @@ body.pm-open{overflow:hidden}
           + '</div>';
       }).join('');
 
-      $body.innerHTML = bundleBanner(b.totalUnits) + lines;
+      $body.innerHTML = lines;
 
       // Разбивка в total
       var html = '';
-      if (b.bundleDiscount > 0 || b.slotPct > 0) {
+      if (b.slotPct > 0) {
         html += '<div class="total-row sub"><span>разом за товари</span><span>' + b.subtotal + '₴</span></div>';
-      }
-      if (b.bundleDiscount > 0) {
-        html += '<div class="total-row disc"><span>− знижка на другу річ (' + BUNDLE_DISCOUNT_PCT + '%)</span><span>−' + b.bundleDiscount + '₴</span></div>';
       }
       var dueNow = dueAtCheckout(b.total);
       html += '<div class="total-row main"><span>сума замовлення</span><span class="num">' + b.total + '₴</span></div>';
@@ -2846,21 +2797,9 @@ body.pm-open{overflow:hidden}
   function openCart(){ $overlay.classList.add('open'); $drawer.classList.add('open'); document.body.classList.add('cart-open'); }
   function closeCart(){ $overlay.classList.remove('open'); $drawer.classList.remove('open'); document.body.classList.remove('cart-open'); }
 
-  // Toast
-  function showToast(msg){
-    var t = document.createElement('div');
-    t.className = 'bg-toast';
-    t.innerHTML = msg;
-    document.body.appendChild(t);
-    setTimeout(function(){ t.classList.add('hide'); setTimeout(function(){ if (t.parentNode) t.parentNode.removeChild(t); }, 400); }, 2400);
-  }
-
-  function totalUnits(){ return cart.reduce(function(s, l){ return s + l.qty; }, 0); }
-
   function addToCart(uid, colorCode, sizeVal){
     var p = D.all.find(function(x){ return x.uid === uid; });
     if (!p) return;
-    var was = calcBreakdown().eligible;
     // Resolve color: explicit arg (from grid swatch) -> modal selection -> first color (never empty for multi-color items)
     var sel = colorCode || ((Array.isArray(p.colors) && pmSelectedColor) ? pmSelectedColor : null);
     if (Array.isArray(p.colors) && p.colors.length && !sel) sel = p.colors[0].code;
@@ -2874,15 +2813,10 @@ body.pm-open{overflow:hidden}
     var ex = cart.find(function(c){ return c.uid === cartUid && (c.size || '') === (sz || ''); });
     if (ex) ex.qty += 1;
     else cart.push({ uid: cartUid, title: p.title, color_name: col ? col.name : (p.color_name || ''), size: sz, price: p.price, price_old: Number(p.price_old || 0) || null, qty: 1, photo: col ? col.photo : (p.photo_main || (p.photos && p.photos[0]) || '') });
-    var now = calcBreakdown().eligible;
     renderCart(); openCart();
     try{ !window.BG_CATALOG_PAUSED && window.__bgUpsell && window.__bgUpsell(p, {cart:cart, render:renderCart, open:openCart, all:(typeof D!=="undefined"&&D.all)||[]}); }catch(e){}
     if (typeof fbq === 'function') fbq('track', 'AddToCart', { content_ids:[uid], value:p.price, currency:'UAH' });
     try { window.bgTrack && window.bgTrack('add_to_cart', { product_uid: uid, value: p.price }); } catch(e){}
-    // Если перешли через границу 1→2, показать toast
-    if (was < 2 && now >= 2){
-      showToast('🎁 застосовано <b>−' + BUNDLE_DISCOUNT_PCT + '%</b> на другу річ ♥');
-    }
   }
 
   // ======== PRODUCT MODAL ========
@@ -3392,7 +3326,6 @@ body.pm-open{overflow:hidden}
       city: city, wh: wh,
       payment: document.getElementById('fld-payment').value,
       promo_code: promo,
-      bundle_discount_pct: BUNDLE_DISCOUNT_PCT,
       items: cart.map(function(c){
         return { uid: c.uid, qty: c.qty, title: c.title, color_name: c.color_name, size: c.size || null, price: c.price, photo: c.photo };
       }),
@@ -3419,7 +3352,6 @@ body.pm-open{overflow:hidden}
             items: payload.items.map(function(c){ return { uid: c.uid, qty: c.qty }; }),
             payment_method: payload.payment,
             promo_code: promo,                            // ← застосовувати знижку серверно
-            bundle_discount_pct: BUNDLE_DISCOUNT_PCT,
             clientFirstName: fio.split(' ')[0] || '',
             clientLastName: fio.split(' ').slice(1).join(' ') || '',
             clientEmail: '', clientPhone: phone
@@ -3597,7 +3529,7 @@ body.pm-open{overflow:hidden}
       bullets:[
         ['🖤','<b>Оверсайз-фасон</b> з обʼємним капюшоном і приспущеним плечем. Тринитка-петля — тепло, але не парко.'],
         ['🔥','<b class="hl">Великий готичний принт на всю спину</b> і мінімалістичне лого на грудях.'],
-        ['🎀','<b>5 кольорів · one size (oversized).</b> −40% на другу футболку, худі чи костюм.'],
+        ['🎀','<b>5 кольорів · one size (oversized).</b>'],
         ['📦','<b>Відправка за 3–5 днів</b> з моменту замовлення, Новою поштою.']
       ]},
     { uid:'zip-baby-girl', id:'zip', t1:'baby girl', t2:'zip hoodie',
@@ -3607,7 +3539,7 @@ body.pm-open{overflow:hidden}
       bullets:[
         ['🤍','<b>Повна блискавка</b> і обʼємний капюшон. Тринитка-петля всередині — мʼяко й тепло.'],
         ['🎀','<b class="hl">Вишивка «baby girl»</b> на грудях + кишені-кенгуру.'],
-        ['✨','<b>4 кольори · one size (oversized).</b> −40% на другу футболку, худі чи костюм.'],
+        ['✨','<b>4 кольори · one size (oversized).</b>'],
         ['📦','<b>Відправка за 3–5 днів</b> з моменту замовлення, Новою поштою.']
       ]},
     { uid:'hoodie-mask-baby-girl', id:'mask', t1:'baby girl', t2:'mask hoodie',
@@ -3617,7 +3549,7 @@ body.pm-open{overflow:hidden}
       bullets:[
         ['🖤','<b class="hl">Капюшон-маска.</b> Коротка блискавка з високим коміром: піднімаєш — і закриває пів обличчя.'],
         ['🔥','<b>Щільний фліс</b> + кишеня-кенгуру. Вишивка «baby girl» біля блискавки.'],
-        ['🎀','<b>2 кольори · one size (oversized).</b> −40% на другу футболку, худі чи костюм.'],
+        ['🎀','<b>2 кольори · one size (oversized).</b>'],
         ['📦','<b>Відправка за 3–5 днів</b> з моменту замовлення, Новою поштою.']
       ]}
 

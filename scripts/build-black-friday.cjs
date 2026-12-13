@@ -34,7 +34,7 @@ const hero = fs.readFileSync('campaign/black-friday-hero.html', 'utf8').replace(
 between('<!-- ===== HERO ===== -->', '<style id="bgBestsellersStyle">', hero);
 replace(/<h2 class="section-title">level up your <span class="alt">look<\/span><\/h2>\s*<span class="section-sub">~ обери своє альтер-его ~<\/span>/,
   '<h2 class="section-title">Каталог <span class="alt">Black Friday</span></h2>');
-between('<!-- ===== SLOT MACHINE ===== -->', '<!-- ===== ABOUT ===== -->', `<section class="bf-terms"><h2>Умови Black Friday</h2><p>${offerSummary} Чокери й пояси продаються за звичайною ціною.</p><p>Акційні ціни вже вказані в картках товарів. Додаткові промокоди та знижка на другу річ не діють.</p></section>`);
+between('<!-- ===== SLOT MACHINE ===== -->', '<!-- ===== ABOUT ===== -->', `<section class="bf-terms"><h2>Умови Black Friday</h2><p>${offerSummary} Чокери й пояси продаються за звичайною ціною.</p><p>Акційні ціни вже вказані в картках товарів. Додаткові промокоди не діють.</p></section>`);
 if (html.includes('<style id="bgPlateLaunchStyle">')) {
   between('<style id="bgPlateLaunchStyle">', '<!-- ===== SUITS · PREORDER BLOCK ===== -->', '');
 }
@@ -92,11 +92,7 @@ replace('\n  applyRegularTeeSale(D.all);', `
 replace('if (row.active === false) inactiveUids[row.uid] = true;', 'if (!campaignIncludes(row)) inactiveUids[row.uid] = true;');
 replace('} else { Object.assign(byUid[row.uid], row); }', '} else { delete byUid[row.uid]._bfApplied; Object.assign(byUid[row.uid], row); }');
 replace("    try { pct = parseInt(sessionStorage.getItem('bg_promo_pct') || '0', 10) || 0; } catch(e){}", '');
-replace('var BUNDLE_DISCOUNT_PCT = 40;', 'var BUNDLE_DISCOUNT_PCT = 0;');
 replace(/  function getSlotPct\(\)\{[\s\S]*?\n  \}/, '  function getSlotPct(){ return 0; }');
-replace(/  function bundleBanner\(totalUnits\)\{[\s\S]*?\n  \}/, '');
-replace('$body.innerHTML = bundleBanner(b.totalUnits) + lines;', '$body.innerHTML = lines;');
-replace('if (was < 2 && now >= 2){', 'if (BUNDLE_DISCOUNT_PCT > 0 && was < 2 && now >= 2){');
 replace("    try { promo = sessionStorage.getItem('bg_promo_code'); } catch(e){}", '    // Campaign pricing cannot be combined with regular-store promo codes.');
 replace("      stage: 'final', fio: fio, phone: phone,", "      stage: 'final', fio: fio, phone: phone,\n      campaign: 'babygirl-black-friday-2026', expected_total: calcTotal(),");
 replace('            orderReference: data.order_num,', "            orderReference: data.order_num,\n            campaign: 'babygirl-black-friday-2026',");
@@ -131,7 +127,6 @@ replace('★ new drop · pink & black', '★ BLACK FRIDAY');
 replace('~ обери своє худі ~', 'Усі худі за ' + offer.hoodie + ' ₴');
 replace('~ обери свій принт ~', 'Футболки за ' + offer.tee + ' ₴');
 replace('<span class="marquee-item">3490₴</span>', '<span class="marquee-item">' + offer.hoodie + ' ₴</span>');
-html = html.replaceAll(' Друга річ у замовленні — ще −10%.', '');
 html = html.replaceAll('preorder −26%', 'Black Friday · ' + offer.hoodie + ' ₴');
 replace("      if (nowEl) nowEl.textContent = p.price + '₴';", "      if (nowEl) nowEl.innerHTML = (p.price_old ? '<del class=\"old\">' + bfMoney(p.price_old) + ' ₴</del> ' : '') + bfMoney(p.price) + ' ₴';");
 replace('© 2026 BabyGirl™ · made with ♥ from Y2K · v2 · skeleton-powered', '© 2026 BabyGirl™ · Black Friday edition · made with ♥');
