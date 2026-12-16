@@ -123,8 +123,23 @@ if(process.env.RUN_CATALOG_MAINTENANCE!=='1'){
    ? withPlateTransition : withPlateTransition.replace(videoCheckMarker, videoCheck);
   const withTeeSale = withVideoCheck.includes(teeSaleInject)
    ? withVideoCheck : withVideoCheck.replace(teeSaleMarker, teeSaleMarker + '\n' + teeSaleInject);
-  const html = withTeeSale.includes(teeSaleRefresh)
+  const withSale = withTeeSale.includes(teeSaleRefresh)
    ? withTeeSale : withTeeSale.replace(teeSaleRefreshMarker, teeSaleRefresh);
+  const softRebelVideo = `      if (p.uid === 'soft-rebel') {
+        var clip = 'assets/soft-rebel-6735.mp4';
+        function addClip(photos, cover) {
+          var gallery = (photos || []).filter(function(url){ return url && url !== clip; });
+          if (!gallery.length && cover) gallery.push(cover);
+          gallery.splice(1, 0, clip);
+          return gallery;
+        }
+        p.photos = addClip(p.photos, p.photo_main);
+        (p.colors || []).forEach(function(color){
+          if (color.photos && color.photos.length) color.photos = addClip(color.photos, color.photo);
+        });
+      }`;
+  const html = withSale.includes(softRebelVideo) ? withSale
+   : withSale.replace(galleryMarker, galleryMarker + '\n' + softRebelVideo);
   for(const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){
    if(/\bsrc\s*=/.test(match[1])||!match[2].trim())continue;
    if(/application\/(?:ld\+)?json/.test(match[1]))JSON.parse(match[2]);
