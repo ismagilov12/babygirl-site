@@ -2509,6 +2509,11 @@ body.pm-open{overflow:hidden}
           for (var k=0; k<6; k++){ items += unit; }
           parts.push('<div class="grid-section-marquee" data-from="' + (lastFam||'') + '" data-to="' + grp + '"><div class="marquee-track">' + items + '</div></div>');
         }
+        if (grp === 'long'){
+          parts.push('<p class="long-tee-note" style="grid-column:1/-1;margin:0;padding:16px 20px;text-align:center;background:var(--pink-soft);border:2px solid var(--black);border-radius:14px;font-size:clamp(1rem,2vw,1.25rem);font-weight:600;line-height:1.4"><strong>Long</strong> ' +
+            setText('— це подовжена версія футболки, яку можна носити як мінісукню.',
+                    'is the longer version of our T-shirt. Wear it as a mini dress, too.') + '</p>');
+        }
         lastFam = grp;
       }
 
@@ -2611,7 +2616,9 @@ body.pm-open{overflow:hidden}
   function scrollToFamily(fam){
     if (!$grid) return;
     var target = null;
-    if (fam === 'hoodie' && $hoodiesGrid){
+    if (fam === 'long'){
+      target = $grid.querySelector('.long-tee-note');
+    } else if (fam === 'hoodie' && $hoodiesGrid){
       target = document.getElementById('hoodies');
     } else if ((fam === 'tee' || fam === 'oversize' || !fam) && $tshirtsGrid && $tshirtsGrid.children.length){
       target = document.getElementById('tshirts');
