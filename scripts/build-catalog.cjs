@@ -33,8 +33,8 @@ if(process.env.RUN_CATALOG_MAINTENANCE!=='1'){
       if (pmIsVideo(url)) return Promise.resolve(true);`;
  const teeSaleMarker = `  applyHoodieSeasonSale(D.all);`;
  const teeSaleInject = `  // Акція на звичайні футболки: стара ціна 2100 ₴, нова ціна 1500 ₴.
-  ${isLongTee.toString()}
   function applyRegularTeeSale(products){
+    const isLongTee = ${isLongTee.toString()};
     var families = {tee:1, icons:1, 'self-love':1, 'soft-rebel':1};
     (Array.isArray(products) ? products : []).forEach(function(p){
       if (!p || p.active === false) return;
