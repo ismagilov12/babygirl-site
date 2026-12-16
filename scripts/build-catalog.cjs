@@ -4,13 +4,19 @@ const {spawnSync}=require('node:child_process');
 if(process.env.RUN_CATALOG_MAINTENANCE!=='1'){
  const fs=require('node:fs');
  const vm=require('node:vm');
- const hiddenHoodies = [
+ const hiddenProducts = [
   'hoodie-social-club', 'hoodie-bad-girls-club', 'hoodie-too-sexy-stress',
   'hoodie-karma-baby-karma', 'hoodie-digital-riot',
-  'hoodie-clear', 'hoodie-baby-girl-dtf-20261027', 'puff-bag'
+  'hoodie-clear', 'hoodie-baby-girl-dtf-20261027', 'puff-bag',
+  'baby-girl-sexy-set-gothic-black',
+  'baby-girl-sexy-set-varsity-black',
+  'baby-girl-sexy-set-bubble-black',
+  'baby-girl-sexy-set-bubble-white',
+  'baby-girl-sexy-set-varsity-white',
+  'baby-girl-sexy-set-gothic-white'
  ];
  const hiddenMarker = 'var STOREFRONT_HIDDEN = {';
- const hiddenEntries = hiddenHoodies.map(uid => JSON.stringify(uid) + ':1').join(', ');
+ const hiddenEntries = hiddenProducts.map(uid => JSON.stringify(uid) + ':1').join(', ');
  const hiddenHeader = hiddenMarker + '\n    ' + hiddenEntries + ',';
  const galleryMarker = "      if (p.uid === 'soft-rebel') p.family = 'tee';";
  const plateTransitionMarker = `        } else if (grp === 'hoodie' && lastFam){`;
