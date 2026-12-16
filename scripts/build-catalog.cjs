@@ -1,3 +1,4 @@
+const { isLongTee, longTeePrice } = require('../api/_long-tees');
 const {spawnSync}=require('node:child_process');
 // Storefront publication must not depend on historical database releases.
 // Run those explicitly with RUN_CATALOG_MAINTENANCE=1 when catalog maintenance is intended.
@@ -32,10 +33,17 @@ if(process.env.RUN_CATALOG_MAINTENANCE!=='1'){
       if (pmIsVideo(url)) return Promise.resolve(true);`;
  const teeSaleMarker = `  applyHoodieSeasonSale(D.all);`;
  const teeSaleInject = `  // Акція на звичайні футболки: стара ціна 2100 ₴, нова ціна 1500 ₴.
+  ${isLongTee.toString()}
   function applyRegularTeeSale(products){
     var families = {tee:1, icons:1, 'self-love':1, 'soft-rebel':1};
     (Array.isArray(products) ? products : []).forEach(function(p){
-      if (!p || p.active === false || p.uid === 'baby-girl' || !families[p.family]) return;
+      if (!p || p.active === false) return;
+      if (isLongTee(p)) {
+        p.price = ${longTeePrice};
+        p.price_old = null;
+        return;
+      }
+      if (p.uid === 'baby-girl' || !families[p.family]) return;
       p.price_old = 2100;
       p.price = 1500;
     });

@@ -1,3 +1,4 @@
+const { isLongTee, longTeePrice } = require('./_long-tees');
 // api/feed.js — Facebook/Google Shopping XML product feed for BabyGirl
 // URL: https://babygirl.com.ua/feed.xml (rewrite в vercel.json) -> /api/feed
 // Тянет из bg_products (active=true), генерит XML в формате Google Shopping (RSS 2.0 + g:* namespace).
@@ -90,9 +91,9 @@ function makeItem(p, color) {
 
   const desc = p.description || (BRAND + ' · ' + p.title + (isVariant ? ' (' + (color.name || color.code) + ')' : ''));
   const sizes = Array.isArray(p.sizes) && p.sizes.length ? p.sizes.join(', ') : 'ONE SIZE';
-  const priceNum = Number(p.price) || 0;
+  const priceNum = isLongTee(p) ? longTeePrice : Number(p.price) || 0;
   if (priceNum <= 0) return null;
-  const oldNum = Number(p.price_old) || 0;
+  const oldNum = isLongTee(p) ? 0 : Number(p.price_old) || 0;
   const hasSale = oldNum > priceNum && priceNum > 0;
   const price = (hasSale ? oldNum : priceNum).toFixed(2) + ' UAH';
   const salePrice = priceNum.toFixed(2) + ' UAH';

@@ -1,3 +1,4 @@
+const { isLongTee, longTeePrice } = require('./_long-tees');
 // api/feed-en.js — EN/EUR product feed для Meta Commerce Manager (реклама на ЕС).
 // URL: https://babygirl.com.ua/feed-en.xml (rewrite в vercel.json) -> /api/feed-en
 //
@@ -157,7 +158,7 @@ function makeItem(p, color) {
   );
 
   const sizes = Array.isArray(p.sizes) && p.sizes.length ? p.sizes.join(', ') : 'ONE SIZE';
-  const uah = Number(p.price) || 0;
+  const uah = isLongTee(p) ? longTeePrice : Number(p.price) || 0;
   if (uah <= 0) return null;
 
   const isSgSet = SHOWGIRL_SET_UIDS.has(p.uid);
