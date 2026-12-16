@@ -139,17 +139,19 @@ if(process.env.RUN_CATALOG_MAINTENANCE!=='1'){
    ? withVideoCheck : withVideoCheck.replace(teeSaleMarker, teeSaleMarker + '\n' + teeSaleInject);
   const withSale = withTeeSale.includes(teeSaleRefresh)
    ? withTeeSale : withTeeSale.replace(teeSaleRefreshMarker, teeSaleRefresh);
-  const softRebelVideo = `      if (p.uid === 'soft-rebel') {
-        var clip = 'assets/soft-rebel-6735.mp4';
-        function addClip(photos, cover) {
-          var gallery = (photos || []).filter(function(url){ return url && url !== clip; });
+  const softRebelVideo = `      if (p.uid === 'soft-rebel' || p.uid === 'long-soft-rebel') {
+        var media = p.uid === 'long-soft-rebel'
+          ? ['assets/soft-rebel-long-beach.webp', 'assets/soft-rebel-long-beach.mp4']
+          : ['assets/soft-rebel-6735.mp4'];
+        function addMedia(photos, cover) {
+          var gallery = (photos || []).filter(function(url){ return url && !media.includes(url); });
           if (!gallery.length && cover) gallery.push(cover);
-          gallery.splice(1, 0, clip);
+          gallery.splice(1, 0, ...media);
           return gallery;
         }
-        p.photos = addClip(p.photos, p.photo_main);
+        p.photos = addMedia(p.photos, p.photo_main);
         (p.colors || []).forEach(function(color){
-          if (color.photos && color.photos.length) color.photos = addClip(color.photos, color.photo);
+          if (color.photos && color.photos.length) color.photos = addMedia(color.photos, color.photo);
         });
       }`;
   const html = withSale.includes(softRebelVideo) ? withSale
