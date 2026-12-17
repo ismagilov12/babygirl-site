@@ -141,6 +141,8 @@ if(process.env.RUN_CATALOG_MAINTENANCE!=='1'){
   const withSale = withTeeSale.includes(teeSaleRefresh)
    ? withTeeSale : withTeeSale.replace(teeSaleRefreshMarker, teeSaleRefresh);
   const galleryUpdates = `      var media = {
+        'eminem': ['assets/eminem-tee-pool-1217.mp4'],
+        'long-eminem': ['assets/eminem-tee-pool-1217.mp4'],
         'skater-girl': ['assets/skater-girl-1217.mp4'],
         'soft-rebel': ['assets/soft-rebel-6735.mp4'],
         'long-soft-rebel': ['assets/soft-rebel-long-beach.webp', 'assets/soft-rebel-long-beach.mp4'],
