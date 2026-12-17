@@ -139,10 +139,12 @@ if(process.env.RUN_CATALOG_MAINTENANCE!=='1'){
    ? withVideoCheck : withVideoCheck.replace(teeSaleMarker, teeSaleMarker + '\n' + teeSaleInject);
   const withSale = withTeeSale.includes(teeSaleRefresh)
    ? withTeeSale : withTeeSale.replace(teeSaleRefreshMarker, teeSaleRefresh);
-  const softRebelVideo = `      if (p.uid === 'soft-rebel' || p.uid === 'long-soft-rebel') {
-        var media = p.uid === 'long-soft-rebel'
-          ? ['assets/soft-rebel-long-beach.webp', 'assets/soft-rebel-long-beach.mp4']
-          : ['assets/soft-rebel-6735.mp4'];
+  const galleryUpdates = `      var media = {
+        'soft-rebel': ['assets/soft-rebel-6735.mp4'],
+        'long-soft-rebel': ['assets/soft-rebel-long-beach.webp', 'assets/soft-rebel-long-beach.mp4'],
+        'tee-too-sexy-stress': ["assets/too-sexy-pink-beach-1.webp","assets/too-sexy-pink-beach-2.webp","assets/too-sexy-pink-beach-3.webp"]
+      }[p.uid];
+      if (Array.isArray(media)) {
         function addMedia(photos, cover) {
           var gallery = (photos || []).filter(function(url){ return url && !media.includes(url); });
           if (!gallery.length && cover) gallery.push(cover);
@@ -151,11 +153,12 @@ if(process.env.RUN_CATALOG_MAINTENANCE!=='1'){
         }
         p.photos = addMedia(p.photos, p.photo_main);
         (p.colors || []).forEach(function(color){
+          if (p.uid === 'tee-too-sexy-stress' && color.code !== 'pink') return;
           if (color.photos && color.photos.length) color.photos = addMedia(color.photos, color.photo);
         });
       }`;
-  const html = withSale.includes(softRebelVideo) ? withSale
-   : withSale.replace(galleryMarker, galleryMarker + '\n' + softRebelVideo);
+  const html = withSale.includes(galleryUpdates) ? withSale
+   : withSale.replace(galleryMarker, galleryMarker + '\n' + galleryUpdates);
   for(const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){
    if(/\bsrc\s*=/.test(match[1])||!match[2].trim())continue;
    if(/application\/(?:ld\+)?json/.test(match[1]))JSON.parse(match[2]);
