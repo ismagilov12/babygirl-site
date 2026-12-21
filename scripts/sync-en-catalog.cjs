@@ -22,6 +22,9 @@ function fn(text, name) {
 function sync(ua, en) {
   const replace = (old, value) => { if (!en.includes(old)) throw new Error('Missing EN catalog target'); en = en.replace(old, () => value); };
   const graphicCopy = {
+    "tee-looney-tunes": "Bugs Bunny and Daffy Duck are hiding in the bushes. Any second now, Taz will spin into a tornado. An oversized tee with a retro Festival Looney Tunes comic cover for anyone who can still hear the cartoon chaos.",
+    "tee-simpsons": "Marge’s red beads, Maggie’s blue bow and a couch about to fill up. This oversized tee features the June 2000 Radio Times cover, a throwback to evenings spent waiting for the next episode of The Simpsons.",
+    "tee-south-park": "Stan, Kyle, Cartman and Kenny made the cover of Newsweek. Who’s in trouble this time? A retro oversized tee for anyone who watched South Park late at night and turned down the volume at the first sound of footsteps in the hall.",
     "tee-catdog": "Cat wants a quiet day. Dog is already off on an adventure. Guess who’s coming along? An oversized retro CatDog tee for anyone who can still sing the Nickelodeon theme tune.",
     "tee-care-bears": "A bear blows bubbles on a cloud, and the comic cover still says 1987. This oversized vintage-style Care Bears tee takes you back to Saturday mornings spent watching cartoons in your pajamas until noon.",
     "tee-titi": "Sylvester finally caught Tweety… as a lollipop. This oversized tee brings back a favorite childhood chase from Looney Tunes with the retro cover of French comic Titi No. 152.",

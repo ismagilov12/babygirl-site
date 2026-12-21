@@ -449,5 +449,236 @@
         }
       ]
     }
+  },
+  {
+    "uid": "tee-looney-tunes",
+    "title": "Looney Tunes · Taz",
+    "family": "tee",
+    "price": 1500,
+    "price_old": null,
+    "active": true,
+    "featured": false,
+    "in_grid": true,
+    "sort_order": -16,
+    "ribbon": "NEW",
+    "photo_main": "assets/tee-looney-tunes-black.webp",
+    "photos": [
+      "assets/tee-looney-tunes-black.webp",
+      "assets/tee-looney-tunes-pink.webp",
+      "assets/tee-looney-tunes-white.webp",
+      "assets/size-oversize.webp"
+    ],
+    "sizes": [
+      "ONE SIZE"
+    ],
+    "colors": [
+      {
+        "code": "black",
+        "name": "Чорний",
+        "hex": "#0A0A0A",
+        "photo": "assets/tee-looney-tunes-black.webp",
+        "photos": [
+          "assets/tee-looney-tunes-black.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
+      {
+        "code": "pink",
+        "name": "Рожевий",
+        "hex": "#FF8DBF",
+        "photo": "assets/tee-looney-tunes-pink.webp",
+        "photos": [
+          "assets/tee-looney-tunes-pink.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
+      {
+        "code": "white",
+        "name": "Білий",
+        "hex": "#FFFFFF",
+        "photo": "assets/tee-looney-tunes-white.webp",
+        "photos": [
+          "assets/tee-looney-tunes-white.webp",
+          "assets/size-oversize.webp"
+        ]
+      }
+    ],
+    "description": "Багз Банні й Даффі Дак зачаїлися в кущах. За мить Таз закрутиться дзиґою, і від тиші не лишиться й сліду. На оверсайз-футболці — яскрава ретрообкладинка коміксу Festival Looney Tunes для тих, хто досі чує цей мультяшний гуркіт.",
+    "attrs": {
+      "catalog_release": "retro-cartoons-20261221-b",
+      "feed_enabled": true,
+      "specs": [
+        {
+          "l": "розмір",
+          "v": "one size<br>oversized"
+        },
+        {
+          "l": "тканина",
+          "v": "бавовна<br>95%"
+        },
+        {
+          "l": "фасон",
+          "v": "oversize<br>tee"
+        },
+        {
+          "l": "кольори",
+          "v": "Black / Pink / White"
+        }
+      ]
+    }
+  },
+  {
+    "uid": "tee-simpsons",
+    "title": "The Simpsons · Marge & Maggie",
+    "family": "tee",
+    "price": 1500,
+    "price_old": null,
+    "active": true,
+    "featured": false,
+    "in_grid": true,
+    "sort_order": -15,
+    "ribbon": "NEW",
+    "photo_main": "assets/tee-simpsons-white.webp",
+    "photos": [
+      "assets/tee-simpsons-white.webp",
+      "assets/tee-simpsons-pink.webp",
+      "assets/tee-simpsons-black.webp",
+      "assets/size-oversize.webp"
+    ],
+    "sizes": [
+      "ONE SIZE"
+    ],
+    "colors": [
+      {
+        "code": "white",
+        "name": "Білий",
+        "hex": "#FFFFFF",
+        "photo": "assets/tee-simpsons-white.webp",
+        "photos": [
+          "assets/tee-simpsons-white.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
+      {
+        "code": "pink",
+        "name": "Рожевий",
+        "hex": "#FF8DBF",
+        "photo": "assets/tee-simpsons-pink.webp",
+        "photos": [
+          "assets/tee-simpsons-pink.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
+      {
+        "code": "black",
+        "name": "Чорний",
+        "hex": "#0A0A0A",
+        "photo": "assets/tee-simpsons-black.webp",
+        "photos": [
+          "assets/tee-simpsons-black.webp",
+          "assets/size-oversize.webp"
+        ]
+      }
+    ],
+    "description": "Червоне намисто Мардж, блакитний бантик Меґґі й диван, на який ось-ось збереться вся родина. Оверсайз-футболка з обкладинкою Radio Times за червень 2000-го повертає в ті вечори, коли всі чекали на нову серію «Сімпсонів».",
+    "attrs": {
+      "catalog_release": "retro-cartoons-20261221-b",
+      "feed_enabled": true,
+      "specs": [
+        {
+          "l": "розмір",
+          "v": "one size<br>oversized"
+        },
+        {
+          "l": "тканина",
+          "v": "бавовна<br>95%"
+        },
+        {
+          "l": "фасон",
+          "v": "oversize<br>tee"
+        },
+        {
+          "l": "кольори",
+          "v": "White / Pink / Black"
+        }
+      ]
+    }
+  },
+  {
+    "uid": "tee-south-park",
+    "title": "South Park · Newsweek",
+    "family": "tee",
+    "price": 1500,
+    "price_old": null,
+    "active": true,
+    "featured": false,
+    "in_grid": true,
+    "sort_order": -14,
+    "ribbon": "NEW",
+    "photo_main": "assets/tee-south-park-pink.webp",
+    "photos": [
+      "assets/tee-south-park-pink.webp",
+      "assets/tee-south-park-black.webp",
+      "assets/tee-south-park-white.webp",
+      "assets/size-oversize.webp"
+    ],
+    "sizes": [
+      "ONE SIZE"
+    ],
+    "colors": [
+      {
+        "code": "pink",
+        "name": "Рожевий",
+        "hex": "#FF8DBF",
+        "photo": "assets/tee-south-park-pink.webp",
+        "photos": [
+          "assets/tee-south-park-pink.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
+      {
+        "code": "black",
+        "name": "Чорний",
+        "hex": "#0A0A0A",
+        "photo": "assets/tee-south-park-black.webp",
+        "photos": [
+          "assets/tee-south-park-black.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
+      {
+        "code": "white",
+        "name": "Білий",
+        "hex": "#FFFFFF",
+        "photo": "assets/tee-south-park-white.webp",
+        "photos": [
+          "assets/tee-south-park-white.webp",
+          "assets/size-oversize.webp"
+        ]
+      }
+    ],
+    "description": "Стен, Кайл, Картман і Кенні потрапили на обкладинку Newsweek. Цікаво, кому з них тепер дістанеться? Оверсайз-футболка з ретропринтом для тих, хто дивився «Південний парк» пізно ввечері й стишував звук, щойно в коридорі лунали кроки.",
+    "attrs": {
+      "catalog_release": "retro-cartoons-20261221-b",
+      "feed_enabled": true,
+      "specs": [
+        {
+          "l": "розмір",
+          "v": "one size<br>oversized"
+        },
+        {
+          "l": "тканина",
+          "v": "бавовна<br>95%"
+        },
+        {
+          "l": "фасон",
+          "v": "oversize<br>tee"
+        },
+        {
+          "l": "кольори",
+          "v": "Pink / Black / White"
+        }
+      ]
+    }
   }
 ]
