@@ -1,4 +1,4 @@
-const teeLeads = ["tee-maggie-simpson","tee-catdog","tee-pamela-gold","tee-sexsi","tee-betty-boop","tee-toy-story"];
+const teeLeads = ["eminem","pamela-90s","tee-rugrats-bedtime","tee-too-sexy-stress","soft-rebel","tee-maggie-simpson","tee-catdog","tee-pamela-gold","tee-sexsi","tee-betty-boop","tee-toy-story","tee-betty-leopard"];
 const fs = require('node:fs');
 const posters = require('../data/poster-tees.json');
 const products = posters.concat(require('../data/graphic-tees-20261221.json'));
@@ -18,13 +18,13 @@ async function restoreBritneyAndCheckCatalog(sb, fallback) {
   if (!britney) {
     if (!fallback || !fs.existsSync(fallback.photo_main)) throw Error('Missing Britney Bubble original');
     await sb('bg_products?on_conflict=uid', {method:'POST', headers:{Prefer:'resolution=ignore-duplicates,return=minimal'},
-      body:JSON.stringify({...fallback, active:true, in_grid:true, price:1500})});
+      body:JSON.stringify({...fallback, active:true, in_grid:true, price:1790})});
   }
-  [britney] = await sb(path, {method:'PATCH', body:JSON.stringify({active:true, in_grid:true, price:1500})});
+  [britney] = await sb(path, {method:'PATCH', body:JSON.stringify({active:true, in_grid:true, price:1790})});
   const uids = posters.map(p => p.uid).concat(uid);
   const filter = 'in.(' + uids.join(',') + ')';
   const cards = await sb('bg_products?uid=' + filter + '&select=*');
-  if (cards.length !== uids.length || !cards.every(p => p.active && p.in_grid && Number(p.price) === 1500) ||
+  if (cards.length !== uids.length || !cards.every(p => p.active && p.in_grid && Number(p.price) === 1790) ||
       !posters.every(p => cards.find(c => c.uid === p.uid)?.colors?.length === 3)) throw Error('Admin catalog verification failed');
   const origin = 'https://www.babygirl.com.ua';
   const crmPath = 'products?bg_uid=' + filter + '&select=sku,bg_uid,name,price,description,image_url,is_active';
@@ -55,10 +55,12 @@ async function main() {
       else if (needsGraphicUpdate(existing, product)) Object.assign(existing, product);
       if (!data.grid.includes(product.uid)) data.grid.push(product.uid);
     }
-    const leads = products.filter(p => teeLeads.includes(p.uid))
-      .sort((a,b) => a.sort_order - b.sort_order);
-    const first = leads.map(p => p.uid);
-    for (const p of leads) data.all.find(x => x.uid === p.uid).sort_order = p.sort_order;
+    const first = teeLeads.filter(uid => data.all.some(x => x.uid === uid));
+    for (const row of data.all) {
+      if (teeLeads.includes(row.uid)) row.sort_order = -35 + teeLeads.indexOf(row.uid);
+      if (require('../api/_long-tees').isLongTee(row)) Object.assign(row, {price:2190,price_old:null});
+      else if (['tee','icons','self-love','soft-rebel'].includes(row.family)) Object.assign(row,{price:1790,price_old:2100});
+    }
     const start = data.grid.findIndex(uid => data.all.some(x => x.uid === uid && x.family === 'tee'));
     data.grid = data.grid.filter(uid => !first.includes(uid));
     data.grid.splice(start, 0, ...first);
@@ -103,11 +105,11 @@ async function main() {
       })});
     }
     if (row.photo_main !== p.photo_main || row.colors[0].code !== p.colors[0].code) throw Error('Unexpected cover ' + p.uid);
-    if (row.attrs?.catalog_release !== 'poster-tees-pending' || row.title !== p.title || Number(row.price) !== 1500 ||
+    if (row.attrs?.catalog_release !== 'poster-tees-pending' || row.title !== p.title || Number(row.price) !== 1790 ||
         !row.active || !row.in_grid || row.description !== p.description || !p.colors.every(c => row.colors?.some(v => v.code === c.code && v.photo === c.photo))) throw Error('Unexpected product ' + p.uid);
     await syncProductToCrm(sb, row, {siteOrigin:'https://www.babygirl.com.ua'});
     const crm = await sb('products?bg_uid=eq.' + p.uid + '&select=sku,price,is_active');
-    if (!expectedCrmRows(row).every(e => crm.some(r => r.sku === e.sku && Number(r.price) === 1500 && r.is_active))) throw Error('CRM verification: ' + p.uid);
+    if (!expectedCrmRows(row).every(e => crm.some(r => r.sku === e.sku && Number(r.price) === 1790 && r.is_active))) throw Error('CRM verification: ' + p.uid);
     await sb('bg_products?uid=eq.' + p.uid, {method:'PATCH', body:JSON.stringify({attrs:{...row.attrs, catalog_release:p.attrs.catalog_release}})});
   }
   const embedded = JSON.parse(updated.match(pattern)[2]);

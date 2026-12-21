@@ -9,11 +9,11 @@ module.exports = async function priceBabyGirl(items, breakdown, promoPct, sb, ta
   if (!Array.isArray(rows)) return null;
   const families = new Map(rows.map(row => [row.uid, row.family]));
   if (items.some(item => !prices.has(uidOf(item)) || !families.has(uidOf(item)))) return null;
-  // The regular storefront sets these tee families to 1500 UAH after catalog sync.
+  // The regular storefront sets these tee families to 1790 UAH after catalog sync.
   const teeFamilies = new Set(['tee', 'icons', 'self-love', 'soft-rebel']);
   for (const { uid, family, attrs } of rows) {
     if (isLongTee({ uid, family, attrs })) prices.set(uid, longTeePrice);
-    else if (uid !== 'baby-girl' && teeFamilies.has(family)) prices.set(uid, 1500);
+    else if (teeFamilies.has(family)) prices.set(uid, 1790);
   }
   return priceCart(items.map(item => ({
     uid: uidOf(item), qty: Math.max(1, parseInt(item.qty, 10) || 1),

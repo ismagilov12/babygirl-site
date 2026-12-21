@@ -3,4 +3,4 @@ function isLongTee(product) {
     /^long-|\-long$/.test(product.uid);
 }
 
-module.exports = { isLongTee, longTeePrice: 2500 };
+module.exports = { isLongTee, longTeePrice: 2190 };

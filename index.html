@@ -1328,24 +1328,15 @@ body.pm-open{overflow:hidden}
   <div class="hero-scroll">▼ scroll ▼</div>
 </section>
 
-<style id="bgBestsellersStyle">
-.bg-bestsellers{background:var(--pink-bg);border-bottom:3px solid var(--black);padding:30px 0 34px}
-.bg-bestsellers .section-title-wrap{margin-bottom:18px}
-.bg-bestsellers .section-title{color:var(--pink);text-shadow:3px 3px 0 var(--black)}
-.bg-bestsellers-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.bg-bestsellers-grid .card{min-width:0}
-@media (min-width:760px){.bg-bestsellers-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}}
-</style>
-<section id="bestsellers" class="section bg-bestsellers">
+<section id="tshirts" class="section" style="background:var(--cream)">
   <div class="container">
     <div class="section-title-wrap">
-      <h2 class="section-title">Bestsellers <span class="alt">★</span></h2>
-      <span class="section-sub">~ the pieces everyone wants ~</span>
+      <h2 class="section-title">Футболки <span class="alt">★</span></h2>
+      <span class="section-sub">~ обери свій принт ~</span>
     </div>
-    <div id="bestsellersGrid" class="grid bg-bestsellers-grid"></div>
+    <div id="tshirtsGrid" class="grid"></div>
   </div>
 </section>
-
 
 <section id="hoodies" class="section" style="background:var(--cream)">
   <div class="container">
@@ -1354,16 +1345,6 @@ body.pm-open{overflow:hidden}
       <span class="section-sub">~ обери своє худі ~</span>
     </div>
     <div id="hoodiesGrid" class="grid"></div>
-  </div>
-</section>
-
-<section id="tshirts" class="section" style="background:var(--cream)">
-  <div class="container">
-    <div class="section-title-wrap">
-      <h2 class="section-title">Футболки <span class="alt">★</span></h2>
-      <span class="section-sub">~ обери свій принт ~</span>
-    </div>
-    <div id="tshirtsGrid" class="grid"></div>
   </div>
 </section>
 
@@ -2230,7 +2211,7 @@ body.pm-open{overflow:hidden}
       $tshirtsGrid ? Array.prototype.slice.call($tshirtsGrid.querySelectorAll(selector)) : []
     );
   }
-  var BESTSELLER_UIDS = ["tee-too-sexy-stress","eminem","pamela-90s","hoodie-porn-star"];
+  var BESTSELLER_UIDS = [];
   var $bestGrid = document.getElementById('bestsellersGrid');
   var $bestSection = document.getElementById('bestsellers');
   var $overlay = document.getElementById('cartOverlay');
@@ -2400,16 +2381,17 @@ body.pm-open{overflow:hidden}
       return D.all.find(function(p){ return p.uid === uid; });
     }).filter(Boolean);
     var familyOrder = {'hoodie':0, 'sexy-set':1, 'tee':2, 'icons':2, 'self-love':2, 'soft-rebel':2, 'crop':3, 'long':4, 'belt':5, 'plate':6};
+    var teePriority = ["eminem","pamela-90s","tee-rugrats-bedtime","tee-too-sexy-stress","soft-rebel","tee-maggie-simpson","tee-catdog","tee-pamela-gold","tee-sexsi","tee-betty-boop","tee-toy-story","tee-betty-leopard"];
     list.sort(function(a,b){
       var ar = familyOrder[a.family] == null ? 6 : familyOrder[a.family];
       var br = familyOrder[b.family] == null ? 6 : familyOrder[b.family];
       if (ar === br){
-        if (a.uid === 'soft-rebel') return -1;
-        if (b.uid === 'soft-rebel') return 1;
+        var ai = teePriority.indexOf(a.uid), bi = teePriority.indexOf(b.uid);
+        return (ai < 0 ? teePriority.length : ai) - (bi < 0 ? teePriority.length : bi);
       }
       return ar - br;
     });
-    if (!familyFilter) list = list.filter(function(p){ return BESTSELLER_UIDS.indexOf(p.uid) < 0; });
+
     if (familyFilter === 'oversize') list = list.filter(function(p){ return p.family !== 'crop'; });
     else if (familyFilter) list = list.filter(function(p){ return p.family === familyFilter; });
     if (!list.length) {

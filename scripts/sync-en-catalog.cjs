@@ -22,6 +22,7 @@ function fn(text, name) {
 function sync(ua, en) {
   const replace = (old, value) => { if (!en.includes(old)) throw new Error('Missing EN catalog target'); en = en.replace(old, () => value); };
   const graphicCopy = {
+    "tee-betty-leopard": "Betty Boop traded her little black dress for pink leopard print and a cap with golden wings. A few spots escaped onto the sleeve and hem of this oversized tee. A black-and-white cartoon icon takes a trip to the 2000s.",
     "tee-betty-boop": "A city at night, a full moon and the first notes of a saxophone. Enter Betty Boop. The black-and-white print on this oversized tee recalls a worn poster from the jazz age of Betty’s early cartoons.",
     "tee-toy-story": "Did you ever fling the door open after watching Toy Story, hoping to catch your toys in the act? Woody and Buzz finally got caught on this oversized tee. A bright retro print for anyone who still remembers their favorite toy.",
     "tee-teletubbies": "A green hill, a windmill and four names you can still recite in order. A retro Teletubbies oversized tee for anyone who always wanted one more episode. Again, again!",
@@ -56,8 +57,8 @@ function sync(ua, en) {
   });
   replace(one(en, dataRE, 'EN DATA'), marketData);
 
-  // Keep page sections in the same order, including curated bestsellers.
-  const sections = between(ua, '<style id="bgBestsellersStyle">', '<!-- ===== BABY GIRL OVERSIZED SUIT');
+  // Keep page sections in the same order, starting with T-shirts.
+  const sections = between(ua, '<section id="tshirts"', '<!-- ===== BABY GIRL OVERSIZED SUIT');
   const start = '<!-- BEGIN SYNCED CATALOG SECTIONS -->', end = '<!-- END SYNCED CATALOG SECTIONS -->';
   const translated = sections.replaceAll('~ обери своє худі ~', '~ choose your hoodie ~').replaceAll('~ обери свій принт ~', '~ choose your print ~').replaceAll('Футболки', 'T-shirts');
   const block = start + '\n' + translated + end + '\n\n';
