@@ -31,7 +31,7 @@ replace('<meta name="theme-color" content="#FF4FA1">', '<meta name="theme-color"
 replace('</head>', '<link rel="preload" href="/assets/bf-barlow-condensed-black-italic.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="stylesheet" href="/assets/black-friday.css?v=20261122-prices">\n</head>');
 replace('<body>', '<body class="bf-page">');
 const hero = fs.readFileSync('campaign/black-friday-hero.html', 'utf8').replace(/\{\{(tee|hoodie|crop)\}\}/g, (_, family) => offer[family]);
-between('<!-- ===== HERO ===== -->', '<style id="bgBestsellersStyle">', hero);
+between('<!-- ===== HERO ===== -->', '<section id="tshirts"', hero);
 replace(/<h2 class="section-title">level up your <span class="alt">look<\/span><\/h2>\s*<span class="section-sub">~ обери своє альтер-его ~<\/span>/,
   '<h2 class="section-title">Каталог <span class="alt">Black Friday</span></h2>');
 between('<!-- ===== SLOT MACHINE ===== -->', '<!-- ===== ABOUT ===== -->', `<section class="bf-terms"><h2>Умови Black Friday</h2><p>${offerSummary} Чокери й пояси продаються за звичайною ціною.</p><p>Акційні ціни вже вказані в картках товарів. Додаткові промокоди не діють.</p></section>`);
