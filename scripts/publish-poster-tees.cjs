@@ -4,8 +4,9 @@ const products = posters.concat(require('../data/graphic-tees-20261221.json'));
 const {syncProductToCrm, expectedCrmRows} = require('../api/_crm-catalog');
 
 function needsGraphicUpdate(row, product) {
-  return row.attrs?.catalog_release === 'graphic-tees-20261221' &&
-    product.attrs.catalog_release === 'graphic-tees-20261221-v2';
+  const current = row.attrs?.catalog_release;
+  return ['graphic-tees-20261221', 'retro-cartoons-20261221'].includes(current) &&
+    product.attrs.catalog_release === current + '-v2';
 }
 
 async function restoreBritneyAndCheckCatalog(sb, fallback) {
@@ -86,7 +87,7 @@ async function main() {
       const photos = [color.photo, ...row.photos.filter(photo => photo !== color.photo)];
       [row] = await sb('bg_products?uid=eq.' + p.uid, {method:'PATCH', body:JSON.stringify({
         title:p.title, description:p.description, photo_main:color.photo, colors, photos,
-        attrs:{...row.attrs, ...(p.uid === 'tee-sexsi' ? {specs:p.attrs.specs} : {}), catalog_release:'poster-tees-pending'}
+        attrs:{...row.attrs, ...(['tee-sexsi', 'tee-catdog', 'tee-titi'].includes(p.uid) ? {specs:p.attrs.specs} : {}), catalog_release:'poster-tees-pending'}
       })});
     }
     if (row.photo_main !== p.photo_main || row.colors[0].code !== p.colors[0].code) throw Error('Unexpected cover ' + p.uid);

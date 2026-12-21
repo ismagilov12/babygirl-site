@@ -230,17 +230,27 @@
     "in_grid": true,
     "sort_order": -13,
     "ribbon": "NEW",
-    "photo_main": "assets/tee-catdog-pink.webp",
+    "photo_main": "assets/tee-catdog-white.webp",
     "photos": [
+      "assets/tee-catdog-white.webp",
       "assets/tee-catdog-pink.webp",
       "assets/tee-catdog-black.webp",
-      "assets/tee-catdog-white.webp",
       "assets/size-oversize.webp"
     ],
     "sizes": [
       "ONE SIZE"
     ],
     "colors": [
+      {
+        "code": "white",
+        "name": "Білий",
+        "hex": "#FFFFFF",
+        "photo": "assets/tee-catdog-white.webp",
+        "photos": [
+          "assets/tee-catdog-white.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
       {
         "code": "pink",
         "name": "Рожевий",
@@ -260,21 +270,11 @@
           "assets/tee-catdog-black.webp",
           "assets/size-oversize.webp"
         ]
-      },
-      {
-        "code": "white",
-        "name": "Білий",
-        "hex": "#FFFFFF",
-        "photo": "assets/tee-catdog-white.webp",
-        "photos": [
-          "assets/tee-catdog-white.webp",
-          "assets/size-oversize.webp"
-        ]
       }
     ],
     "description": "Кіт хоче тиші, Пес уже біжить назустріч пригодам. І як завжди, вдвох в один бік. Оверсайз-футболка з ретропринтом CatDog для тих, хто досі пам’ятає заставку цього мультика на Nickelodeon.",
     "attrs": {
-      "catalog_release": "retro-cartoons-20261221",
+      "catalog_release": "retro-cartoons-20261221-v2",
       "feed_enabled": true,
       "specs": [
         {
@@ -291,7 +291,7 @@
         },
         {
           "l": "кольори",
-          "v": "Pink / Black / White"
+          "v": "White / Pink / Black"
         }
       ]
     }
@@ -384,10 +384,10 @@
     "in_grid": true,
     "sort_order": -11,
     "ribbon": "NEW",
-    "photo_main": "assets/tee-titi-pink.webp",
+    "photo_main": "assets/tee-titi-black.webp",
     "photos": [
-      "assets/tee-titi-pink.webp",
       "assets/tee-titi-black.webp",
+      "assets/tee-titi-pink.webp",
       "assets/tee-titi-white.webp",
       "assets/size-oversize.webp"
     ],
@@ -396,22 +396,22 @@
     ],
     "colors": [
       {
-        "code": "pink",
-        "name": "Рожевий",
-        "hex": "#FF8DBF",
-        "photo": "assets/tee-titi-pink.webp",
-        "photos": [
-          "assets/tee-titi-pink.webp",
-          "assets/size-oversize.webp"
-        ]
-      },
-      {
         "code": "black",
         "name": "Чорний",
         "hex": "#0A0A0A",
         "photo": "assets/tee-titi-black.webp",
         "photos": [
           "assets/tee-titi-black.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
+      {
+        "code": "pink",
+        "name": "Рожевий",
+        "hex": "#FF8DBF",
+        "photo": "assets/tee-titi-pink.webp",
+        "photos": [
+          "assets/tee-titi-pink.webp",
           "assets/size-oversize.webp"
         ]
       },
@@ -428,7 +428,7 @@
     ],
     "description": "Сильвестр нарешті спіймав Твіті… у вигляді льодяника. На цій оверсайз-футболці улюблена погоня з мультиків Looney Tunes оживає на ретрообкладинці французького коміксу Titi №152.",
     "attrs": {
-      "catalog_release": "retro-cartoons-20261221",
+      "catalog_release": "retro-cartoons-20261221-v2",
       "feed_enabled": true,
       "specs": [
         {
@@ -445,7 +445,7 @@
         },
         {
           "l": "кольори",
-          "v": "Pink / Black / White"
+          "v": "Black / Pink / White"
         }
       ]
     }
