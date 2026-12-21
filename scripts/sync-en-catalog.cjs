@@ -22,6 +22,9 @@ function fn(text, name) {
 function sync(ua, en) {
   const replace = (old, value) => { if (!en.includes(old)) throw new Error('Missing EN catalog target'); en = en.replace(old, () => value); };
   const graphicCopy = {
+    "tee-catdog": "Cat wants a quiet day. Dog is already off on an adventure. Guess who’s coming along? An oversized retro CatDog tee for anyone who can still sing the Nickelodeon theme tune.",
+    "tee-care-bears": "A bear blows bubbles on a cloud, and the comic cover still says 1987. This oversized vintage-style Care Bears tee takes you back to Saturday mornings spent watching cartoons in your pajamas until noon.",
+    "tee-titi": "Sylvester finally caught Tweety… as a lollipop. This oversized tee brings back a favorite childhood chase from Looney Tunes with the retro cover of French comic Titi No. 152.",
     "tee-pamela-gold": "Oversized tee featuring a vintage photo of Pamela Anderson in golden tones and the Playboy bunny.",
     "tee-sexsi": "Oversized tee with a distressed red and blue SEXSI print.",
     "tee-real-monsters": "Oversized tee with the Aaahh!!! Real Monsters trio on a mint green background."
