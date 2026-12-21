@@ -22,6 +22,8 @@ function fn(text, name) {
 function sync(ua, en) {
   const replace = (old, value) => { if (!en.includes(old)) throw new Error('Missing EN catalog target'); en = en.replace(old, () => value); };
   const graphicCopy = {
+    "tee-betty-boop": "A city at night, a full moon and the first notes of a saxophone. Enter Betty Boop. The black-and-white print on this oversized tee recalls a worn poster from the jazz age of Betty’s early cartoons.",
+    "tee-toy-story": "Did you ever fling the door open after watching Toy Story, hoping to catch your toys in the act? Woody and Buzz finally got caught on this oversized tee. A bright retro print for anyone who still remembers their favorite toy.",
     "tee-teletubbies": "A green hill, a windmill and four names you can still recite in order. A retro Teletubbies oversized tee for anyone who always wanted one more episode. Again, again!",
     "tee-patrick-star": "Keep the floral shorts. Add fishnets and heeled boots. Patrick Star from Nickelodeon’s SpongeBob SquarePants is ready for his entrance. A pink oversized tee for anyone who always knew who the real star was.",
     "tee-maggie-simpson": "Everyone in Springfield talks at once. Maggie only needs one squeak of her pacifier. This oversized tee brings back the littlest Simpson in the blue bow you remember from childhood reruns.",

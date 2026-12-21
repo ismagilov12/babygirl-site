@@ -8,7 +8,7 @@
     "active": true,
     "featured": false,
     "in_grid": true,
-    "sort_order": -10,
+    "sort_order": -27,
     "ribbon": "NEW",
     "photo_main": "assets/tee-pamela-gold-pink.webp",
     "photos": [
@@ -85,7 +85,7 @@
     "active": true,
     "featured": false,
     "in_grid": true,
-    "sort_order": -9,
+    "sort_order": -26,
     "ribbon": "NEW",
     "photo_main": "assets/tee-sexsi-white.webp",
     "photos": [
@@ -228,7 +228,7 @@
     "active": true,
     "featured": false,
     "in_grid": true,
-    "sort_order": -13,
+    "sort_order": -28,
     "ribbon": "NEW",
     "photo_main": "assets/tee-catdog-white.webp",
     "photos": [
@@ -1053,7 +1053,7 @@
     "active": true,
     "featured": false,
     "in_grid": true,
-    "sort_order": -21,
+    "sort_order": -29,
     "ribbon": "NEW",
     "photo_main": "assets/tee-maggie-simpson-white.webp",
     "photos": [
@@ -1183,6 +1183,160 @@
         {
           "l": "кольори",
           "v": "Black / White"
+        }
+      ]
+    }
+  },
+  {
+    "uid": "tee-betty-boop",
+    "title": "Betty Boop · 1930",
+    "family": "tee",
+    "price": 1500,
+    "price_old": null,
+    "active": true,
+    "featured": false,
+    "in_grid": true,
+    "sort_order": -25,
+    "ribbon": "NEW",
+    "photo_main": "assets/tee-betty-boop-black.webp",
+    "photos": [
+      "assets/tee-betty-boop-black.webp",
+      "assets/tee-betty-boop-pink.webp",
+      "assets/tee-betty-boop-white.webp",
+      "assets/size-oversize.webp"
+    ],
+    "sizes": [
+      "ONE SIZE"
+    ],
+    "colors": [
+      {
+        "code": "black",
+        "name": "Чорний",
+        "hex": "#0A0A0A",
+        "photo": "assets/tee-betty-boop-black.webp",
+        "photos": [
+          "assets/tee-betty-boop-black.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
+      {
+        "code": "pink",
+        "name": "Рожевий",
+        "hex": "#FF8DBF",
+        "photo": "assets/tee-betty-boop-pink.webp",
+        "photos": [
+          "assets/tee-betty-boop-pink.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
+      {
+        "code": "white",
+        "name": "Білий",
+        "hex": "#FFFFFF",
+        "photo": "assets/tee-betty-boop-white.webp",
+        "photos": [
+          "assets/tee-betty-boop-white.webp",
+          "assets/size-oversize.webp"
+        ]
+      }
+    ],
+    "description": "Нічне місто, повний місяць і перші ноти саксофона. На сцену виходить Бетті Буп. Чорно-білий принт на оверсайз-футболці нагадує потерту афішу з епохи джазу й перших мультиків про Бетті.",
+    "attrs": {
+      "catalog_release": "retro-tees-20261221-e",
+      "feed_enabled": true,
+      "specs": [
+        {
+          "l": "розмір",
+          "v": "one size<br>oversized"
+        },
+        {
+          "l": "тканина",
+          "v": "бавовна<br>95%"
+        },
+        {
+          "l": "фасон",
+          "v": "oversize<br>tee"
+        },
+        {
+          "l": "кольори",
+          "v": "Black / Pink / White"
+        }
+      ]
+    }
+  },
+  {
+    "uid": "tee-toy-story",
+    "title": "Toy Story",
+    "family": "tee",
+    "price": 1500,
+    "price_old": null,
+    "active": true,
+    "featured": false,
+    "in_grid": true,
+    "sort_order": -24,
+    "ribbon": "NEW",
+    "photo_main": "assets/tee-toy-story-pink.webp",
+    "photos": [
+      "assets/tee-toy-story-pink.webp",
+      "assets/tee-toy-story-black.webp",
+      "assets/tee-toy-story-white.webp",
+      "assets/size-oversize.webp"
+    ],
+    "sizes": [
+      "ONE SIZE"
+    ],
+    "colors": [
+      {
+        "code": "pink",
+        "name": "Рожевий",
+        "hex": "#FF8DBF",
+        "photo": "assets/tee-toy-story-pink.webp",
+        "photos": [
+          "assets/tee-toy-story-pink.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
+      {
+        "code": "black",
+        "name": "Чорний",
+        "hex": "#0A0A0A",
+        "photo": "assets/tee-toy-story-black.webp",
+        "photos": [
+          "assets/tee-toy-story-black.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
+      {
+        "code": "white",
+        "name": "Білий",
+        "hex": "#FFFFFF",
+        "photo": "assets/tee-toy-story-white.webp",
+        "photos": [
+          "assets/tee-toy-story-white.webp",
+          "assets/size-oversize.webp"
+        ]
+      }
+    ],
+    "description": "Після «Історії іграшок» ти теж раптово відчиняла двері, щоб застати іграшки зненацька? На цій оверсайз-футболці Вуді й Базз нарешті попалися. Яскравий ретропринт для тих, хто досі пам’ятає свою улюблену іграшку.",
+    "attrs": {
+      "catalog_release": "retro-tees-20261221-e",
+      "feed_enabled": true,
+      "specs": [
+        {
+          "l": "розмір",
+          "v": "one size<br>oversized"
+        },
+        {
+          "l": "тканина",
+          "v": "бавовна<br>95%"
+        },
+        {
+          "l": "фасон",
+          "v": "oversize<br>tee"
+        },
+        {
+          "l": "кольори",
+          "v": "Pink / Black / White"
         }
       ]
     }

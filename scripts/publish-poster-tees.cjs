@@ -1,3 +1,4 @@
+const teeLeads = ["tee-maggie-simpson","tee-catdog","tee-pamela-gold","tee-sexsi","tee-betty-boop","tee-toy-story"];
 const fs = require('node:fs');
 const posters = require('../data/poster-tees.json');
 const products = posters.concat(require('../data/graphic-tees-20261221.json'));
@@ -54,6 +55,13 @@ async function main() {
       else if (needsGraphicUpdate(existing, product)) Object.assign(existing, product);
       if (!data.grid.includes(product.uid)) data.grid.push(product.uid);
     }
+    const leads = products.filter(p => teeLeads.includes(p.uid))
+      .sort((a,b) => a.sort_order - b.sort_order);
+    const first = leads.map(p => p.uid);
+    for (const p of leads) data.all.find(x => x.uid === p.uid).sort_order = p.sort_order;
+    const start = data.grid.findIndex(uid => data.all.some(x => x.uid === uid && x.family === 'tee'));
+    data.grid = data.grid.filter(uid => !first.includes(uid));
+    data.grid.splice(start, 0, ...first);
     return open + JSON.stringify(data) + close;
   });
   fs.writeFileSync('index.html', updated);
@@ -79,6 +87,10 @@ async function main() {
   for (const p of products) {
     let row = rows.find(item => item.uid === p.uid);
     if (!row) throw Error('Missing product ' + p.uid);
+    if (teeLeads.includes(p.uid) && row.sort_order !== p.sort_order) {
+      [row] = await sb('bg_products?uid=eq.' + p.uid, {method:'PATCH', body:JSON.stringify({sort_order:p.sort_order})});
+      if (row?.sort_order !== p.sort_order) throw Error('Unexpected tee order ' + p.uid);
+    }
     if (row.attrs?.catalog_release === p.attrs.catalog_release) continue;
     if (needsGraphicUpdate(row, p) || row.attrs?.catalog_release === 'poster-tees-20261207' || row.attrs?.catalog_release === 'poster-tees-pending') {
       const color = row.colors.find(c => c.code === p.colors[0].code);
