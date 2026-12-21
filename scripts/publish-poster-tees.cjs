@@ -1,5 +1,6 @@
 const fs = require('node:fs');
-const products = require('../data/poster-tees.json');
+const posters = require('../data/poster-tees.json');
+const products = posters.concat(require('../data/graphic-tees-20261221.json'));
 const {syncProductToCrm, expectedCrmRows} = require('../api/_crm-catalog');
 
 async function restoreBritneyAndCheckCatalog(sb, fallback) {
@@ -13,11 +14,11 @@ async function restoreBritneyAndCheckCatalog(sb, fallback) {
       body:JSON.stringify({...fallback, active:true, in_grid:true, price:1500})});
   }
   [britney] = await sb(path, {method:'PATCH', body:JSON.stringify({active:true, in_grid:true, price:1500})});
-  const uids = products.map(p => p.uid).concat(uid);
+  const uids = posters.map(p => p.uid).concat(uid);
   const filter = 'in.(' + uids.join(',') + ')';
   const cards = await sb('bg_products?uid=' + filter + '&select=*');
   if (cards.length !== uids.length || !cards.every(p => p.active && p.in_grid && Number(p.price) === 1500) ||
-      !products.every(p => cards.find(c => c.uid === p.uid)?.colors?.length === 3)) throw Error('Admin catalog verification failed');
+      !posters.every(p => cards.find(c => c.uid === p.uid)?.colors?.length === 3)) throw Error('Admin catalog verification failed');
   const origin = 'https://www.babygirl.com.ua';
   const crmPath = 'products?bg_uid=' + filter + '&select=sku,bg_uid,name,price,description,image_url,is_active';
   function matches(product, rows) {

@@ -1,0 +1,222 @@
+[
+  {
+    "uid": "tee-pamela-gold",
+    "title": "Pamela Anderson Gold",
+    "family": "tee",
+    "price": 1500,
+    "price_old": null,
+    "active": true,
+    "featured": false,
+    "in_grid": true,
+    "sort_order": -10,
+    "ribbon": "NEW",
+    "photo_main": "assets/tee-pamela-gold-pink.webp",
+    "photos": [
+      "assets/tee-pamela-gold-pink.webp",
+      "assets/tee-pamela-gold-white.webp",
+      "assets/tee-pamela-gold-black.webp",
+      "assets/size-oversize.webp"
+    ],
+    "sizes": [
+      "ONE SIZE"
+    ],
+    "colors": [
+      {
+        "code": "pink",
+        "name": "Рожевий",
+        "hex": "#FF8DBF",
+        "photo": "assets/tee-pamela-gold-pink.webp",
+        "photos": [
+          "assets/tee-pamela-gold-pink.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
+      {
+        "code": "white",
+        "name": "Білий",
+        "hex": "#FFFFFF",
+        "photo": "assets/tee-pamela-gold-white.webp",
+        "photos": [
+          "assets/tee-pamela-gold-white.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
+      {
+        "code": "black",
+        "name": "Чорний",
+        "hex": "#0A0A0A",
+        "photo": "assets/tee-pamela-gold-black.webp",
+        "photos": [
+          "assets/tee-pamela-gold-black.webp",
+          "assets/size-oversize.webp"
+        ]
+      }
+    ],
+    "description": "Оверсайз-футболка із золотистим портретом Памели Андерсон і кроликом Playboy.",
+    "attrs": {
+      "catalog_release": "graphic-tees-20261221",
+      "feed_enabled": true,
+      "specs": [
+        {
+          "l": "розмір",
+          "v": "one size<br>oversized"
+        },
+        {
+          "l": "тканина",
+          "v": "бавовна<br>95%"
+        },
+        {
+          "l": "фасон",
+          "v": "oversize<br>tee"
+        },
+        {
+          "l": "кольори",
+          "v": "Pink / White / Black"
+        }
+      ]
+    }
+  },
+  {
+    "uid": "tee-sexsi",
+    "title": "SEXSI",
+    "family": "tee",
+    "price": 1500,
+    "price_old": null,
+    "active": true,
+    "featured": false,
+    "in_grid": true,
+    "sort_order": -9,
+    "ribbon": "NEW",
+    "photo_main": "assets/tee-sexsi-pink.webp",
+    "photos": [
+      "assets/tee-sexsi-pink.webp",
+      "assets/tee-sexsi-white.webp",
+      "assets/size-oversize.webp"
+    ],
+    "sizes": [
+      "ONE SIZE"
+    ],
+    "colors": [
+      {
+        "code": "pink",
+        "name": "Рожевий",
+        "hex": "#FF8DBF",
+        "photo": "assets/tee-sexsi-pink.webp",
+        "photos": [
+          "assets/tee-sexsi-pink.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
+      {
+        "code": "white",
+        "name": "Білий",
+        "hex": "#FFFFFF",
+        "photo": "assets/tee-sexsi-white.webp",
+        "photos": [
+          "assets/tee-sexsi-white.webp",
+          "assets/size-oversize.webp"
+        ]
+      }
+    ],
+    "description": "Оверсайз-футболка з червоно-синім принтом SEXSI та вінтажним ефектом потертості.",
+    "attrs": {
+      "catalog_release": "graphic-tees-20261221",
+      "feed_enabled": true,
+      "specs": [
+        {
+          "l": "розмір",
+          "v": "one size<br>oversized"
+        },
+        {
+          "l": "тканина",
+          "v": "бавовна<br>95%"
+        },
+        {
+          "l": "фасон",
+          "v": "oversize<br>tee"
+        },
+        {
+          "l": "кольори",
+          "v": "Pink / White"
+        }
+      ]
+    }
+  },
+  {
+    "uid": "tee-real-monsters",
+    "title": "Aaahh!!! Real Monsters",
+    "family": "tee",
+    "price": 1500,
+    "price_old": null,
+    "active": true,
+    "featured": false,
+    "in_grid": true,
+    "sort_order": -8,
+    "ribbon": "NEW",
+    "photo_main": "assets/tee-real-monsters-pink.webp",
+    "photos": [
+      "assets/tee-real-monsters-pink.webp",
+      "assets/tee-real-monsters-black.webp",
+      "assets/tee-real-monsters-white.webp",
+      "assets/size-oversize.webp"
+    ],
+    "sizes": [
+      "ONE SIZE"
+    ],
+    "colors": [
+      {
+        "code": "pink",
+        "name": "Рожевий",
+        "hex": "#FF8DBF",
+        "photo": "assets/tee-real-monsters-pink.webp",
+        "photos": [
+          "assets/tee-real-monsters-pink.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
+      {
+        "code": "black",
+        "name": "Чорний",
+        "hex": "#0A0A0A",
+        "photo": "assets/tee-real-monsters-black.webp",
+        "photos": [
+          "assets/tee-real-monsters-black.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
+      {
+        "code": "white",
+        "name": "Білий",
+        "hex": "#FFFFFF",
+        "photo": "assets/tee-real-monsters-white.webp",
+        "photos": [
+          "assets/tee-real-monsters-white.webp",
+          "assets/size-oversize.webp"
+        ]
+      }
+    ],
+    "description": "Оверсайз-футболка з героями мультсеріалу «Справжні монстри» на м’ятному тлі.",
+    "attrs": {
+      "catalog_release": "graphic-tees-20261221",
+      "feed_enabled": true,
+      "specs": [
+        {
+          "l": "розмір",
+          "v": "one size<br>oversized"
+        },
+        {
+          "l": "тканина",
+          "v": "бавовна<br>95%"
+        },
+        {
+          "l": "фасон",
+          "v": "oversize<br>tee"
+        },
+        {
+          "l": "кольори",
+          "v": "Pink / Black / White"
+        }
+      ]
+    }
+  }
+]

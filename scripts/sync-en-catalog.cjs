@@ -21,6 +21,15 @@ function fn(text, name) {
 }
 function sync(ua, en) {
   const replace = (old, value) => { if (!en.includes(old)) throw new Error('Missing EN catalog target'); en = en.replace(old, () => value); };
+  const graphicCopy = {
+    "tee-pamela-gold": "Oversized tee with a golden-toned Pamela Anderson portrait and the Playboy bunny.",
+    "tee-sexsi": "Oversized tee with a distressed red and blue SEXSI print.",
+    "tee-real-monsters": "Oversized tee with the Aaahh!!! Real Monsters trio on a mint green background."
+};
+  const descrAnchor = 'Object.assign(window.EN_DESCR, {';
+  if (!en.includes("'tee-pamela-gold':") && !en.includes('"tee-pamela-gold":')) {
+    replace(descrAnchor, descrAnchor + JSON.stringify(graphicCopy).slice(1,-1) + ',');
+  }
   const dataRE = /<script id="DATA" type="application\/json">[\s\S]*?<\/script>/;
   const sourceData = one(ua, dataRE, 'UA DATA');
   const marketData = sourceData.replace(/>([\s\S]*)<\/script>$/, (_, json) => {
