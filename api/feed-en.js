@@ -32,7 +32,9 @@ const FEED_DISABLED_BY_DEFAULT_UIDS = new Set([
   'long-baby-girl'
 ]);
 
+const hiddenPosterTees = new Set(require('../data/hidden-poster-tees.json'));
 function isFeedEnabled(p, family) {
+  if (hiddenPosterTees.has(p.uid)) return false;
   if (/^(plate|mug|cup|tableware|dish|dishes|ceramic|ceramics)$/i.test(String(family || p.family || ''))
       || /^(plate|mug|cup)-/.test(String(p.uid || ''))) return false;
   if (["hoodie-big-heart-bigger-ass","hoodie-pussy-power-new","hoodie-baby-doll","hoodie-smile-horny","hoodie-sexual-energy"].includes(p.uid)) return false;

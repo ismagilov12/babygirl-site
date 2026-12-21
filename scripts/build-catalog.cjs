@@ -6,6 +6,7 @@ if(process.env.RUN_CATALOG_MAINTENANCE!=='1'){
  const fs=require('node:fs');
  const vm=require('node:vm');
  const hiddenProducts = [
+  ...require('../data/hidden-poster-tees.json'),
   'tee-showgirls', 'tee-damn-im-cute',
   'hoodie-social-club', 'hoodie-bad-girls-club', 'hoodie-too-sexy-stress',
   'hoodie-karma-baby-karma', 'hoodie-digital-riot',
