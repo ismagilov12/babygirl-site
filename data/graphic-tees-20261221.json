@@ -680,5 +680,236 @@
         }
       ]
     }
+  },
+  {
+    "uid": "tee-futurama",
+    "title": "Futurama",
+    "family": "tee",
+    "price": 1500,
+    "price_old": null,
+    "active": true,
+    "featured": false,
+    "in_grid": true,
+    "sort_order": -19,
+    "ribbon": "NEW",
+    "photo_main": "assets/tee-futurama-white.webp",
+    "photos": [
+      "assets/tee-futurama-white.webp",
+      "assets/tee-futurama-pink.webp",
+      "assets/tee-futurama-black.webp",
+      "assets/size-oversize.webp"
+    ],
+    "sizes": [
+      "ONE SIZE"
+    ],
+    "colors": [
+      {
+        "code": "white",
+        "name": "Білий",
+        "hex": "#FFFFFF",
+        "photo": "assets/tee-futurama-white.webp",
+        "photos": [
+          "assets/tee-futurama-white.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
+      {
+        "code": "pink",
+        "name": "Рожевий",
+        "hex": "#FF8DBF",
+        "photo": "assets/tee-futurama-pink.webp",
+        "photos": [
+          "assets/tee-futurama-pink.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
+      {
+        "code": "black",
+        "name": "Чорний",
+        "hex": "#0A0A0A",
+        "photo": "assets/tee-futurama-black.webp",
+        "photos": [
+          "assets/tee-futurama-black.webp",
+          "assets/size-oversize.webp"
+        ]
+      }
+    ],
+    "description": "Фрай вийшов доставити піцу й повернувся до роботи через тисячу років. На оверсайз-футболці — команда Planet Express у стилі старої японської кіноафіші. Хто б міг подумати, що за майбутнім можна так сумувати?",
+    "attrs": {
+      "catalog_release": "retro-tees-20261221-c",
+      "feed_enabled": true,
+      "specs": [
+        {
+          "l": "розмір",
+          "v": "one size<br>oversized"
+        },
+        {
+          "l": "тканина",
+          "v": "бавовна<br>95%"
+        },
+        {
+          "l": "фасон",
+          "v": "oversize<br>tee"
+        },
+        {
+          "l": "кольори",
+          "v": "White / Pink / Black"
+        }
+      ]
+    }
+  },
+  {
+    "uid": "tee-riri",
+    "title": "Rihanna · RiRi",
+    "family": "tee",
+    "price": 1500,
+    "price_old": null,
+    "active": true,
+    "featured": false,
+    "in_grid": true,
+    "sort_order": -18,
+    "ribbon": "NEW",
+    "photo_main": "assets/tee-riri-black.webp",
+    "photos": [
+      "assets/tee-riri-black.webp",
+      "assets/tee-riri-pink.webp",
+      "assets/tee-riri-white.webp",
+      "assets/size-oversize.webp"
+    ],
+    "sizes": [
+      "ONE SIZE"
+    ],
+    "colors": [
+      {
+        "code": "black",
+        "name": "Чорний",
+        "hex": "#0A0A0A",
+        "photo": "assets/tee-riri-black.webp",
+        "photos": [
+          "assets/tee-riri-black.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
+      {
+        "code": "pink",
+        "name": "Рожевий",
+        "hex": "#FF8DBF",
+        "photo": "assets/tee-riri-pink.webp",
+        "photos": [
+          "assets/tee-riri-pink.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
+      {
+        "code": "white",
+        "name": "Білий",
+        "hex": "#FFFFFF",
+        "photo": "assets/tee-riri-white.webp",
+        "photos": [
+          "assets/tee-riri-white.webp",
+          "assets/size-oversize.webp"
+        ]
+      }
+    ],
+    "description": "Вузькі окуляри, великі сережки-кільця й той самий погляд поверх кольорових лінз. Оверсайз-футболка з портретом RiRi в дусі нульових, коли улюблену пісню ставили на повтор, а постер із журналу вішали над ліжком.",
+    "attrs": {
+      "catalog_release": "retro-tees-20261221-c",
+      "feed_enabled": true,
+      "specs": [
+        {
+          "l": "розмір",
+          "v": "one size<br>oversized"
+        },
+        {
+          "l": "тканина",
+          "v": "бавовна<br>95%"
+        },
+        {
+          "l": "фасон",
+          "v": "oversize<br>tee"
+        },
+        {
+          "l": "кольори",
+          "v": "Black / Pink / White"
+        }
+      ]
+    }
+  },
+  {
+    "uid": "tee-wild-thornberrys",
+    "title": "The Wild Thornberrys",
+    "family": "tee",
+    "price": 1500,
+    "price_old": null,
+    "active": true,
+    "featured": false,
+    "in_grid": true,
+    "sort_order": -17,
+    "ribbon": "NEW",
+    "photo_main": "assets/tee-wild-thornberrys-pink.webp",
+    "photos": [
+      "assets/tee-wild-thornberrys-pink.webp",
+      "assets/tee-wild-thornberrys-black.webp",
+      "assets/tee-wild-thornberrys-white.webp",
+      "assets/size-oversize.webp"
+    ],
+    "sizes": [
+      "ONE SIZE"
+    ],
+    "colors": [
+      {
+        "code": "pink",
+        "name": "Рожевий",
+        "hex": "#FF8DBF",
+        "photo": "assets/tee-wild-thornberrys-pink.webp",
+        "photos": [
+          "assets/tee-wild-thornberrys-pink.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
+      {
+        "code": "black",
+        "name": "Чорний",
+        "hex": "#0A0A0A",
+        "photo": "assets/tee-wild-thornberrys-black.webp",
+        "photos": [
+          "assets/tee-wild-thornberrys-black.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
+      {
+        "code": "white",
+        "name": "Білий",
+        "hex": "#FFFFFF",
+        "photo": "assets/tee-wild-thornberrys-white.webp",
+        "photos": [
+          "assets/tee-wild-thornberrys-white.webp",
+          "assets/size-oversize.webp"
+        ]
+      }
+    ],
+    "description": "Після серії «Дикої сімейки Торнберрі» ти теж пробувала заговорити зі своїм котом? Елайза, Дарвін і Донні на оверсайз-футболці з ретропринтом нагадують про пригоди, які починалися з помаранчевої заставки Nickelodeon.",
+    "attrs": {
+      "catalog_release": "retro-tees-20261221-c",
+      "feed_enabled": true,
+      "specs": [
+        {
+          "l": "розмір",
+          "v": "one size<br>oversized"
+        },
+        {
+          "l": "тканина",
+          "v": "бавовна<br>95%"
+        },
+        {
+          "l": "фасон",
+          "v": "oversize<br>tee"
+        },
+        {
+          "l": "кольори",
+          "v": "Pink / Black / White"
+        }
+      ]
+    }
   }
 ]
