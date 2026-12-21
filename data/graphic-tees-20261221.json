@@ -911,5 +911,280 @@
         }
       ]
     }
+  },
+  {
+    "uid": "tee-teletubbies",
+    "title": "Teletubbies",
+    "family": "tee",
+    "price": 1500,
+    "price_old": null,
+    "active": true,
+    "featured": false,
+    "in_grid": true,
+    "sort_order": -23,
+    "ribbon": "NEW",
+    "photo_main": "assets/tee-teletubbies-black.webp",
+    "photos": [
+      "assets/tee-teletubbies-black.webp",
+      "assets/tee-teletubbies-pink.webp",
+      "assets/tee-teletubbies-white.webp",
+      "assets/size-oversize.webp"
+    ],
+    "sizes": [
+      "ONE SIZE"
+    ],
+    "colors": [
+      {
+        "code": "black",
+        "name": "Чорний",
+        "hex": "#0A0A0A",
+        "photo": "assets/tee-teletubbies-black.webp",
+        "photos": [
+          "assets/tee-teletubbies-black.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
+      {
+        "code": "pink",
+        "name": "Рожевий",
+        "hex": "#FF8DBF",
+        "photo": "assets/tee-teletubbies-pink.webp",
+        "photos": [
+          "assets/tee-teletubbies-pink.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
+      {
+        "code": "white",
+        "name": "Білий",
+        "hex": "#FFFFFF",
+        "photo": "assets/tee-teletubbies-white.webp",
+        "photos": [
+          "assets/tee-teletubbies-white.webp",
+          "assets/size-oversize.webp"
+        ]
+      }
+    ],
+    "description": "Зелений пагорб, вітряк і четверо друзів, чиї імена ти й досі пам’ятаєш у правильному порядку. Оверсайз-футболка з ретропринтом Teletubbies для тих, кому однієї серії завжди було замало. Ще раз!",
+    "attrs": {
+      "catalog_release": "retro-tees-20261221-d",
+      "feed_enabled": true,
+      "specs": [
+        {
+          "l": "розмір",
+          "v": "one size<br>oversized"
+        },
+        {
+          "l": "тканина",
+          "v": "бавовна<br>95%"
+        },
+        {
+          "l": "фасон",
+          "v": "oversize<br>tee"
+        },
+        {
+          "l": "кольори",
+          "v": "Black / Pink / White"
+        }
+      ]
+    }
+  },
+  {
+    "uid": "tee-patrick-star",
+    "title": "Patrick Star · In Heels",
+    "family": "tee",
+    "price": 1500,
+    "price_old": null,
+    "active": true,
+    "featured": false,
+    "in_grid": true,
+    "sort_order": -22,
+    "ribbon": "NEW",
+    "photo_main": "assets/tee-patrick-star-pink.webp",
+    "photos": [
+      "assets/tee-patrick-star-pink.webp",
+      "assets/size-oversize.webp"
+    ],
+    "sizes": [
+      "ONE SIZE"
+    ],
+    "colors": [
+      {
+        "code": "pink",
+        "name": "Рожевий",
+        "hex": "#FF8DBF",
+        "photo": "assets/tee-patrick-star-pink.webp",
+        "photos": [
+          "assets/tee-patrick-star-pink.webp",
+          "assets/size-oversize.webp"
+        ]
+      }
+    ],
+    "description": "Квітчасті шорти залишаємо. Додаємо панчохи в сітку й чоботи на підборах. Патрік Стар із «Губки Боба» на Nickelodeon готовий до виходу. Рожева оверсайз-футболка для тих, хто з дитинства знав, хто тут справжня зірка.",
+    "attrs": {
+      "catalog_release": "retro-tees-20261221-d",
+      "feed_enabled": true,
+      "specs": [
+        {
+          "l": "розмір",
+          "v": "one size<br>oversized"
+        },
+        {
+          "l": "тканина",
+          "v": "бавовна<br>95%"
+        },
+        {
+          "l": "фасон",
+          "v": "oversize<br>tee"
+        },
+        {
+          "l": "кольори",
+          "v": "Pink"
+        }
+      ]
+    }
+  },
+  {
+    "uid": "tee-maggie-simpson",
+    "title": "Maggie Simpson",
+    "family": "tee",
+    "price": 1500,
+    "price_old": null,
+    "active": true,
+    "featured": false,
+    "in_grid": true,
+    "sort_order": -21,
+    "ribbon": "NEW",
+    "photo_main": "assets/tee-maggie-simpson-white.webp",
+    "photos": [
+      "assets/tee-maggie-simpson-white.webp",
+      "assets/tee-maggie-simpson-pink.webp",
+      "assets/tee-maggie-simpson-black.webp",
+      "assets/size-oversize.webp"
+    ],
+    "sizes": [
+      "ONE SIZE"
+    ],
+    "colors": [
+      {
+        "code": "white",
+        "name": "Білий",
+        "hex": "#FFFFFF",
+        "photo": "assets/tee-maggie-simpson-white.webp",
+        "photos": [
+          "assets/tee-maggie-simpson-white.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
+      {
+        "code": "pink",
+        "name": "Рожевий",
+        "hex": "#FF8DBF",
+        "photo": "assets/tee-maggie-simpson-pink.webp",
+        "photos": [
+          "assets/tee-maggie-simpson-pink.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
+      {
+        "code": "black",
+        "name": "Чорний",
+        "hex": "#0A0A0A",
+        "photo": "assets/tee-maggie-simpson-black.webp",
+        "photos": [
+          "assets/tee-maggie-simpson-black.webp",
+          "assets/size-oversize.webp"
+        ]
+      }
+    ],
+    "description": "У Спрінґфілді всі говорять одночасно. А Меґґі досить раз плямкнути соскою, щоб ти впізнала її із заплющеними очима. На оверсайз-футболці — найменша із Сімпсонів у блакитному бантику, як у тих самих серіях з дитинства.",
+    "attrs": {
+      "catalog_release": "retro-tees-20261221-d",
+      "feed_enabled": true,
+      "specs": [
+        {
+          "l": "розмір",
+          "v": "one size<br>oversized"
+        },
+        {
+          "l": "тканина",
+          "v": "бавовна<br>95%"
+        },
+        {
+          "l": "фасон",
+          "v": "oversize<br>tee"
+        },
+        {
+          "l": "кольори",
+          "v": "White / Pink / Black"
+        }
+      ]
+    }
+  },
+  {
+    "uid": "tee-cynthia",
+    "title": "Cynthia · Rugrats",
+    "family": "tee",
+    "price": 1500,
+    "price_old": null,
+    "active": true,
+    "featured": false,
+    "in_grid": true,
+    "sort_order": -20,
+    "ribbon": "NEW",
+    "photo_main": "assets/tee-cynthia-black.webp",
+    "photos": [
+      "assets/tee-cynthia-black.webp",
+      "assets/tee-cynthia-white.webp",
+      "assets/size-oversize.webp"
+    ],
+    "sizes": [
+      "ONE SIZE"
+    ],
+    "colors": [
+      {
+        "code": "black",
+        "name": "Чорний",
+        "hex": "#0A0A0A",
+        "photo": "assets/tee-cynthia-black.webp",
+        "photos": [
+          "assets/tee-cynthia-black.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
+      {
+        "code": "white",
+        "name": "Білий",
+        "hex": "#FFFFFF",
+        "photo": "assets/tee-cynthia-white.webp",
+        "photos": [
+          "assets/tee-cynthia-white.webp",
+          "assets/size-oversize.webp"
+        ]
+      }
+    ],
+    "description": "Пам’ятаєш Синтію, улюблену ляльку Анжеліки з «Невгамовних малюків» на Nickelodeon? Зачіска пережила чимало пригод, а помада досі бездоганна. Оверсайз-футболка з ретропринтом для тих, хто теж колись грався в перукарню.",
+    "attrs": {
+      "catalog_release": "retro-tees-20261221-d",
+      "feed_enabled": true,
+      "specs": [
+        {
+          "l": "розмір",
+          "v": "one size<br>oversized"
+        },
+        {
+          "l": "тканина",
+          "v": "бавовна<br>95%"
+        },
+        {
+          "l": "фасон",
+          "v": "oversize<br>tee"
+        },
+        {
+          "l": "кольори",
+          "v": "Black / White"
+        }
+      ]
+    }
   }
 ]

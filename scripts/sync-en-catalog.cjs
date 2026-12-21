@@ -22,6 +22,10 @@ function fn(text, name) {
 function sync(ua, en) {
   const replace = (old, value) => { if (!en.includes(old)) throw new Error('Missing EN catalog target'); en = en.replace(old, () => value); };
   const graphicCopy = {
+    "tee-teletubbies": "A green hill, a windmill and four names you can still recite in order. A retro Teletubbies oversized tee for anyone who always wanted one more episode. Again, again!",
+    "tee-patrick-star": "Keep the floral shorts. Add fishnets and heeled boots. Patrick Star from Nickelodeon’s SpongeBob SquarePants is ready for his entrance. A pink oversized tee for anyone who always knew who the real star was.",
+    "tee-maggie-simpson": "Everyone in Springfield talks at once. Maggie only needs one squeak of her pacifier. This oversized tee brings back the littlest Simpson in the blue bow you remember from childhood reruns.",
+    "tee-cynthia": "Remember Cynthia, Angelica’s favorite doll from Nickelodeon’s Rugrats? Her hair has seen a lot, but her lipstick is still perfect. A retro oversized tee for everyone who once played hairdresser.",
     "tee-futurama": "Fry left to deliver a pizza and clocked back in a thousand years later. This oversized tee puts the Planet Express crew on a vintage-style Japanese movie poster. Who knew you could feel nostalgic for the future?",
     "tee-riri": "Tiny shades, oversized hoops and that look over the tinted lenses. This oversized RiRi tee takes you back to the 2000s, with your favorite song on repeat and a magazine poster taped above your bed.",
     "tee-wild-thornberrys": "Did you ever try talking to your cat after watching The Wild Thornberrys? Eliza, Darwin and Donnie reunite on this oversized retro tee, a throwback to adventures that began with the orange Nickelodeon logo.",
