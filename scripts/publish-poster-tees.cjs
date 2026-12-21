@@ -3,6 +3,11 @@ const posters = require('../data/poster-tees.json');
 const products = posters.concat(require('../data/graphic-tees-20261221.json'));
 const {syncProductToCrm, expectedCrmRows} = require('../api/_crm-catalog');
 
+function needsGraphicUpdate(row, product) {
+  return row.attrs?.catalog_release === 'graphic-tees-20261221' &&
+    product.attrs.catalog_release === 'graphic-tees-20261221-v2';
+}
+
 async function restoreBritneyAndCheckCatalog(sb, fallback) {
   const uid = 'britney-bubble';
   const path = 'bg_products?uid=eq.' + uid;
@@ -43,7 +48,9 @@ async function main() {
     const data = JSON.parse(raw);
     for (const product of products) {
       for (const color of product.colors) fs.accessSync(color.photo);
-      if (!data.all.some(row => row.uid === product.uid)) data.all.push(product);
+      const existing = data.all.find(row => row.uid === product.uid);
+      if (!existing) data.all.push(product);
+      else if (needsGraphicUpdate(existing, product)) Object.assign(existing, product);
       if (!data.grid.includes(product.uid)) data.grid.push(product.uid);
     }
     return open + JSON.stringify(data) + close;
@@ -72,14 +79,14 @@ async function main() {
     let row = rows.find(item => item.uid === p.uid);
     if (!row) throw Error('Missing product ' + p.uid);
     if (row.attrs?.catalog_release === p.attrs.catalog_release) continue;
-    if (row.attrs?.catalog_release === 'poster-tees-20261207' || row.attrs?.catalog_release === 'poster-tees-pending') {
+    if (needsGraphicUpdate(row, p) || row.attrs?.catalog_release === 'poster-tees-20261207' || row.attrs?.catalog_release === 'poster-tees-pending') {
       const color = row.colors.find(c => c.code === p.colors[0].code);
       if (!color) throw Error('Missing cover variant ' + p.uid);
       const colors = [color, ...row.colors.filter(c => c.code !== color.code)];
       const photos = [color.photo, ...row.photos.filter(photo => photo !== color.photo)];
       [row] = await sb('bg_products?uid=eq.' + p.uid, {method:'PATCH', body:JSON.stringify({
         title:p.title, description:p.description, photo_main:color.photo, colors, photos,
-        attrs:{...row.attrs, catalog_release:'poster-tees-pending'}
+        attrs:{...row.attrs, ...(p.uid === 'tee-sexsi' ? {specs:p.attrs.specs} : {}), catalog_release:'poster-tees-pending'}
       })});
     }
     if (row.photo_main !== p.photo_main || row.colors[0].code !== p.colors[0].code) throw Error('Unexpected cover ' + p.uid);

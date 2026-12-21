@@ -22,7 +22,7 @@ function fn(text, name) {
 function sync(ua, en) {
   const replace = (old, value) => { if (!en.includes(old)) throw new Error('Missing EN catalog target'); en = en.replace(old, () => value); };
   const graphicCopy = {
-    "tee-pamela-gold": "Oversized tee with a golden-toned Pamela Anderson portrait and the Playboy bunny.",
+    "tee-pamela-gold": "Oversized tee featuring a vintage photo of Pamela Anderson in golden tones and the Playboy bunny.",
     "tee-sexsi": "Oversized tee with a distressed red and blue SEXSI print.",
     "tee-real-monsters": "Oversized tee with the Aaahh!!! Real Monsters trio on a mint green background."
 };
