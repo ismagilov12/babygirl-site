@@ -1,7 +1,8 @@
 const teeLeads = ["eminem","pamela-90s","tee-rugrats-bedtime","tee-too-sexy-stress","soft-rebel","tee-maggie-simpson","tee-catdog","tee-pamela-gold","tee-sexsi","tee-betty-boop","tee-toy-story","tee-betty-leopard"];
 const fs = require('node:fs');
 const posters = require('../data/poster-tees.json');
-const products = posters.concat(require('../data/graphic-tees-20261221.json'));
+const hidden = new Set(require('../data/hidden-poster-tees.json'));
+const products = posters.concat(require('../data/graphic-tees-20261221.json').filter(p => !hidden.has(p.uid)));
 const {syncProductToCrm, expectedCrmRows} = require('../api/_crm-catalog');
 
 function needsGraphicUpdate(row, product) {
