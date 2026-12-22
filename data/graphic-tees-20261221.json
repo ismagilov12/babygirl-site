@@ -1136,6 +1136,7 @@
     "photos": [
       "assets/tee-cynthia-black.webp",
       "assets/tee-cynthia-white.webp",
+      "assets/tee-cynthia-pink.webp",
       "assets/size-oversize.webp"
     ],
     "sizes": [
@@ -1161,11 +1162,21 @@
           "assets/tee-cynthia-white.webp",
           "assets/size-oversize.webp"
         ]
+      },
+      {
+        "code": "pink",
+        "name": "Рожевий",
+        "hex": "#FF8DBF",
+        "photo": "assets/tee-cynthia-pink.webp",
+        "photos": [
+          "assets/tee-cynthia-pink.webp",
+          "assets/size-oversize.webp"
+        ]
       }
     ],
     "description": "Пам’ятаєш Синтію, улюблену ляльку Анжеліки з «Невгамовних малюків» на Nickelodeon? Зачіска пережила чимало пригод, а помада досі бездоганна. Оверсайз-футболка з ретропринтом для тих, хто теж колись грався в перукарню.",
     "attrs": {
-      "catalog_release": "retro-tees-20261221-d",
+      "catalog_release": "cynthia-pink-20261222",
       "feed_enabled": true,
       "specs": [
         {
@@ -1182,7 +1193,7 @@
         },
         {
           "l": "кольори",
-          "v": "Black / White"
+          "v": "Black / White / Pink"
         }
       ]
     }

@@ -95,6 +95,16 @@ async function main() {
       if (row?.sort_order !== p.sort_order) throw Error('Unexpected tee order ' + p.uid);
     }
     if (row.attrs?.catalog_release === p.attrs.catalog_release) continue;
+    if (p.uid === 'tee-cynthia' && row.attrs?.catalog_release === 'retro-tees-20261221-d') {
+      const pink = p.colors.find(c => c.code === 'pink');
+      const photos = row.photos.filter(url => url !== pink.photo);
+      const sizeIndex = photos.indexOf('assets/size-oversize.webp');
+      photos.splice(sizeIndex < 0 ? photos.length : sizeIndex, 0, pink.photo);
+      [row] = await sb('bg_products?uid=eq.tee-cynthia', {method:'PATCH', body:JSON.stringify({
+        colors:[...row.colors.filter(c => c.code !== 'pink'),pink], photos,
+        attrs:{...row.attrs,specs:p.attrs.specs,catalog_release:'poster-tees-pending'}
+      })});
+    }
     if (needsGraphicUpdate(row, p) || row.attrs?.catalog_release === 'poster-tees-20261207' || row.attrs?.catalog_release === 'poster-tees-pending') {
       const color = row.colors.find(c => c.code === p.colors[0].code);
       if (!color) throw Error('Missing cover variant ' + p.uid);
