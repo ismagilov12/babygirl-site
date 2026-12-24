@@ -3138,7 +3138,17 @@ body.pm-open{overflow:hidden}
         pmPrice.textContent = p.price;
       }
     })();
-    pmDescr.innerHTML = p.description ? escapeHtml(p.description) : 'Y2K oversize · bavovna 95% + еластан 5% · DTF print';
+    if (p.uid === 'tee-rugrats-bedtime') {
+      pmDescr.innerHTML = [
+        '📺💗 Коли найбільшою проблемою було встигнути на улюблений мультик по Nickelodeon.',
+        'Хрусткі пластівці з молоком, старенький телевізор, відеокасети й безтурботні ранки з дитинства.',
+        'Трохи ретро, багато ностальгії та той самий рожевий, який ми так любимо.',
+        'Для дівчат, які виросли, але досі обожнюють мультики. І для тих, хто ще росте. 🥹',
+        '<em>Back to the 90’s, baby! 💘</em>'
+      ].join('<br><br>');
+    } else {
+      pmDescr.innerHTML = p.description ? escapeHtml(p.description) : 'Y2K oversize · bavovna 95% + еластан 5% · DTF print';
+    }
     // ==== Preorder note ====
     (function(){
       var old = document.getElementById('pmPreorder');
