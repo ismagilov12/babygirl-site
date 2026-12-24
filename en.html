@@ -2901,8 +2901,10 @@ Object.assign(window.EN_DESCR, {
     if (show) pmMeasurements.dataset.idx = String(photoIndex);
     else pmMeasurements.removeAttribute('data-idx');
   }
+  var rugratsPinkPhotos = ['assets/rugrats-tv.webp', 'assets/rugrats-detail.webp'];
   function pmMediaCandidates(p){
     var urls = (Array.isArray(p.photos) ? p.photos.slice() : []);
+    if (p.uid === 'tee-rugrats-bedtime') urls = urls.concat(rugratsPinkPhotos);
     if (p.photo_main) urls.push(p.photo_main);
     (Array.isArray(p.colors) ? p.colors : []).forEach(function(color){
       if (color.photo) urls.push(color.photo);
@@ -2917,6 +2919,10 @@ Object.assign(window.EN_DESCR, {
     var gallery = source.filter(function(url){ return available.indexOf(url) >= 0; });
     var fallback = color && color.photo ? color.photo : p.photo_main;
     if (!gallery.length && fallback && available.indexOf(fallback) >= 0) gallery = [fallback];
+    if (p.uid === 'tee-rugrats-bedtime' && (!color || code === 'pink')) {
+      var shots = rugratsPinkPhotos.filter(function(url){ return available.indexOf(url) >= 0 && gallery.indexOf(url) < 0; });
+      gallery.splice(1, 0, ...shots);
+    }
     return gallery;
   }
   function pmPauseVideos(){

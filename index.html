@@ -2852,10 +2852,12 @@ body.pm-open{overflow:hidden}
   }
   var playboyPoolMedia = ['assets/playboy-pool.webp', 'assets/playboy-pool.mp4',
     'assets/playboy-sun.webp', 'assets/playboy-detail.webp'];
+  var rugratsPinkPhotos = ['assets/rugrats-tv.webp', 'assets/rugrats-detail.webp'];
   function pmMediaCandidates(p){
 
     var urls = (Array.isArray(p.photos) ? p.photos.slice() : []);
     if (p.uid === 'playboy') urls = urls.concat(playboyPoolMedia);
+    if (p.uid === 'tee-rugrats-bedtime') urls = urls.concat(rugratsPinkPhotos);
     if (p.photo_main) urls.push(p.photo_main);
     (Array.isArray(p.colors) ? p.colors : []).forEach(function(color){
       if (color.photo) urls.push(color.photo);
@@ -2873,6 +2875,10 @@ body.pm-open{overflow:hidden}
     if (p.uid === 'playboy' && (!color || code === 'black' || p.colors.length === 1)) {
       var pool = playboyPoolMedia.filter(function(url){ return available.indexOf(url) >= 0 && gallery.indexOf(url) < 0; });
       gallery.splice(1, 0, ...pool);
+    }
+    if (p.uid === 'tee-rugrats-bedtime' && (!color || code === 'pink')) {
+      var shots = rugratsPinkPhotos.filter(function(url){ return available.indexOf(url) >= 0 && gallery.indexOf(url) < 0; });
+      gallery.splice(1, 0, ...shots);
     }
     return gallery;
   }
