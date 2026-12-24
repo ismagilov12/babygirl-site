@@ -2850,8 +2850,12 @@ body.pm-open{overflow:hidden}
     if (show) pmMeasurements.dataset.idx = String(photoIndex);
     else pmMeasurements.removeAttribute('data-idx');
   }
+  var playboyPoolMedia = ['assets/playboy-pool.webp', 'assets/playboy-pool.mp4',
+    'assets/playboy-sun.webp', 'assets/playboy-detail.webp'];
   function pmMediaCandidates(p){
+
     var urls = (Array.isArray(p.photos) ? p.photos.slice() : []);
+    if (p.uid === 'playboy') urls = urls.concat(playboyPoolMedia);
     if (p.photo_main) urls.push(p.photo_main);
     (Array.isArray(p.colors) ? p.colors : []).forEach(function(color){
       if (color.photo) urls.push(color.photo);
@@ -2866,6 +2870,10 @@ body.pm-open{overflow:hidden}
     var gallery = source.filter(function(url){ return available.indexOf(url) >= 0; });
     var fallback = color && color.photo ? color.photo : p.photo_main;
     if (!gallery.length && fallback && available.indexOf(fallback) >= 0) gallery = [fallback];
+    if (p.uid === 'playboy' && (!color || code === 'black' || p.colors.length === 1)) {
+      var pool = playboyPoolMedia.filter(function(url){ return available.indexOf(url) >= 0 && gallery.indexOf(url) < 0; });
+      gallery.splice(1, 0, ...pool);
+    }
     return gallery;
   }
   function pmPauseVideos(){
