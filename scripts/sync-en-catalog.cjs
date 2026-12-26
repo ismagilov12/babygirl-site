@@ -22,6 +22,8 @@ function fn(text, name) {
 function sync(ua, en) {
   const replace = (old, value) => { if (!en.includes(old)) throw new Error('Missing EN catalog target'); en = en.replace(old, () => value); };
   const graphicCopy = {
+    "tee-hot-mama": "You’re already hot. We just added flames. 🔥 The Hot Mama oversized tee pairs retro black lettering with a lick of red fire.",
+    "tee-father-figure": "Two words in red. Let them guess the rest. 💋 Wear the oversized Father Figure tee with a mini and tall boots or tuck it into loose jeans.",
     "tee-mommy": "Mom, Mama, Mooooom… and now 媽咪. 💗 An oversized MOMMY tee with a bold black print on white, raspberry on black or cobalt on pink.",
     "tee-90s-babe": "Mixtapes, lip gloss and low-rise jeans. Sound familiar? 💿 The 90’s Babe oversized tee has a worn-in print and a tiny lightning bolt.",
     "tee-betty-leopard": "Betty Boop traded her little black dress for pink leopard print and a cap with golden wings. A few spots escaped onto the sleeve and hem of this oversized tee. A black-and-white cartoon icon takes a trip to the 2000s.",

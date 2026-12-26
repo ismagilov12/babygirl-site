@@ -1593,5 +1593,170 @@
         }
       ]
     }
+  },
+  {
+    "uid": "tee-hot-mama",
+    "title": "Hot Mama",
+    "family": "tee",
+    "price": 1790,
+    "price_old": 2100,
+    "active": true,
+    "featured": false,
+    "in_grid": true,
+    "sort_order": -22,
+    "ribbon": "NEW",
+    "photo_main": "assets/hot-mama-white.webp",
+    "photos": [
+      "assets/hot-mama-white.webp",
+      "assets/hot-mama-grey.webp",
+      "assets/hot-mama-pink.webp",
+      "assets/size-oversize.webp"
+    ],
+    "sizes": [
+      "ONE SIZE"
+    ],
+    "colors": [
+      {
+        "code": "white",
+        "name": "Білий",
+        "hex": "#FFFFFF",
+        "photo": "assets/hot-mama-white.webp",
+        "photos": [
+          "assets/hot-mama-white.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
+      {
+        "code": "grey",
+        "name": "Сірий меланж",
+        "hex": "#ADADB3",
+        "photo": "assets/hot-mama-grey.webp",
+        "photos": [
+          "assets/hot-mama-grey.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
+      {
+        "code": "pink",
+        "name": "Рожевий",
+        "hex": "#FF8DBF",
+        "photo": "assets/hot-mama-pink.webp",
+        "photos": [
+          "assets/hot-mama-pink.webp",
+          "assets/size-oversize.webp"
+        ]
+      }
+    ],
+    "description": "Киця, ти й так вогонь. Ми просто додали трохи полум’я. 🔥 Оверсайз-футболка Hot Mama з чорним написом у стилі ретро й червоними язиками полум’я.",
+    "attrs": {
+      "catalog_release": "hot-mama-father-figure-20261226",
+      "feed_enabled": true,
+      "specs": [
+        {
+          "l": "розмір",
+          "v": "one size<br>oversized"
+        },
+        {
+          "l": "тканина",
+          "v": "бавовна<br>95%"
+        },
+        {
+          "l": "фасон",
+          "v": "oversize<br>tee"
+        },
+        {
+          "l": "кольори",
+          "v": "White / Grey / Pink"
+        }
+      ]
+    }
+  },
+  {
+    "uid": "tee-father-figure",
+    "title": "Father Figure",
+    "family": "tee",
+    "price": 1790,
+    "price_old": 2100,
+    "active": true,
+    "featured": false,
+    "in_grid": true,
+    "sort_order": -21,
+    "ribbon": "NEW",
+    "photo_main": "assets/father-figure-white.webp",
+    "photos": [
+      "assets/father-figure-white.webp",
+      "assets/father-figure-grey.webp",
+      "assets/father-figure-pink.webp",
+      "assets/father-figure-black.webp",
+      "assets/size-oversize.webp"
+    ],
+    "sizes": [
+      "ONE SIZE"
+    ],
+    "colors": [
+      {
+        "code": "white",
+        "name": "Білий",
+        "hex": "#FFFFFF",
+        "photo": "assets/father-figure-white.webp",
+        "photos": [
+          "assets/father-figure-white.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
+      {
+        "code": "grey",
+        "name": "Сірий меланж",
+        "hex": "#ADADB3",
+        "photo": "assets/father-figure-grey.webp",
+        "photos": [
+          "assets/father-figure-grey.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
+      {
+        "code": "pink",
+        "name": "Рожевий",
+        "hex": "#FF8DBF",
+        "photo": "assets/father-figure-pink.webp",
+        "photos": [
+          "assets/father-figure-pink.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
+      {
+        "code": "black",
+        "name": "Чорний",
+        "hex": "#0A0A0A",
+        "photo": "assets/father-figure-black.webp",
+        "photos": [
+          "assets/father-figure-black.webp",
+          "assets/size-oversize.webp"
+        ]
+      }
+    ],
+    "description": "Два слова червоним. Решту нехай додумують. 💋 Одягай оверсайз-футболку Father Figure з міні та високими чоботами або заправляй у вільні джинси.",
+    "attrs": {
+      "catalog_release": "hot-mama-father-figure-20261226",
+      "feed_enabled": true,
+      "specs": [
+        {
+          "l": "розмір",
+          "v": "one size<br>oversized"
+        },
+        {
+          "l": "тканина",
+          "v": "бавовна<br>95%"
+        },
+        {
+          "l": "фасон",
+          "v": "oversize<br>tee"
+        },
+        {
+          "l": "кольори",
+          "v": "White / Grey / Pink / Black"
+        }
+      ]
+    }
   }
 ]
