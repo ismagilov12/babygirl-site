@@ -22,6 +22,7 @@ function fn(text, name) {
 function sync(ua, en) {
   const replace = (old, value) => { if (!en.includes(old)) throw new Error('Missing EN catalog target'); en = en.replace(old, () => value); };
   const graphicCopy = {
+    "tee-cool-moms-club": "Large burgundy Cool Moms Club print on the back. The front is plain, with no print. A relaxed fit, dropped shoulders and a little reminder for moms — Doing My Best. 💗",
     "tee-hot-mama": "You’re already hot. We just added flames. 🔥 The Hot Mama oversized tee pairs retro black lettering with a lick of red fire.",
     "tee-father-figure": "Two words in red. Let them guess the rest. 💋 Wear the oversized Father Figure tee with a mini and tall boots or tuck it into loose jeans.",
     "tee-mommy": "Mom, Mama, Mooooom… and now 媽咪. 💗 An oversized MOMMY tee with a bold black print on white, raspberry on black or cobalt on pink.",

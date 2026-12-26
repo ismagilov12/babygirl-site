@@ -1440,17 +1440,27 @@
     "in_grid": true,
     "sort_order": -24,
     "ribbon": "NEW",
-    "photo_main": "assets/mommy-white.webp",
+    "photo_main": "assets/mommy-pink.webp",
     "photos": [
+      "assets/mommy-pink.webp",
       "assets/mommy-white.webp",
       "assets/mommy-black.webp",
-      "assets/mommy-pink.webp",
       "assets/size-oversize.webp"
     ],
     "sizes": [
       "ONE SIZE"
     ],
     "colors": [
+      {
+        "code": "pink",
+        "name": "Рожевий",
+        "hex": "#FF8DBF",
+        "photo": "assets/mommy-pink.webp",
+        "photos": [
+          "assets/mommy-pink.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
       {
         "code": "white",
         "name": "Білий",
@@ -1470,21 +1480,11 @@
           "assets/mommy-black.webp",
           "assets/size-oversize.webp"
         ]
-      },
-      {
-        "code": "pink",
-        "name": "Рожевий",
-        "hex": "#FF8DBF",
-        "photo": "assets/mommy-pink.webp",
-        "photos": [
-          "assets/mommy-pink.webp",
-          "assets/size-oversize.webp"
-        ]
       }
     ],
     "description": "«Мам», «мамочко», «ма-а-ам» — тепер ще й 媽咪. 💗 Оверсайз-футболка MOMMY з контрастним принтом. Обирай чорний на білому, малиновий на чорному або синій на рожевому.",
     "attrs": {
-      "catalog_release": "mommy-90s-20261226",
+      "catalog_release": "mommy-90s-20261226-pink",
       "feed_enabled": true,
       "specs": [
         {
@@ -1501,7 +1501,7 @@
         },
         {
           "l": "кольори",
-          "v": "White / Black / Pink"
+          "v": "Pink / White / Black"
         }
       ]
     }
@@ -1755,6 +1755,102 @@
         {
           "l": "кольори",
           "v": "White / Grey / Pink / Black"
+        }
+      ]
+    }
+  },
+  {
+    "uid": "tee-cool-moms-club",
+    "title": "Cool Moms Club",
+    "family": "tee",
+    "price": 1790,
+    "price_old": 2100,
+    "active": true,
+    "featured": false,
+    "in_grid": true,
+    "sort_order": -20,
+    "ribbon": "NEW",
+    "photo_main": "assets/cool-moms-club-pink-back.webp",
+    "photos": [
+      "assets/cool-moms-club-pink-back.webp",
+      "assets/cool-moms-club-pink-front.webp",
+      "assets/cool-moms-club-grey-back.webp",
+      "assets/cool-moms-club-grey-front.webp",
+      "assets/cool-moms-club-black-back.webp",
+      "assets/cool-moms-club-black-front.webp",
+      "assets/cool-moms-club-white-back.webp",
+      "assets/cool-moms-club-white-front.webp",
+      "assets/size-oversize.webp"
+    ],
+    "sizes": [
+      "ONE SIZE"
+    ],
+    "colors": [
+      {
+        "code": "pink",
+        "name": "Рожевий",
+        "hex": "#FF8DBF",
+        "photo": "assets/cool-moms-club-pink-back.webp",
+        "photos": [
+          "assets/cool-moms-club-pink-back.webp",
+          "assets/cool-moms-club-pink-front.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
+      {
+        "code": "grey",
+        "name": "Сірий меланж",
+        "hex": "#ADADB3",
+        "photo": "assets/cool-moms-club-grey-back.webp",
+        "photos": [
+          "assets/cool-moms-club-grey-back.webp",
+          "assets/cool-moms-club-grey-front.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
+      {
+        "code": "black",
+        "name": "Чорний",
+        "hex": "#0A0A0A",
+        "photo": "assets/cool-moms-club-black-back.webp",
+        "photos": [
+          "assets/cool-moms-club-black-back.webp",
+          "assets/cool-moms-club-black-front.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
+      {
+        "code": "white",
+        "name": "Білий",
+        "hex": "#FFFFFF",
+        "photo": "assets/cool-moms-club-white-back.webp",
+        "photos": [
+          "assets/cool-moms-club-white-back.webp",
+          "assets/cool-moms-club-white-front.webp",
+          "assets/size-oversize.webp"
+        ]
+      }
+    ],
+    "description": "Великий бордовий принт Cool Moms Club розташований на спині. Спереду футболка однотонна, без принта. Вільний крій, спущені плечі й маленьке нагадування для мами на спині — Doing My Best. 💗",
+    "attrs": {
+      "catalog_release": "cool-moms-club-20261226",
+      "feed_enabled": true,
+      "specs": [
+        {
+          "l": "розмір",
+          "v": "one size<br>oversized"
+        },
+        {
+          "l": "тканина",
+          "v": "бавовна<br>95%"
+        },
+        {
+          "l": "фасон",
+          "v": "oversize<br>tee"
+        },
+        {
+          "l": "кольори",
+          "v": "Pink / Grey / Black / White"
         }
       ]
     }

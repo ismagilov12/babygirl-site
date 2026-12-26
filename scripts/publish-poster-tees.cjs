@@ -7,6 +7,7 @@ const {syncProductToCrm, expectedCrmRows} = require('../api/_crm-catalog');
 
 function needsGraphicUpdate(row, product) {
   const current = row.attrs?.catalog_release;
+  if (product.uid === 'tee-mommy' && current === 'mommy-90s-20261226' && product.attrs.catalog_release === 'mommy-90s-20261226-pink') return true;
   return ['graphic-tees-20261221', 'retro-cartoons-20261221'].includes(current) &&
     product.attrs.catalog_release === current + '-v2';
 }
@@ -112,7 +113,7 @@ async function main() {
       const photos = [color.photo, ...row.photos.filter(photo => photo !== color.photo)];
       [row] = await sb('bg_products?uid=eq.' + p.uid, {method:'PATCH', body:JSON.stringify({
         title:p.title, description:p.description, photo_main:color.photo, colors, photos,
-        attrs:{...row.attrs, ...(['tee-sexsi', 'tee-catdog', 'tee-titi'].includes(p.uid) ? {specs:p.attrs.specs} : {}), catalog_release:'poster-tees-pending'}
+        attrs:{...row.attrs, ...(['tee-sexsi', 'tee-catdog', 'tee-titi', 'tee-mommy'].includes(p.uid) ? {specs:p.attrs.specs} : {}), catalog_release:'poster-tees-pending'}
       })});
     }
     if (row.photo_main !== p.photo_main || row.colors[0].code !== p.colors[0].code) throw Error('Unexpected cover ' + p.uid);
