@@ -1854,5 +1854,101 @@
         }
       ]
     }
+  },
+  {
+    "uid": "tee-rebel-babes",
+    "title": "Rebel Babes Social Club",
+    "family": "tee",
+    "price": 1790,
+    "price_old": 2100,
+    "active": true,
+    "featured": false,
+    "in_grid": true,
+    "sort_order": -19,
+    "ribbon": "NEW",
+    "photo_main": "assets/rebel-babes-pink-back.webp",
+    "photos": [
+      "assets/rebel-babes-pink-back.webp",
+      "assets/rebel-babes-pink-front.webp",
+      "assets/rebel-babes-grey-back.webp",
+      "assets/rebel-babes-grey-front.webp",
+      "assets/rebel-babes-black-back.webp",
+      "assets/rebel-babes-black-front.webp",
+      "assets/rebel-babes-white-back.webp",
+      "assets/rebel-babes-white-front.webp",
+      "assets/size-oversize.webp"
+    ],
+    "sizes": [
+      "ONE SIZE"
+    ],
+    "colors": [
+      {
+        "code": "pink",
+        "name": "Рожевий",
+        "hex": "#FF8DBF",
+        "photo": "assets/rebel-babes-pink-back.webp",
+        "photos": [
+          "assets/rebel-babes-pink-back.webp",
+          "assets/rebel-babes-pink-front.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
+      {
+        "code": "grey",
+        "name": "Сірий меланж",
+        "hex": "#ADADB3",
+        "photo": "assets/rebel-babes-grey-back.webp",
+        "photos": [
+          "assets/rebel-babes-grey-back.webp",
+          "assets/rebel-babes-grey-front.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
+      {
+        "code": "black",
+        "name": "Чорний",
+        "hex": "#0A0A0A",
+        "photo": "assets/rebel-babes-black-back.webp",
+        "photos": [
+          "assets/rebel-babes-black-back.webp",
+          "assets/rebel-babes-black-front.webp",
+          "assets/size-oversize.webp"
+        ]
+      },
+      {
+        "code": "white",
+        "name": "Білий",
+        "hex": "#FFFFFF",
+        "photo": "assets/rebel-babes-white-back.webp",
+        "photos": [
+          "assets/rebel-babes-white-back.webp",
+          "assets/rebel-babes-white-front.webp",
+          "assets/size-oversize.webp"
+        ]
+      }
+    ],
+    "description": "Кицю, ти вже в клубі. 💋 На грудях — маленький червоний напис Baby Girl, на спині — великий ретропринт Rebel Babes Social Club з ефектом потертості. Носи з широкими джинсами й червоною помадою в тон.",
+    "attrs": {
+      "catalog_release": "rebel-babes-20261226",
+      "feed_enabled": true,
+      "specs": [
+        {
+          "l": "розмір",
+          "v": "one size<br>oversized"
+        },
+        {
+          "l": "тканина",
+          "v": "бавовна<br>95%"
+        },
+        {
+          "l": "фасон",
+          "v": "oversize<br>tee"
+        },
+        {
+          "l": "кольори",
+          "v": "Pink / Grey / Black / White"
+        }
+      ]
+    }
   }
 ]
