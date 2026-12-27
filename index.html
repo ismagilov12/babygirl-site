@@ -2705,7 +2705,15 @@ body.pm-open{overflow:hidden}
         if (!byUid[row.uid]) {
           D.all.push(row);
           byUid[row.uid] = row;
-        } else { Object.assign(byUid[row.uid], row); }
+        } else {
+          var product = byUid[row.uid];
+          // Keep the published MOMMY copy when the older DB release arrives.
+          if (row.uid === 'tee-mommy' && product.description &&
+              (!row.description || row.description.indexOf('«Мам», «мамочко»') === 0)) {
+            row = Object.assign({}, row, {description: product.description});
+          }
+          Object.assign(product, row);
+        }
         if (row.in_grid !== false && D.grid.indexOf(row.uid) < 0) D.grid.push(row.uid);
       });
       normalizeStorefrontCategories();
