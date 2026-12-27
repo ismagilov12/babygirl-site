@@ -2702,18 +2702,14 @@ body.pm-open{overflow:hidden}
       var byUid = {}; D.all.forEach(function(p){ byUid[p.uid] = p; });
       if (!Array.isArray(D.grid)) D.grid = [];
       activeRows.forEach(function(row){
+        if (row.uid === 'tee-mommy' && byUid[row.uid]?.description &&
+            (!row.description || row.description.startsWith('«Мам», «мамочко»'))) {
+          row = Object.assign({}, row, {description: byUid[row.uid].description});
+        }
         if (!byUid[row.uid]) {
           D.all.push(row);
           byUid[row.uid] = row;
-        } else {
-          var product = byUid[row.uid];
-          // Keep the published MOMMY copy when the older DB release arrives.
-          if (row.uid === 'tee-mommy' && product.description &&
-              (!row.description || row.description.indexOf('«Мам», «мамочко»') === 0)) {
-            row = Object.assign({}, row, {description: product.description});
-          }
-          Object.assign(product, row);
-        }
+        } else { Object.assign(byUid[row.uid], row); }
         if (row.in_grid !== false && D.grid.indexOf(row.uid) < 0) D.grid.push(row.uid);
       });
       normalizeStorefrontCategories();

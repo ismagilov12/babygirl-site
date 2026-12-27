@@ -95,6 +95,13 @@ async function main() {
       [row] = await sb('bg_products?uid=eq.' + p.uid, {method:'PATCH', body:JSON.stringify({sort_order:p.sort_order})});
       if (row?.sort_order !== p.sort_order) throw Error('Unexpected tee order ' + p.uid);
     }
+    if (p.uid === 'tee-mommy' && row.description?.startsWith('«Мам», «мамочко»')) {
+      const [updatedMommy] = await sb('bg_products?uid=eq.tee-mommy&description=eq.' + encodeURIComponent(row.description), {
+        method:'PATCH', body:JSON.stringify({description:p.description})
+      });
+      if (updatedMommy?.description !== p.description) throw Error('MOMMY description changed concurrently');
+      row = updatedMommy;
+    }
     if (row.attrs?.catalog_release === p.attrs.catalog_release) continue;
     if (p.uid === 'tee-cynthia' && row.attrs?.catalog_release === 'retro-tees-20261221-d') {
       const pink = p.colors.find(c => c.code === 'pink');
