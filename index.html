@@ -3148,6 +3148,13 @@ body.pm-open{overflow:hidden}
       ].join('<br><br>');
     } else {
       pmDescr.innerHTML = p.description ? escapeHtml(p.description) : 'Y2K oversize · bavovna 95% + еластан 5% · DTF print';
+      if (p.uid === 'tee-mommy' && pmDescr.textContent.includes('\n')) {
+        var lines = pmDescr.textContent.split('\n');
+        var slogan = document.createElement('em');
+        slogan.textContent = lines.shift();
+        slogan.style.cssText = 'display:block;font-size:1.25em;margin-bottom:6px';
+        pmDescr.replaceChildren(slogan, lines.join(' '));
+      }
     }
     // ==== Preorder note ====
     (function(){

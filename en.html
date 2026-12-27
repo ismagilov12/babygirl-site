@@ -3054,6 +3054,13 @@ Object.assign(window.EN_DESCR, {
     })();
     var _dEn = (window.EN_DESCR || {})[p.uid];
     pmDescr.innerHTML = _dEn ? escapeHtml(_dEn) : (p.description ? escapeHtml(p.description) : 'Y2K oversize · 95% cotton + 5% elastane · DTF print');
+    if (p.uid === 'tee-mommy' && pmDescr.textContent.includes('\n')) {
+      var lines = pmDescr.textContent.split('\n');
+      var slogan = document.createElement('em');
+      slogan.textContent = lines.shift();
+      slogan.style.cssText = 'display:block;font-size:1.25em;margin-bottom:6px';
+      pmDescr.replaceChildren(slogan, lines.join(' '));
+    }
     // ==== Specs (динамічні; фолбек — футболкові) ====
     (function(){
       var specsEl = document.getElementById('pmSpecs');

@@ -26,7 +26,7 @@ function sync(ua, en) {
     "tee-cool-moms-club": "Large burgundy Cool Moms Club print on the back. The front is plain, with no print. A relaxed fit, dropped shoulders and a little reminder for moms — Doing My Best. 💗",
     "tee-hot-mama": "You’re already hot. We just added flames. 🔥 The Hot Mama oversized tee pairs retro black lettering with a lick of red fire.",
     "tee-father-figure": "Two words in red. Let them guess the rest. 💋 Wear the oversized Father Figure tee with a mini and tall boots or tuck it into loose jeans.",
-    "tee-mommy": "Mom, Mama, Mooooom… and now 媽咪. 💗 An oversized MOMMY tee with a bold black print on white, raspberry on black or cobalt on pink.",
+    "tee-mommy": "Mommy off duty ♡\nAn oversized tee with a bold 媽咪 print. Pair it with a mini skirt, white socks and sneakers. Add lip gloss and slim shades.",
     "tee-90s-babe": "Mixtapes, lip gloss and low-rise jeans. Sound familiar? 💿 The 90’s Babe oversized tee has a worn-in print and a tiny lightning bolt.",
     "tee-betty-leopard": "Betty Boop traded her little black dress for pink leopard print and a cap with golden wings. A few spots escaped onto the sleeve and hem of this oversized tee. A black-and-white cartoon icon takes a trip to the 2000s.",
     "tee-betty-boop": "A city at night, a full moon and the first notes of a saxophone. Enter Betty Boop. The black-and-white print on this oversized tee recalls a worn poster from the jazz age of Betty’s early cartoons.",
