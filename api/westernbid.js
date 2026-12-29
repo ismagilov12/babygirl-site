@@ -1,3 +1,4 @@
+const beltUnavailable = require('../assets/belt-stock');
 const priceBabyGirl = require('./_babygirl-offer');
 const showgirlOffer = require('../assets/showgirl-offer');
 // api/westernbid.js — BabyGirl international checkout (EN version, /en) via Western Bid.
@@ -230,6 +231,9 @@ module.exports = async function handler(req, res) {
   if (!body.fio || !body.phone) return res.status(400).json({ ok: false, error: 'Missing fio/phone' });
   if (!body.email) return res.status(400).json({ ok: false, error: 'Email required for international payment' });
   if (!Array.isArray(body.items) || body.items.length === 0) return res.status(400).json({ ok: false, error: 'Missing items' });
+  if (body.items.some(item => beltUnavailable(item?.uid))) {
+    return res.status(409).json({ ok: false, error: 'Out of stock' });
+  }
   if (body.items.some(item => EN_HIDDEN[String(item?.uid || '').split('|')[0]])) {
     return res.status(422).json({ ok: false, error: 'An item in your cart is unavailable for international orders.' });
   }

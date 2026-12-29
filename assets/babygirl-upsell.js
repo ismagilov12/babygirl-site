@@ -93,6 +93,7 @@
       var deal = offer(product);
       var photo = (color && color.photo) || product.photo_main || (product.photos || [])[0] || '';
       var added = alreadyAdded(product);
+      var out = beltUnavailable(product.uid, color && color.code);
       var details = [product.color_name, (product.sizes || []).join(' / ')].filter(Boolean).join(' · ');
       var colors = (product.colors || []).map(function (item) {
         return '<button type="button" class="bgu-sw" data-color="' + escapeHtml(item.code) +
@@ -108,8 +109,8 @@
         (deal.price < Number(product.price) ? '<span class="bgu-old">' + escapeHtml(product.price) + ' ₴</span>' : '') +
         escapeHtml(deal.price) + ' ₴</div>' +
         (colors ? '<div class="bgu-sws">' + colors + '</div>' : '') +
-        '<button type="button" class="bgu-add"' + (added ? ' disabled' : '') + '>' +
-        (added ? 'У кошику ✓' : 'Додати до замовлення') + '</button></div></article>';
+        '<button type="button" class="bgu-add"' + (out || added ? ' disabled' : '') + '>' +
+        (out ? 'Немає в наявності' : added ? 'У кошику ✓' : 'Додати до замовлення') + '</button></div></article>';
     }).join('');
     overlay.querySelectorAll('.bgu-tab').forEach(function (button) {
       button.setAttribute('aria-selected', String(button.dataset.category === activeCategory));
@@ -129,6 +130,7 @@
     if (alreadyAdded(product)) return;
     var color = selectedColor(product);
     var deal = offer(product);
+    if (beltUnavailable(product.uid, color && color.code)) return;
     context.cart.push({
       uid:cartUid(product), title:product.title,
       color_name:color ? color.name : (product.color_name || ''),

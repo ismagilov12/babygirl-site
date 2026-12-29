@@ -1184,6 +1184,8 @@ body.pm-open{overflow:hidden}
 
 /* color pills для product modal — під стрічкою мініатюр */
 .pm-colors{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 16px;background:#fff;border-bottom:3px solid var(--black);margin:0}
+.belt-status{flex-basis:100%;margin-top:12px;font:bold 15px/1.3 sans-serif;color:#ad164e}
+.card[data-uid="belt"] .card-btn:disabled,#pmCta:disabled.belt-out{background:#eee;color:#333;cursor:not-allowed;letter-spacing:normal}
 .pm-colors-label{font-family:'Press Start 2P',monospace;font-size:9px;letter-spacing:.1em;color:var(--pink-deep);text-transform:uppercase;margin-right:6px}
 .pm-color{
   position:relative;
@@ -1282,6 +1284,7 @@ body.pm-open{overflow:hidden}
 .intl-merchant { max-width: 65ch; margin: 1.25rem auto 0; padding: 1rem 1.25rem; background: #fff9fc; color: #261a22; border: 2px solid currentColor; border-radius: .875rem; }
 .cart-form[hidden] .intl-order-note { display: none; }
 </style>
+<script src="/assets/belt-stock.js"></script>
 <script src="/assets/babygirl-offer.js?v=20261213"></script>
 </head>
 <body>
@@ -2596,6 +2599,8 @@ Object.assign(window.EN_DESCR, {
 
     // Card swatch: click/hover → swap card img
     catalogElements('.card-swatches').forEach(function(box){
+      var beltButton = box.dataset.uid === 'belt' && box.closest('.card').querySelector('[data-action="buy"]');
+      if (beltButton) updateBeltStock(beltButton, box.querySelector('.active').dataset.code);
       box.addEventListener('click', function(e){
         var btn = e.target.closest('.card-swatch'); if (!btn) return;
         e.stopPropagation();
@@ -2603,6 +2608,7 @@ Object.assign(window.EN_DESCR, {
         if (img && btn.dataset.photo){ img.src = btn.dataset.photo; }
         box.querySelectorAll('.card-swatch').forEach(function(b){b.classList.remove('active');});
         btn.classList.add('active');
+        if (beltButton) updateBeltStock(beltButton, btn.dataset.code);
       });
       box.addEventListener('mouseover', function(e){
         var btn = e.target.closest('.card-swatch'); if (!btn) return;
@@ -2846,12 +2852,26 @@ Object.assign(window.EN_DESCR, {
     setTimeout(function(){ t.classList.add('hide'); setTimeout(function(){ if (t.parentNode) t.parentNode.removeChild(t); }, 400); }, 2400);
   }
 
+  function updateBeltStock(button, code, picker){
+    var out = beltUnavailable('belt', code);
+    var label = setText('Немає в наявності', 'Out of stock');
+    button.disabled = out;
+    button.textContent = out ? label : (picker ? 'Add to cart ♥' : 'Add to cart');
+    if (picker){
+      button.classList.toggle('belt-out', out);
+      var status = picker.querySelector('.belt-status');
+      status.hidden = !out;
+      status.textContent = out ? label : '';
+    }
+  }
+
   function addToCart(uid, colorCode, sizeVal){
     var p = D.all.find(function(x){ return x.uid === uid; });
     if (!p) return;
     // Resolve color: explicit arg (from grid swatch) -> modal selection -> first color (never empty for multi-color items)
-    var sel = colorCode || ((Array.isArray(p.colors) && pmSelectedColor) ? pmSelectedColor : null);
+    var sel = colorCode || ((pmCurrent && pmCurrent.uid === uid && Array.isArray(p.colors) && pmSelectedColor) ? pmSelectedColor : null);
     if (Array.isArray(p.colors) && p.colors.length && !sel) sel = p.colors[0].code;
+    if (beltUnavailable(uid, sel)) return;
     var col = (Array.isArray(p.colors) && sel) ? p.colors.find(function(c){return c.code===sel;}) : null;
     var sz=p.family==='sexy-set' ? (sizeVal || pmSelectedSize || null) : null;
     if(p.family==='sexy-set' && p.sizes.indexOf(sz)<0) return;
@@ -2980,6 +3000,7 @@ Object.assign(window.EN_DESCR, {
     if (!p) return;
     if(p.family === 'sexy-set') return openSetProduct(p);
     var oldSetOptions=document.getElementById('pmSetVariants'); if(oldSetOptions) oldSetOptions.remove();
+    pmCta.classList.remove('belt-out');
     pmCta.disabled=false;
     pmPauseVideos();
     pmCurrent = p;
@@ -3025,12 +3046,14 @@ Object.assign(window.EN_DESCR, {
         var thumbsEl = document.getElementById("pmThumbs");
         // Поставити color picker одразу після стрічки мініатюр
         thumbsEl.parentNode.insertBefore(cBox, thumbsEl.nextSibling);
+        if (uid === 'belt') cBox.insertAdjacentHTML('beforeend', '<span role="status" class="belt-status" hidden></span>');
         pmSelectedColor = p.colors[0].code;
         cBox.addEventListener("click", function(e){
           var btn = e.target.closest(".pm-color"); if (!btn) return;
           cBox.querySelectorAll(".pm-color").forEach(function(b){b.classList.remove("active");});
           btn.classList.add("active");
           pmSelectedColor = btn.dataset.color;
+          if (uid === 'belt') updateBeltStock(pmCta, pmSelectedColor, cBox);
           pmUpdateURL(pmCurrent && pmCurrent.uid, btn.dataset.color);
           pmRenderGallery(p, pmGalleryForColor(p, pmSelectedColor, available));
           var ph = btn.dataset.photo;
@@ -3080,6 +3103,7 @@ Object.assign(window.EN_DESCR, {
       }).join('');
     })();
     pmCta.textContent = 'Add to cart ♥'; pmCta.classList.remove('added');
+    if (uid === 'belt') updateBeltStock(pmCta, pmSelectedColor, document.getElementById('pmColors'));
     pmIdx = 0; pmGo(0);
     pmOverlay.classList.add('open');
     pmEl.classList.add('open');
@@ -3184,6 +3208,10 @@ Object.assign(window.EN_DESCR, {
     if (e.target.closest('.card-dots')) return;
     // 3. Иначе — открыть product modal
     var card = e.target.closest('.card');
+    if (card && card.dataset.uid === 'belt'){
+      var selected = card.querySelector('.card-swatch.active');
+      if (selected) window.__pmPreselectColor = selected.dataset.code;
+    }
     if (card && card.dataset.uid) openProduct(card.dataset.uid);
   }
   $grid.addEventListener('click', handleCatalogClick);

@@ -1,3 +1,4 @@
+const beltUnavailable = require('../assets/belt-stock');
 const priceBabyGirl = require('./_babygirl-offer');
 const showgirlOffer = require('../assets/showgirl-offer');
 // api/wayforpay.js — створює payment intent у WayForPay.
@@ -206,6 +207,9 @@ module.exports = async function handler(req, res) {
     return res.status(400).json({ error: 'items must be a non-empty array of {uid, qty}' });
   }
 
+  if (items.some(item => beltUnavailable(item?.uid))) {
+    return res.status(409).json({ ok: false, error: 'Немає в наявності' });
+  }
   const isShowgirl = items.some(item => String(item.uid || '').startsWith('sg-'));
   if (isShowgirl && (isBlackFriday || items.some(item => !String(item.uid || '').startsWith('sg-')))) {
     return res.status(409).json({ ok: false, error: 'Оформи товари Baby Girl і Showgirl окремо.' });

@@ -1,3 +1,4 @@
+const beltUnavailable = require('../assets/belt-stock');
 const priceBabyGirl = require('./_babygirl-offer');
 const showgirlOffer = require('../assets/showgirl-offer');
 // api/order.js — frontend → Supabase (+ optional KeyCRM proxy)
@@ -220,6 +221,9 @@ module.exports = async function handler(req, res) {
   const stage = String(body.stage || 'final').toLowerCase();
   const isLead = stage === 'lead';
 
+  if (body.items.some(item => beltUnavailable(item?.uid))) {
+    return res.status(409).json({ ok: false, error: 'Немає в наявності' });
+  }
   const isShowgirl = body.items.some(item => String(item.uid || '').startsWith('sg-'));
   if (isShowgirl && body.items.some(item => !String(item.uid || '').startsWith('sg-'))) {
     return res.status(400).json({ ok: false, error: 'Оформи товари Baby Girl і Showgirl окремо.' });
